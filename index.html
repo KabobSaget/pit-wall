@@ -400,6 +400,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .srcs{margin:0 0 14px}.srcs p{margin:6px 0 10px;color:#cfd3d9}
 .totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:56px;height:56px;border:0;background:var(--red);color:#fff;font:italic 900 14px "Saira Condensed",sans-serif;letter-spacing:.06em;cursor:pointer;box-shadow:0 8px 22px #000a;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);opacity:0;transform:translateY(12px);transition:opacity .2s,transform .2s}
 .totop span{font-size:16px;line-height:1}.totop.on{opacity:1;transform:none}.totop:hover,.totop:focus-visible{background:var(--yel);color:#000}
+.flw{font:italic 900 24px "Saira Condensed",sans-serif;margin:22px 0 10px}.flw span{color:var(--mute);font-size:18px}
+.dprof{background:var(--panel);border-top:4px solid var(--c);padding:16px 18px;margin:12px 0 4px;--cut:12px}
+.dph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.dph h3{margin:6px 0 0;font:italic 900 30px/1.05 "Saira Condensed",sans-serif}.dcard .dph h3{font-size:22px;margin:0}
+.dstar{flex:none;appearance:none;border:1px solid #3a3f47;background:#181b20;color:#fff;font:italic 800 15px "Saira Condensed",sans-serif;padding:0 12px;min-height:36px;cursor:pointer;white-space:nowrap}
+.dstar[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#000}.dstar.big{font-size:17px;min-height:42px;padding:0 16px}
+.dprof .facts{margin:12px 0}.bio{color:#dfe2e6;line-height:1.55;margin:8px 0 4px;max-width:72ch}.mute{color:var(--mute)}.src{font-size:13px;color:var(--mute);margin:0 0 10px}.src a,.bio a{color:var(--yel)}
+.dl1{margin:8px 0}.dlb{display:block;margin:0 0 6px;color:var(--mute);font:800 11px "Saira Semi Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}.dres{list-style:none;margin:6px 0 0;padding:0}.dres li{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-top:1px solid var(--line);font-size:14.5px}.dres b{color:var(--yel);min-width:34px;font:italic 900 18px "Saira Condensed",sans-serif}.dres small{margin-left:auto;color:var(--mute)}
+.dlinks .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.dcard .acts{display:flex;flex-wrap:wrap;gap:8px}
 .empty{padding:30px;text-align:center;color:var(--mute);background:var(--panel)}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0 96px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);visibility:hidden;background:var(--yel);color:#000;font-weight:700;padding:12px 18px;max-width:min(92vw,540px);z-index:60;transition:transform .22s,visibility .22s}
@@ -603,8 +611,11 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 
 <section id="v-drivers" hidden>
  <h2>My Drivers</h2>
- <p class="note">Search <b id="drvCount">0</b> drivers and riders from the official F1 and MotoGP grids, the IndyCar 2027 line-up, the Supercars grid and 2026 champions in other series. Tap a name to follow; Pit Wall shows their next races and where to watch. Anyone not listed can still be added with the series picker. Saved in this browser.</p>
- <form class="bar" id="drvForm" autocomplete="off"><div class="drvwrap"><input type="search" id="drvName" placeholder="Start typing a driver, rider or team…" aria-label="Search drivers" aria-autocomplete="list" aria-controls="drvSug" maxlength="40" required><div class="sug" id="drvSug" role="listbox" hidden></div></div><select id="drvSer" aria-label="Series"></select><button class="btn red" type="submit">Follow</button></form>
+ <p class="note">Search <b id="drvCount">0</b> drivers and riders from the official F1 and MotoGP grids, the IndyCar 2027 line-up, the Supercars grid and 2026 champions in other series. Pick a name to see their bio and current team, then tap <b>☆ Follow</b> to keep their results and news here. Not listed? Type the name, pick the series and press Look up. Saved in this browser.</p>
+ <form class="bar" id="drvForm" autocomplete="off"><div class="drvwrap"><input type="search" id="drvName" placeholder="Start typing a driver, rider or team…" aria-label="Search drivers" aria-autocomplete="list" aria-controls="drvSug" maxlength="40" required><div class="sug" id="drvSug" role="listbox" hidden></div></div><select id="drvSer" aria-label="Series"></select><button class="btn red" type="submit">Look up</button></form>
+ <p class="note" id="drvHint" aria-live="polite" style="margin:6px 0 0;min-height:0"></p>
+ <div id="drvProf" aria-live="polite"></div>
+ <h3 class="flw">Following <span id="drvN"></span></h3>
  <div id="drvOut"></div>
 </section>
 
@@ -1319,11 +1330,11 @@ const norm=x=>x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
  (j.MRData.DriverTable.Drivers||[]).forEach(d=>{const n=d.givenName+" "+d.familyName;if(!DRVDB.some(x=>x.s==="f1"&&norm(x.n)===norm(n)))DRVDB.push({n,s:"f1",t:"",src:"Live F1 entry list · Jolpica"})});$("drvCount").textContent=DRVDB.length}catch(_){}})();
 let sugI=-1;
 function drvSuggest(){const q=norm($("drvName").value.trim()),box=$("drvSug");
- if(q.length<2){box.hidden=true;box.innerHTML="";return}
+ if(q.length<2){box.hidden=true;box.innerHTML="";$("drvHint").textContent="";return}
  const M=DRVDB.filter(d=>norm(d.n).includes(q)||norm(d.t).includes(q)).slice(0,8);sugI=-1;
- box.innerHTML=M.length?M.map((d,i)=>`<button type="button" role="option" data-sug="${i}" data-n="${esc(d.n)}" data-s="${d.s}" style="--c:${SER[d.s].c};--t:${SER[d.s].t}"><span class="sw"></span><b>${esc(d.n)}</b><small>${esc(SER[d.s].s)}${d.t?" · "+esc(d.t):""}</small></button>`).join(""):`<div class="nos">No match in the verified grids. Pick the series and press Follow to add “${esc($("drvName").value.trim())}” anyway.</div>`;
- box.hidden=false}
-function followDrv(n,s){if(!DRV.some(d=>norm(d.n)===norm(n)&&d.s===s))DRV.push({n,s});saveDRV();$("drvName").value="";$("drvSug").hidden=true;renderDrivers();toast("Following "+n+".")}
+ box.innerHTML=M.length?M.map((d,i)=>`<button type="button" role="option" data-sug="${i}" data-n="${esc(d.n)}" data-s="${d.s}" style="--c:${SER[d.s].c};--t:${SER[d.s].t}"><span class="sw"></span><b>${esc(d.n)}</b><small>${esc(SER[d.s].s)}${d.t?" · "+esc(d.t):""}</small></button>`).join(""):"";$("drvHint").textContent=M.length?"":`No match in the verified grids. Pick the series and press Look up to see “${$("drvName").value.trim()}” anyway.`;
+ box.hidden=!M.length}
+function followDrv(n,s){$("drvName").value="";$("drvSug").hidden=true;$("drvHint").textContent="";showProfile(n,s)}
 $("drvName").addEventListener("input",drvSuggest);
 $("drvName").addEventListener("keydown",ev=>{const b=[...$("drvSug").querySelectorAll("button")];if(!b.length)return;
  if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){ev.preventDefault();sugI=(sugI+(ev.key==="ArrowDown"?1:-1)+b.length)%b.length;b.forEach((x,i)=>x.classList.toggle("on",i===sugI))}
@@ -1408,10 +1419,52 @@ const saveDRV=()=>{try{localStorage.setItem("pw-drv",JSON.stringify(DRV))}catch(
 $("drvSer").innerHTML=Object.entries(SER).map(([k,v])=>`<option value="${k}">${esc(v.s)}</option>`).join("");
 $("drvForm").addEventListener("submit",ev=>{ev.preventDefault();const n=$("drvName").value.trim().slice(0,40);if(!n)return;const hit=DRVDB.find(d=>norm(d.n)===norm(n));followDrv(hit?hit.n:n,hit?hit.s:$("drvSer").value)});
 $("drvCount").textContent=DRVDB.length;
-function renderDrivers(){
- if(!DRV.length){$("drvOut").innerHTML=`<div class="empty cut">No drivers yet. Try adding a favourite from any series.</div>`;return}
- $("drvOut").innerHTML=`<div class="grid">`+DRV.map((d,i)=>{const nx=EV.filter(e=>e.ser===d.s&&e.end>=TODAY&&String(e.rd)!=="T").slice(0,3);return`<div class="card cut" style="--c:${SER[d.s].c}"><h3 style="display:flex;justify-content:space-between;gap:8px">${esc(d.n)}<button class="btn" data-drm="${i}" aria-label="Unfollow ${esc(d.n)}" style="min-height:34px;padding:0 10px">✕</button></h3><p>${esc(SER[d.s].n)} · watch on <b style="color:var(--yel)">${esc(nx[0]?tvOf(nx[0]):TV[d.s])}</b></p>${nx.length?`<ul class="dnx">${nx.map(e=>`<li><a href="#" data-open="${e.id}">${esc(rangeLbl(e))} ${esc(e.start.slice(0,4))}</a> ${esc(e.name)}${isLive(e)?` <span class="pill lv">${LIVE}LIVE</span>`:""}</li>`).join("")}</ul><div class="acts"><button class="btn red" data-wk="${nx[0].id}">Add next race (.ics)</button></div>`:"<p>No upcoming races listed.</p>"}</div>`}).join("")+`</div><p class="note" style="margin-top:10px">Pit Wall follows each driver's series calendar; it doesn't have team entry lists yet, so check that your driver is entered for each round.</p>`}
-$("drvOut").addEventListener("click",ev=>{const b=ev.target.closest("[data-drm]");if(!b)return;DRV.splice(+b.dataset.drm,1);saveDRV();renderDrivers()});
+// driver data helpers: verified team from DRVDB; bio from Wikipedia; F1 results from Jolpica (both load when hosted)
+const isF=(n,s)=>DRV.some(d=>norm(d.n)===norm(n)&&d.s===s);
+const dbOf=(n,s)=>DRVDB.find(d=>norm(d.n)===norm(n)&&d.s===s)||DRVDB.find(d=>norm(d.n)===norm(n));
+const newsUrl=n=>"https://news.google.com/search?q="+encodeURIComponent('"'+n+'"');
+const resUrl=s=>SER[s].st||SER[s].url;
+const wikiSearch=n=>"https://en.wikipedia.org/w/index.php?search="+encodeURIComponent(n);
+const BIO={},F1ID={},F1RES={};
+async function loadBio(n,s){const key=n+"|"+s;if(BIO[key])return BIO[key];
+ const kind=SER[s].k==="bike"?"motorcycle racer":SER[s].k==="cycle"?"cyclist":"racing driver";
+ try{const u="https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&generator=search&gsrlimit=3&gsrsearch="+encodeURIComponent(n+" "+kind)+"&prop=extracts|info&exintro=1&explaintext=1&exsentences=4&inprop=url";
+  const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json(),pages=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index);
+  const last=norm(n.split(" ").slice(-1)[0]),first=norm(n.split(" ")[0]);
+  const pg=pages.find(x=>norm(x.title).includes(last)&&norm(x.title).includes(first))||pages.find(x=>norm(x.title).includes(last));
+  if(!pg||!pg.extract)throw 0;return BIO[key]={t:pg.title,x:pg.extract.replace(/\s*\([^()]*\bborn\b[^()]*\)/,"").trim(),u:pg.fullurl}}catch(_){return BIO[key]={err:1}}}
+async function loadF1(n){const k=norm(n);if(F1RES[k])return F1RES[k];
+ try{if(!Object.keys(F1ID).length){const r=await fetch("https://api.jolpi.ca/ergast/f1/current/drivers.json");const j=await r.json();j.MRData.DriverTable.Drivers.forEach(d=>F1ID[norm(d.givenName+" "+d.familyName)]=d.driverId)}
+  const id=F1ID[k];if(!id)throw 0;const r=await fetch(`https://api.jolpi.ca/ergast/f1/current/drivers/${id}/results.json?limit=100`);const j=await r.json();
+  const R=j.MRData.RaceTable.Races.slice(-3).reverse().map(x=>({r:x.raceName.replace(" Grand Prix"," GP"),p:x.Results[0].positionText,pts:x.Results[0].points}));return F1RES[k]=R}catch(_){return F1RES[k]=null}}
+let prof=null;
+function showProfile(n,s){prof={n,s};renderProfile();$("drvProf").scrollIntoView({block:"nearest",behavior:"smooth"});
+ loadBio(n,s).then(()=>{if(prof&&prof.n===n)renderProfile()});if(s==="f1")loadF1(n).then(()=>{if(prof&&prof.n===n)renderProfile()})}
+function bioHTML(n,s){const b=BIO[n+"|"+s];if(!b)return`<p class="bio mute">Loading bio…</p>`;
+ if(b.err)return`<p class="bio mute">The bio loads from Wikipedia when Pit Wall runs on its own site, such as GitHub Pages. <a href="${wikiSearch(n)}" target="_blank" rel="noopener">Search Wikipedia for ${esc(n)} ▸</a></p>`;
+ return`<p class="bio">${esc(b.x)}</p><p class="src">Bio: <a href="${b.u}" target="_blank" rel="noopener">Wikipedia · ${esc(b.t)} ▸</a></p>`}
+function resHTML(n,s){if(s!=="f1")return`<a class="btn" href="${resUrl(s)}" target="_blank" rel="noopener">${esc(SER[s].s)} results ▸</a>`;
+ const R=F1RES[norm(n)];if(R===undefined)return`<span class="mute">Loading latest results…</span>`;
+ if(!R||!R.length)return`<a class="btn" href="${resUrl(s)}" target="_blank" rel="noopener">F1 results ▸</a>`;
+ return`<ul class="dres">${R.map(x=>`<li><b>P${esc(x.p)}</b> ${esc(x.r)}<small>${esc(x.pts)} pts</small></li>`).join("")}</ul>`}
+function starBtn(n,s,big){const f=isF(n,s);return`<button type="button" class="dstar${big?" big":""}" data-fol="${esc(n)}" data-fs="${s}" aria-pressed="${f}" aria-label="${f?"Unfollow":"Follow"} ${esc(n)}">${f?"★ Following":"☆ Follow"}</button>`}
+function renderProfile(){if(!prof){$("drvProf").innerHTML="";return}const {n,s}=prof,d=dbOf(n,s),team=d&&d.s===s?d.t:"",nx=EV.find(e=>e.ser===s&&e.end>=TODAY&&String(e.rd)!=="T");
+ $("drvProf").innerHTML=`<article class="dprof cut" style="--c:${SER[s].c}"><div class="dph"><div><span class="pill" style="${sv({ser:s})}">${esc(SER[s].s)}</span><h3>${esc(n)}</h3></div>${starBtn(n,s,1)}</div>
+  <dl class="facts"><dt>Current team</dt><dd>${team?esc(team):"Not in our verified grids yet"}</dd><dt>Series</dt><dd>${esc(SER[s].n)}</dd>${d&&d.s===s?`<dt>Team source</dt><dd>${esc(d.src)}</dd>`:""}${nx?`<dt>Next race</dt><dd><a href="#" data-open="${nx.id}">${esc(rangeLbl(nx))} ${esc(nx.start.slice(0,4))} · ${esc(nx.name)}</a></dd>`:""}</dl>
+  ${bioHTML(n,s)}<div class="dlinks">${s==="f1"?`<div class="dl1"><span class="dlb">Latest results</span>${resHTML(n,s)}</div>`:""}<div class="acts">${s!=="f1"?resHTML(n,s):""}<a class="btn" href="${newsUrl(n)}" target="_blank" rel="noopener">${esc(n)} news ▸</a><a class="btn" href="${SER[s].news}" target="_blank" rel="noopener">${esc(SER[s].s)} news ▸</a><button type="button" class="btn" data-pclose>Close</button></div></div></article>`}
+function renderDrivers(){$("drvN").textContent=DRV.length?`(${DRV.length})`:"";
+ if(!DRV.length){$("drvOut").innerHTML=`<div class="empty cut">No drivers followed yet. Search for a name above and tap ☆ Follow.</div>`;return}
+ DRV.filter(d=>d.s==="f1").forEach(d=>{if(F1RES[norm(d.n)]===undefined)loadF1(d.n).then(()=>{if(!$("v-drivers").hidden)renderDrivers()})});
+ $("drvOut").innerHTML=`<div class="grid">`+DRV.map(d=>{const db=dbOf(d.n,d.s),team=db&&db.s===d.s?db.t:"",nx=EV.find(e=>e.ser===d.s&&e.end>=TODAY&&String(e.rd)!=="T");
+  return`<div class="card cut dcard" style="--c:${SER[d.s].c}"><div class="dph"><h3>${esc(d.n)}</h3>${starBtn(d.n,d.s)}</div>
+  <p>${esc(SER[d.s].s)}${team?` · <b>${esc(team)}</b>`:""}</p>
+  ${nx?`<p class="mute">Next: <a href="#" data-open="${nx.id}">${esc(rangeLbl(nx))} · ${esc(nx.name)}</a>${isLive(nx)?` <span class="pill lv">${LIVE}LIVE</span>`:""} · watch on <b style="color:var(--yel)">${esc(tvOf(nx))}</b></p>`:`<p class="mute">No upcoming races listed.</p>`}
+  ${d.s==="f1"?`<div class="dl1"><span class="dlb">Latest results</span>${resHTML(d.n,d.s)}</div>`:""}
+  <div class="acts"><button type="button" class="btn red" data-prof="${esc(d.n)}" data-fs="${d.s}">Bio &amp; team</button>${d.s!=="f1"?resHTML(d.n,d.s):""}<a class="btn" href="${newsUrl(d.n)}" target="_blank" rel="noopener">News ▸</a></div></div>`}).join("")+`</div>`}
+$("v-drivers").addEventListener("click",ev=>{const f=ev.target.closest("[data-fol]"),pr=ev.target.closest("[data-prof]"),c=ev.target.closest("[data-pclose]");
+ if(f){const n=f.dataset.fol,s=f.dataset.fs;if(isF(n,s)){DRV=DRV.filter(d=>!(norm(d.n)===norm(n)&&d.s===s));toast("Unfollowed "+n+".")}else{DRV.push({n,s});toast("Following "+n+". Results and news are under Following.")}saveDRV();renderDrivers();renderProfile();return}
+ if(pr){showProfile(pr.dataset.prof,pr.dataset.fs);return}
+ if(c){prof=null;renderProfile()}});
 
 // ---------- tab scroller ----------
 const TSC=$("tabsc");
