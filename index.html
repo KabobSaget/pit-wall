@@ -50,6 +50,9 @@ h2{font-size:clamp(30px,4vw,44px);line-height:1.02;margin:0 0 6px;font-weight:90
 /* hero scene */
 .hero{position:relative;overflow:hidden;background:#07080a;isolation:isolate}
 .hero>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hkerb{display:none}
+@media(min-width:821px){.hero>svg{top:var(--hh,124px);height:calc(100% - var(--hh,124px))}
+ .hkerb{display:block;position:absolute;left:0;right:0;top:calc(var(--hh,124px) - 4px);height:4px;z-index:-1;background:repeating-linear-gradient(90deg,#e10600 0 28px,#f2f2f2 28px 56px);opacity:.85}}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 24px;padding-top:22px}
 .logo{display:flex;align-items:center;gap:12px}
 .logo b{font:italic 900 clamp(40px,6vw,64px)/.9 "Saira Condensed",sans-serif;letter-spacing:-.01em}
@@ -395,8 +398,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .menuP a:hover,.menuP a:focus-visible{border-left-color:var(--yel);background:#1f242b}.menuP a[aria-current]{border-left-color:var(--red);color:var(--yel)}
 @media(max-width:600px){.menuP{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .srcs{margin:0 0 14px}.srcs p{margin:6px 0 10px;color:#cfd3d9}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:56px;height:56px;border:0;background:var(--red);color:#fff;font:italic 900 14px "Saira Condensed",sans-serif;letter-spacing:.06em;cursor:pointer;box-shadow:0 8px 22px #000a;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);opacity:0;transform:translateY(12px);transition:opacity .2s,transform .2s}
+.totop span{font-size:16px;line-height:1}.totop.on{opacity:1;transform:none}.totop:hover,.totop:focus-visible{background:var(--yel);color:#000}
 .empty{padding:30px;text-align:center;color:var(--mute);background:var(--panel)}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0 40px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0 96px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);visibility:hidden;background:var(--yel);color:#000;font-weight:700;padding:12px 18px;max-width:min(92vw,540px);z-index:60;transition:transform .22s,visibility .22s}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 [hidden]{display:none!important}
@@ -406,7 +411,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="hero">
+<header class="hero" id="hero"><div class="hkerb" aria-hidden="true"></div>
 <svg id="trk" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
 <pattern id="mow" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><rect width="80" height="80" fill="#0f1c13"/><rect width="40" height="80" fill="#122216"/></pattern>
 <pattern id="chq" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="4" height="4" fill="#111"/><rect x="4" y="4" width="4" height="4" fill="#111"/></pattern>
@@ -416,6 +421,49 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <g fill="#3a3428" opacity=".9"><ellipse cx="1230" cy="420" rx="50" ry="30"/><ellipse cx="1390" cy="300" rx="40" ry="55"/><ellipse cx="300" cy="140" rx="60" ry="40"/><ellipse cx="90" cy="440" rx="40" ry="50"/></g>
 <g fill="#1c2026"><rect x="338" y="548" width="734" height="34"/><rect x="980" y="40" width="200" height="40"/></g>
 <g fill="#2a2f37"><rect x="350" y="553" width="22" height="24"/><rect x="380" y="553" width="22" height="24"/><rect x="410" y="553" width="22" height="24"/><rect x="440" y="553" width="22" height="24"/><rect x="470" y="553" width="22" height="24"/><rect x="500" y="553" width="22" height="24"/><rect x="530" y="553" width="22" height="24"/><rect x="560" y="553" width="22" height="24"/><rect x="590" y="553" width="22" height="24"/><rect x="620" y="553" width="22" height="24"/><rect x="650" y="553" width="22" height="24"/><rect x="680" y="553" width="22" height="24"/><rect x="710" y="553" width="22" height="24"/><rect x="740" y="553" width="22" height="24"/><rect x="770" y="553" width="22" height="24"/><rect x="800" y="553" width="22" height="24"/><rect x="830" y="553" width="22" height="24"/><rect x="860" y="553" width="22" height="24"/><rect x="890" y="553" width="22" height="24"/><rect x="920" y="553" width="22" height="24"/><rect x="950" y="553" width="22" height="24"/><rect x="980" y="553" width="22" height="24"/><rect x="1010" y="553" width="22" height="24"/><rect x="1040" y="553" width="22" height="24"/></g>
+<g id="scenery" opacity=".8">
+<ellipse cx="578" cy="224" rx="104" ry="27" fill="#11314a"/><ellipse cx="578" cy="224" rx="104" ry="27" fill="none" stroke="#2b5f80" stroke-width="2"/><path d="M520 220 h22 M590 230 h30 M610 214 h16" stroke="#5d93b8" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>
+<g transform="translate(448 166)"><rect width="16" height="7" rx="2" fill="#ece7db"/><rect x="3" height="2" width="10" fill="#d94b3d"/></g>
+<g transform="translate(470 171)"><rect width="16" height="7" rx="2" fill="#ece7db"/><rect x="3" height="2" width="10" fill="#f0a830"/></g>
+<g transform="translate(492 166)"><rect width="16" height="7" rx="2" fill="#ece7db"/><rect x="3" height="2" width="10" fill="#3a8fd9"/></g>
+<path d="M690 173 L695 165 L700 173 Z" fill="#4fb36a"/>
+<path d="M706 179 L711 171 L716 179 Z" fill="#e9e4d8"/>
+<path d="M724 173 L729 165 L734 173 Z" fill="#9b6cd9"/>
+<circle cx="712" cy="190" r="6" fill="#ff8a00" opacity=".18"/><circle cx="712" cy="190" r="2.2" fill="#ffb347"/>
+<g transform="translate(955 430)"><rect width="16" height="7" rx="2" fill="#ece7db"/><rect x="3" height="2" width="10" fill="#3a8fd9"/></g>
+<g transform="translate(977 430)"><rect width="16" height="7" rx="2" fill="#ece7db"/><rect x="3" height="2" width="10" fill="#4fb36a"/></g>
+<g transform="translate(999 430)"><rect width="16" height="7" rx="2" fill="#ece7db"/><rect x="3" height="2" width="10" fill="#e9e4d8"/></g>
+<g transform="translate(1021 430)"><rect width="16" height="7" rx="2" fill="#ece7db"/><rect x="3" height="2" width="10" fill="#9b6cd9"/></g>
+<path d="M965 456 L970 448 L975 456 Z" fill="#e9e4d8"/>
+<path d="M990 456 L995 448 L1000 456 Z" fill="#9b6cd9"/>
+<path d="M1015 456 L1020 448 L1025 456 Z" fill="#e0218a"/>
+<rect x="338" y="62" width="12" height="12" fill="#d94b3d" opacity=".9"/><path d="M338 62 L350 74 M350 62 L338 74" stroke="#0005" stroke-width="1"/>
+<rect x="353" y="65" width="11" height="6" rx="2" fill="#4fb36a"/>
+<rect x="372" y="62" width="12" height="12" fill="#f0a830" opacity=".9"/><path d="M372 62 L384 74 M384 62 L372 74" stroke="#0005" stroke-width="1"/>
+<rect x="387" y="65" width="11" height="6" rx="2" fill="#e9e4d8"/>
+<rect x="406" y="62" width="12" height="12" fill="#3a8fd9" opacity=".9"/><path d="M406 62 L418 74 M418 62 L406 74" stroke="#0005" stroke-width="1"/>
+<rect x="421" y="65" width="11" height="6" rx="2" fill="#9b6cd9"/>
+<rect x="440" y="62" width="12" height="12" fill="#4fb36a" opacity=".9"/><path d="M440 62 L452 74 M452 62 L440 74" stroke="#0005" stroke-width="1"/>
+<rect x="455" y="65" width="11" height="6" rx="2" fill="#e0218a"/>
+<rect x="474" y="62" width="12" height="12" fill="#e9e4d8" opacity=".9"/><path d="M474 62 L486 74 M486 62 L474 74" stroke="#0005" stroke-width="1"/>
+<rect x="489" y="65" width="11" height="6" rx="2" fill="#d94b3d"/>
+<rect x="508" y="62" width="12" height="12" fill="#9b6cd9" opacity=".9"/><path d="M508 62 L520 74 M520 62 L508 74" stroke="#0005" stroke-width="1"/>
+<rect x="523" y="65" width="11" height="6" rx="2" fill="#f0a830"/>
+<rect x="542" y="62" width="12" height="12" fill="#e0218a" opacity=".9"/><path d="M542 62 L554 74 M554 62 L542 74" stroke="#0005" stroke-width="1"/>
+<rect x="557" y="65" width="11" height="6" rx="2" fill="#3a8fd9"/>
+<rect x="576" y="62" width="12" height="12" fill="#d94b3d" opacity=".9"/><path d="M576 62 L588 74 M588 62 L576 74" stroke="#0005" stroke-width="1"/>
+<rect x="591" y="65" width="11" height="6" rx="2" fill="#4fb36a"/>
+<path d="M612 58 q3 -6 0 -12 q-3 -6 0 -12" stroke="#cfd3d9" stroke-width="1.2" fill="none" opacity=".35"/>
+<g transform="translate(1366 392)"><rect width="7" height="16" rx="2" fill="#ece7db"/><rect y="3" width="2" height="10" fill="#f0a830"/></g>
+<g transform="translate(1366 414)"><rect width="7" height="16" rx="2" fill="#ece7db"/><rect y="3" width="2" height="10" fill="#3a8fd9"/></g>
+<g transform="translate(1366 436)"><rect width="7" height="16" rx="2" fill="#ece7db"/><rect y="3" width="2" height="10" fill="#4fb36a"/></g>
+<path d="M1384 404 L1389 396 L1394 404 Z" fill="#9b6cd9"/>
+<path d="M1384 432 L1389 424 L1394 432 Z" fill="#e0218a"/>
+<circle cx="1400" cy="452" r="6" fill="#ff8a00" opacity=".18"/><circle cx="1400" cy="452" r="2.2" fill="#ffb347"/>
+<g transform="translate(24 300)"><rect width="16" height="7" rx="2" fill="#ece7db"/><rect x="3" height="2" width="10" fill="#3a8fd9"/></g>
+<path d="M28 326 L33 318 L38 326 Z" fill="#d94b3d"/>
+<path d="M42 330 L47 322 L52 330 Z" fill="#f0a830"/>
+</g>
 <path id="pitPath" d="M1110 500 Q1092 530 1050 530 L360 530 Q318 530 300 500" stroke="#2a2d33" stroke-width="16" fill="none"/>
 <path d="M360 538 L1050 538" stroke="#fff" stroke-width="1" stroke-dasharray="10 8" fill="none" opacity=".4"/><g font-family="Saira Condensed,sans-serif" font-style="italic" font-weight="900" font-size="13" fill="#ffd400" opacity=".75"><text x="1050" y="560">◀ PIT IN</text><text x="300" y="560">◀ PIT OUT</text></g>
 <path id="trkPath" d="M140 500 L1180 500 Q1320 500 1320 400 L1320 240 Q1320 160 1245 160 Q1190 160 1165 215 L1140 270 Q1115 320 1050 312 L900 290 Q820 270 790 200 Q760 120 660 120 L420 120 Q330 120 300 190 Q280 250 360 280 Q440 310 420 370 Q400 420 300 410 L190 400 Q110 400 105 450 Q100 500 140 500 Z" fill="none" stroke="#e8e8e8" stroke-width="46" stroke-linejoin="round"/>
@@ -619,6 +667,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
   </form>
   <div class="cside">
    <div class="card cut" style="--c:var(--yel)"><h3>Direct line</h3><p>Prefer email? Write to <a href="mailto:kabobsaget@usa.com?subject=Pit%20Wall%20feedback">kabobsaget@usa.com</a>.</p></div>
+   <div class="card cut" style="--c:#fff"><h3>Under the hood</h3><p>Pit Wall is open source. See the code, the README and every update on GitHub.</p><div class="acts"><a class="btn" href="https://github.com/KabobSaget/pit-wall" target="_blank" rel="noopener">GitHub: KabobSaget/pit-wall ▸</a></div></div>
    <div class="card cut" style="--c:#13a36b"><h3>What happens next</h3><p>Timing errors are checked against the official series calendar and fixed first. Feature ideas go on the board under Subscribe › What's coming.</p></div>
    <div class="card cut" style="--c:#3a3f47"><h3>Your radio log</h3><div id="fbLog"><p>No messages sent from this browser yet.</p></div></div>
   </div>
@@ -627,12 +676,13 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </main>
 
 <footer><div class="wrap">
- <p><b>Sources:</b> calendars as announced by Formula 1/FIA, FIA WEC, IMSA, SRO Motorsports Group, Supercars, the GT Association (Super GT), Dorna/FIM (MotoGP), MotoAmerica, INDYCAR, NASCAR, the FIA, Isle of Man TT Races and A.S.O. (Tour de France). Rows marked <b>Provisional</b> can still move. Session lists show each series' usual weekend format. Times marked ≈ are expected, based on the 2026 official timetable at the same track, and are replaced as 2027 times are published. The GT America list follows the SRO America calendar; confirm each round at gtamerica.us. Not affiliated with any series. Found a mistake? <a href="#contact">Radio the Pit Wall</a>.</p>
+ <p><b>Sources:</b> calendars as announced by Formula 1/FIA, FIA WEC, IMSA, SRO Motorsports Group, Supercars, the GT Association (Super GT), Dorna/FIM (MotoGP), MotoAmerica, INDYCAR, NASCAR, the FIA, Isle of Man TT Races and A.S.O. (Tour de France). Rows marked <b>Provisional</b> can still move. Session lists show each series' usual weekend format. Times marked ≈ are expected, based on the 2026 official timetable at the same track, and are replaced as 2027 times are published. The GT America list follows the SRO America calendar; confirm each round at gtamerica.us. Not affiliated with any series. Found a mistake? <a href="#contact">Radio the Pit Wall</a>. Source code on <a href="https://github.com/KabobSaget/pit-wall" target="_blank" rel="noopener">GitHub</a>.</p>
 </div></footer>
 
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dTitle" role="dialog"></aside>
 <div id="toast" role="status" aria-live="polite"></div>
+<button type="button" class="totop" id="toTop" aria-label="Back to top" hidden><span aria-hidden="true">▲</span>TOP</button>
 
 <script>
 {
@@ -794,7 +844,7 @@ const R=[
 ["gtwcau", 3, "Sydney", "Sydney Motorsport Park", "Eastern Creek, NSW", "Australia", "2027-07-23", "2027-07-25", "P"],
 ["gtwcau", 4, "Queensland Raceway", "Queensland Raceway", "Ipswich, QLD", "Australia", "2027-09-17", "2027-09-19", "P"],
 ["gtwcau", 5, "Bathurst", "Mount Panorama Circuit", "Bathurst, NSW", "Australia", "2027-10-29", "2027-10-31", "P"],
-["gtwcau", 6, "Round 6 (venue to be confirmed)", "TBC", "TBC", "Australia", "", "", "P"],
+["gtwcau", 6, "Round 6", "Venue to be confirmed", "TBC", "Australia", "", "", "P"],
 ["gtwcas", "1 & 2", "Sepang", "Sepang International Circuit", "Sepang", "Malaysia", "2027-04-03", "2027-04-04", "P"],
 ["gtwcas", "3 & 4", "Buriram", "Chang International Circuit", "Buriram", "Thailand", "2027-05-01", "2027-05-02", "P"],
 ["gtwcas", "5 & 6", "Suzuka", "Suzuka Circuit", "Suzuka", "Japan", "2027-06-12", "2027-06-13", "P"],
@@ -953,7 +1003,7 @@ function pills(e,cm){let t=`<span class="pill" style="${sv(e)}">${esc(SER[e.ser]
  if(e.f==="CHASE")t+=`<span class="pill w">The Chase</span>`;
  if(e.f.includes("P"))t+=`<span class="pill o">Provisional</span>`;
  if(isLive(e))t+=`<span class="pill lv">${LIVE}LIVE NOW</span>`;
- if(e.end<TODAY)t+=`<span class="pill o">Finished</span>`;return t}
+ if(e.end&&e.end<TODAY)t+=`<span class="pill o">Finished</span>`;return t}
 function dl(e){const a=D(e.start),b=D(e.end),m1=fmt(e.start,{month:"short"}),m2=fmt(e.end,{month:"short"});
  return{big:a.getTime()===b.getTime()?`${a.getUTCDate()}`:`${a.getUTCDate()}–${b.getUTCDate()}`,small:(m1===m2?m1:m1+"–"+m2)+" "+e.start.slice(0,4)}}
 
@@ -967,7 +1017,7 @@ function render(){
  else if(st.view==="list"){const op=[...document.querySelectorAll("#out details.evd[open]")].map(d=>d.id);$("out").innerHTML=listView(list,cm);op.forEach(id=>{const d=document.getElementById(id);if(d)d.open=true})}
  else $("out").innerHTML=calView(list);
  const tb=TBA.filter(e=>st.on.includes(e.ser));
- $("tbd").innerHTML=tb.length?`<div class="mo">Awaiting dates</div>`+tb.map(e=>`<div class="row cut" style="${sv(e)}"><span class="s"></span><div class="d"><b>TBA</b><small>${esc(e.rd)}</small></div><div class="m"><div>${pills(e)}</div><div class="t">${esc(e.name)}</div><div class="l">${esc(e.circuit)} · ${esc(e.city)}, ${esc(e.country)}${e.ser==="fiagt"?" · usually mid-to-late November":""}</div></div><div class="a"></div></div>`).join(""):"";
+ $("tbd").innerHTML=tb.length?`<div class="mo">Awaiting dates</div>`+tb.map(e=>`<div class="row cut" style="${sv(e)}"><span class="s"></span><div class="d"><b>TBA</b><small>${esc(/^\d{4}$/.test(String(e.rd))?e.rd:"2027")}</small></div><div class="m"><div>${pills(e)}</div><div class="t">${esc(e.name)}</div><div class="l">${esc([e.circuit,e.city].filter(x=>x&&x!=="TBC").concat(e.country).join(" · "))}${e.ser==="fiagt"?" · usually mid-to-late November":""}</div></div><div class="a"></div></div>`).join(""):"";
  hero();try{place()}catch(_){};if(!$("v-circuits").hidden)renderCircuits();if(!$("v-weeks").hidden)renderWeeks();if(!$("v-picks").hidden)renderPicks()}
 function listView(list,cm){let h="",mo="";
  for(const e of list){const m=fmt(e.start,{month:"long",year:"numeric"});if(m!==mo){h+=`<div class="mo">${esc(m)}</div>`;mo=m}
@@ -1280,6 +1330,13 @@ $("drvName").addEventListener("keydown",ev=>{const b=[...$("drvSug").querySelect
  else if(ev.key==="Enter"&&sugI>=0){ev.preventDefault();b[sugI].click()}else if(ev.key==="Escape")$("drvSug").hidden=true});
 $("drvSug").addEventListener("click",ev=>{const b=ev.target.closest("[data-sug]");if(b)followDrv(b.dataset.n,b.dataset.s)});
 document.addEventListener("click",ev=>{if(!ev.target.closest(".drvwrap"))$("drvSug").hidden=true});
+
+// ---------- header band height (desktop) + back to top ----------
+function setHH(){const t=document.querySelector(".hero .top");if(t)$("hero").style.setProperty("--hh",Math.round(t.getBoundingClientRect().bottom-$("hero").getBoundingClientRect().top+14)+"px")}
+setHH();window.addEventListener("resize",setHH);if(document.fonts)document.fonts.ready.then(setHH);
+const TT=$("toTop");function toTopState(){const on=window.scrollY>Math.max(700,innerHeight*0.9);if(on){TT.hidden=false;requestAnimationFrame(()=>TT.classList.add("on"))}else{TT.classList.remove("on");TT.hidden=true}}
+window.addEventListener("scroll",toTopState,{passive:true});toTopState();
+TT.addEventListener("click",()=>{window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});$("menuBtn").focus({preventScroll:true})});
 
 // ---------- Menu ----------
 function closeMenu(){const p=$("menuP");if(!p.hidden){p.hidden=true;$("menuBtn").setAttribute("aria-expanded","false")}}

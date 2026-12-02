@@ -49,7 +49,7 @@ Each session row shows where it streams: Apple TV for F1, Peacock and YouTube fo
 ![Phone view of the British Grand Prix weekend, with expected session times and streaming services](screenshots/2-phone-weekend-sessions.png)
 
 ### Timing Tower and live state
-The home screen shows an animated aerial race track (cars lap clockwise and peel into the pit lane for stops), a countdown scoreboard for the next event and a **Timing Tower** with quick presets: *Next 5 races, This week, My Garage, USA, Europe, Middle East* and *Asia/Pacific*. When a weekend is underway, a red **LIVE NOW** light appears.
+The home screen shows an animated aerial race track: cars lap clockwise and peel into the pit lane for stops, around an infield lake with campers and a tailgate row outside the fence. It also has a countdown scoreboard for the next event and a **Timing Tower** with quick presets: *Next 5 races, This week, My Garage, USA, Europe, Middle East* and *Asia/Pacific*. When a weekend is underway, a red **LIVE NOW** light appears.
 
 ### Countdowns
 A live countdown to the next green flag for every series you follow.
@@ -80,11 +80,11 @@ The .ics files work with Apple Calendar (iPhone, iPad, Mac), Google Calendar (An
 | **News** | Official news pages for every series |
 | **Picks** | Call the winner before each race |
 | **Subscribe** | Add whole seasons to your calendar |
-| **Contact** | Send feedback, report a wrong date or ask for a new series |
+| **Contact** | Send feedback, report a wrong date or ask for a new series, and find the GitHub repository |
 | **Glossary** | 30 racing terms, from apex to undercut |
 | **Flags 101** | Race flags explained, with a quick quiz |
 
-A **Menu** button under the time-zone picker lists every section in alphabetical order, and the tab bar scrolls sideways on smaller screens.
+A **Menu** button beside the time-zone picker lists every section in alphabetical order, the tab bar and Timing Tower presets scroll sideways with arrow buttons, and a **TOP** button appears once you scroll down so you can jump back to the top.
 
 ![Phone view with the section menu open](screenshots/4-phone-menu.png)
 
@@ -143,7 +143,7 @@ Pit Wall is a single HTML file with no build step, no server and no database. Yo
 - Live F1 standings load from the public Jolpica (Ergast) API when the site is hosted online.
 - To double-check a session time, use the series' official site or app, or [RACER's What's On](https://racer.com/watch/whats-on), a weekly guide to every series with start times (Eastern Time) and where to watch. Pit Wall links to both from the **Watch** tab.
 
-Found a mistake? Use the **Contact** tab in the app. Every message is read.
+Found a mistake? Use the **Contact** tab in the app. Every message is read. The source code lives at [github.com/KabobSaget/pit-wall](https://github.com/KabobSaget/pit-wall).
 
 ---
 
