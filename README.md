@@ -1,2 +1,147 @@
-# pit-wall
-For Motorsports: Track every series, every weekend, every session. The rest of 2026 and the full 2027 season calendar tracker.
+# Pit Wall · Motorsport Calendar
+
+**Every series. Every weekend. Every session.**
+
+**Live app:** https://kabobsaget.github.io/pit-wall/
+
+Pit Wall is a free motorsport schedule tracker for fans who follow more than one series. It keeps every race weekend in one place: dates, circuits and sessions in your own time zone, where to watch, and one-tap adding to your phone or computer calendar. It covers the rest of the 2026 season and the full 2027 season.
+
+It runs in any modern browser on phones, tablets and desktop PCs, and you can install it to your home screen or desktop like an app. There's no sign-up, no ads and no tracking.
+
+![Pit Wall home screen on desktop, showing a live race weekend and the timing tower](screenshots/1-desktop-home-live.png)
+
+---
+
+## Why Pit Wall?
+
+Following motorsport means juggling a dozen official websites, each with its own time zone, its own app and its own TV deal. Pit Wall puts them side by side so you can answer the questions that matter in seconds:
+
+- **What's on this weekend, and when in *my* time?**
+- **Where can I watch practice, qualifying and the race?**
+- **What's next for each series I follow?**
+- **How do I get the whole season into my calendar without typing it in?**
+
+## Series covered
+
+| Cars | Two wheels |
+|---|---|
+| Formula 1 | MotoGP |
+| FIA World Endurance Championship (WEC) | MotoAmerica Superbike |
+| IMSA WeatherTech SportsCar Championship | Isle of Man TT |
+| IMSA Michelin Pilot Challenge | Tour de France *(cycling, included by request)* |
+| IMSA VP Racing SportsCar Challenge | |
+| NTT IndyCar Series | |
+| NASCAR Cup Series | |
+| GT World Challenge America, Europe, Asia and Australia | |
+| GT America | |
+| Super GT | |
+| FIA GT World Cup (Macau) | |
+| Supercars Championship | |
+
+## Features
+
+### Race schedule with full weekends
+Every event opens into its weekend: free practice, Sprint qualifying, Sprints, qualifying and the race. Published session times are converted to your time zone. For 2027 rounds without official times yet, Pit Wall shows **expected times (marked ≈)** based on the 2026 official timetable at the same track, and replaces them as each series publishes its schedule.
+
+### Where to watch, session by session
+Each session row shows where it streams: Apple TV for F1, Peacock and YouTube for IMSA, FOX for IndyCar, the network for each part of the NASCAR season, GT World on YouTube, TT+ for the Isle of Man TT and more. The **Watch** tab lists TV, free options and official live-timing apps for every series.
+
+![Phone view of the British Grand Prix weekend, with expected session times and streaming services](screenshots/2-phone-weekend-sessions.png)
+
+### Timing Tower and live state
+The home screen shows an animated aerial race track, a countdown scoreboard for the next event and a **Timing Tower** with quick presets: *Next 5 races, This week, 30 days, My Garage, USA, Europe, Middle East* and *Asia/Pacific*. When a weekend is underway, a red **LIVE NOW** light appears.
+
+### Countdowns
+A live countdown to the next green flag for every series you follow.
+
+![Tablet view of the Countdowns tab](screenshots/3-tablet-countdowns.png)
+
+### Add to your calendar
+- **+ Cal** on any timed session adds just that session.
+- **Add weekend (.ics)** adds the whole event.
+- **Subscribe** adds a full season for one series, or every series you follow, in one file.
+- **Google Calendar** links on every event.
+
+The .ics files work with Apple Calendar (iPhone, iPad, Mac), Google Calendar (Android and web) and Outlook (Windows). Sessions whose times are still TBA are left out, so your calendar never holds made-up times.
+
+![Desktop view of the Subscribe tab with season calendar downloads for each series](screenshots/5-desktop-subscribe.png)
+
+### More tabs
+| Tab | What it does |
+|---|---|
+| **Circuits** | Every venue, with the series that race there |
+| **Race weeks** | A season heatmap of the busiest weekends |
+| **Head to head** | Compare two series' calendars and next races |
+| **Standings** | Live F1 standings, plus links to every series' official tables |
+| **2026 recap** | Champions and season summaries |
+| **My drivers** | Search verified grids (F1, MotoGP, IndyCar, Supercars and more) and follow drivers and riders |
+| **News** | Official news pages for every series |
+| **Flags 101** | Race flags explained, with a quick quiz |
+| **Glossary** | 30 racing terms, from apex to undercut |
+| **Picks** | Call the winner before each race |
+| **Contact** | Send feedback, report a wrong date or ask for a new series |
+| **Trip planner** | Plan a race trip in track time, with travel links and a packing checklist |
+
+A **Menu** button under the time-zone picker lists every section, and the tab bar scrolls sideways on smaller screens.
+
+![Phone view with the section menu open](screenshots/4-phone-menu.png)
+
+### Built for every screen
+Pit Wall adapts to phones, tablets and desktop monitors. Pick any time zone from the **Time in** selector in the top right, and every published time follows it.
+
+---
+
+## Install it like an app
+
+Pit Wall is an installable web app, with its own home-screen icon and a full-screen view.
+
+| Device | How to install |
+|---|---|
+| **iPhone / iPad** (Safari) | Tap **Share** → **Add to Home Screen** |
+| **Android** (Chrome) | Tap **⋮** → **Install app** (or **Add to Home screen**) |
+| **Windows / Mac** (Chrome or Edge) | Click the **install** icon in the address bar, or **⋮** → **Install Pit Wall** |
+
+### Icons and thumbnails
+
+All the icons are in the `icons/` folder:
+
+| File | Used for |
+|---|---|
+| `apple-touch-icon.png` (180), `-167`, `-152`, `-120` | iPhone and iPad home screen |
+| `ios-appstore-1024.png` | Master icon for App Store listings |
+| `android-48` … `android-512.png` | Android launcher and install prompt |
+| `android-maskable-192/512.png` | Android adaptive (round or squircle) icons |
+| `favicon.ico`, `favicon-16/32/48.png` | Browser tabs and bookmarks |
+| `desktop-256.png`, `windows-tile-310.png` | Desktop shortcuts and Windows tiles |
+| `og-image.png` (1200×630) | Link-preview thumbnail when the site is shared |
+
+---
+
+## Deploy on GitHub Pages
+
+1. Copy these files to the root of your GitHub repository, keeping the folders:
+   ```
+   index.html
+   manifest.webmanifest
+   README.md
+   icons/
+   screenshots/
+   ```
+2. In the repository, go to **Settings → Pages**, set the source to **Deploy from a branch**, then choose `main` and `/ (root)`.
+3. After a minute the site is live at `https://<your-username>.github.io/<repository-name>/`.
+4. If you move the site to a new address, update the `og:url` and `og:image` tags in `index.html` so link previews keep working.
+
+Pit Wall is a single HTML file with no build step, no server and no database. Your settings (followed series, My Garage, picks, drivers) are saved only in your own browser.
+
+## Data and accuracy
+
+- Calendars come from the official series announcements: Formula 1/FIA, FIA WEC, IMSA, SRO Motorsports Group, INDYCAR, NASCAR, Supercars, the GT Association, Dorna/FIM, MotoAmerica, Isle of Man TT Races and A.S.O.
+- Rounds marked **Provisional** can still move. Times marked **≈** are estimates until each series publishes its official timetable.
+- Streaming and TV information is for the United States unless stated, and broadcast deals change. Always check the series' official site, linked on every event, before race day.
+- Live F1 standings load from the public Jolpica (Ergast) API when the site is hosted online.
+
+Found a mistake? Use the **Contact** tab in the app. Every message is read.
+
+---
+
+*Pit Wall is a fan-made tool and is not affiliated with, endorsed by or connected to any racing series, team, broadcaster or governing body. All series names and trademarks belong to their owners.*
