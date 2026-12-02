@@ -1462,7 +1462,9 @@ $("drvCount").textContent=DRVDB.length;
 // driver data helpers: verified team from DRVDB; bio from Wikipedia; F1 results from Jolpica (both load when hosted)
 const isF=(n,s)=>DRV.some(d=>norm(d.n)===norm(n)&&d.s===s);
 const dbOf=(n,s)=>DRVDB.find(d=>norm(d.n)===norm(n)&&d.s===s)||DRVDB.find(d=>norm(d.n)===norm(n));
-const newsUrl=n=>"https://news.google.com/search?q="+encodeURIComponent('"'+n+'"');
+const NEWSKW={f1:['"Formula 1"',"F1"],wec:["WEC",'"Le Mans"'],imsa:["IMSA"],mpc:["IMSA",'"Pilot Challenge"'],vp:["IMSA",'"VP Racing"'],indy:["IndyCar","INDYCAR"],nxt:['"Indy NXT"',"IndyCar"],nascar:["NASCAR"],gtwca:['"GT World Challenge"',"SRO"],gtwce:['"GT World Challenge"',"SRO"],gtwcas:['"GT World Challenge"',"SRO"],gtwcau:['"GT World Challenge"',"SRO"],gta:['"GT America"',"SRO"],sgt:['"Super GT"'],fiagt:['"GT World Cup"',"Macau"],sc:["Supercars"],motogp:["MotoGP"],moto:["MotoAmerica"],iomtt:['"Isle of Man TT"'],tdf:['"Tour de France"']};
+const newsUrl=(n,s,t)=>{const k=SER[s]?.k,b=t?tBase(t).replace(/\s*\(.*?\)\s*/g," ").replace(/\s+(with|powered by|by)\s.*$/i,"").trim():"",w=[...(b?['"'+b+'"']:[]),...(NEWSKW[s]||[]),...(k==="cycle"?["cycling"]:k==="bike"?['"motorcycle racing"',"rider"]:['"racing driver"','"race car"',"motorsport"])];
+ return"https://news.google.com/search?q="+encodeURIComponent('"'+n+'" ('+[...new Set(w)].join(" OR ")+")")+"&hl=en-US&gl=US&ceid=US:en"};
 const resUrl=s=>SER[s].st||SER[s].url;
 const wikiSearch=n=>"https://en.wikipedia.org/w/index.php?search="+encodeURIComponent(n);
 const dslug=n=>norm(n).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -1514,7 +1516,7 @@ function starBtn(n,s,big){const f=isF(n,s);return`<button type="button" class="d
 function renderProfile(){if(!prof){$("drvProf").innerHTML="";return}const {n,s}=prof,d=dbOf(n,s),team=d&&d.s===s?d.t:"",nx=EV.find(e=>e.ser===s&&e.end>=TODAY&&String(e.rd)!=="T");
  $("drvProf").innerHTML=`<article class="dprof cut" style="--c:${SER[s].c}"><div class="dph"><div><span class="pill" style="${sv({ser:s})}">${esc(SER[s].s)}</span><h3>${esc(n)}</h3></div>${starBtn(n,s,1)}</div>
   <dl class="facts"><dt>Current team</dt><dd>${team?esc(team):"Not in our verified grids yet"}</dd><dt>Series</dt><dd>${esc(SER[s].n)}</dd>${team?linksHTML(n,s,team):""}${d&&d.s===s?`<dt>Team source</dt><dd>${esc(d.src)}</dd>`:""}${nx?`<dt>Next race</dt><dd><a href="#" data-open="${nx.id}">${esc(rangeLbl(nx))} ${esc(nx.start.slice(0,4))} · ${esc(nx.name)}</a></dd>`:""}</dl>
-  ${bioHTML(n,s)}${dbLinks(n,s)}<div class="dlinks">${s==="f1"?`<div class="dl1"><span class="dlb">Latest results</span>${resHTML(n,s)}</div>`:""}<div class="acts">${s!=="f1"?resHTML(n,s):""}<a class="btn" href="${newsUrl(n)}" target="_blank" rel="noopener">${esc(n)} news ▸</a><a class="btn" href="${SER[s].news}" target="_blank" rel="noopener">${esc(SER[s].s)} news ▸</a><button type="button" class="btn" data-pclose>Close</button></div></div></article>`}
+  ${bioHTML(n,s)}${dbLinks(n,s)}<div class="dlinks">${s==="f1"?`<div class="dl1"><span class="dlb">Latest results</span>${resHTML(n,s)}</div>`:""}<div class="acts">${s!=="f1"?resHTML(n,s):""}<a class="btn" href="${newsUrl(n,s,team)}" target="_blank" rel="noopener">${esc(n)} news ▸</a><a class="btn" href="${SER[s].news}" target="_blank" rel="noopener">${esc(SER[s].s)} news ▸</a><button type="button" class="btn" data-pclose>Close</button></div></div></article>`}
 function renderDrivers(){$("drvN").textContent=DRV.length?`(${DRV.length})`:"";
  if(!DRV.length){$("drvOut").innerHTML=`<div class="empty cut">No drivers followed yet. Search for a name above and tap ☆ Follow.</div>`;return}
  DRV.filter(d=>d.s==="f1").forEach(d=>{if(F1RES[norm(d.n)]===undefined)loadF1(d.n).then(()=>{if(!$("v-drivers").hidden)renderDrivers()})});
@@ -1523,7 +1525,7 @@ function renderDrivers(){$("drvN").textContent=DRV.length?`(${DRV.length})`:"";
   <p>${esc(SER[d.s].s)}${team?` · <b>${esc(team)}</b>`:""}</p>
   ${nx?`<p class="mute">Next: <a href="#" data-open="${nx.id}">${esc(rangeLbl(nx))} · ${esc(nx.name)}</a>${isLive(nx)?` <span class="pill lv">${LIVE}LIVE</span>`:""} · watch on <b style="color:var(--yel)">${esc(tvOf(nx))}</b></p>`:`<p class="mute">No upcoming races listed.</p>`}
   ${d.s==="f1"?`<div class="dl1"><span class="dlb">Latest results</span>${resHTML(d.n,d.s)}</div>`:""}
-  <div class="acts"><button type="button" class="btn red" data-prof="${esc(d.n)}" data-fs="${d.s}">Bio &amp; team</button>${d.s!=="f1"?resHTML(d.n,d.s):""}<a class="btn" href="${newsUrl(d.n)}" target="_blank" rel="noopener">News ▸</a></div></div>`}).join("")+`</div>`}
+  <div class="acts"><button type="button" class="btn red" data-prof="${esc(d.n)}" data-fs="${d.s}">Bio &amp; team</button>${d.s!=="f1"?resHTML(d.n,d.s):""}<a class="btn" href="${newsUrl(d.n,d.s,team)}" target="_blank" rel="noopener">News ▸</a></div></div>`}).join("")+`</div>`}
 $("v-drivers").addEventListener("click",ev=>{const f=ev.target.closest("[data-fol]"),pr=ev.target.closest("[data-prof]"),c=ev.target.closest("[data-pclose]");
  if(f){const n=f.dataset.fol,s=f.dataset.fs;if(isF(n,s)){DRV=DRV.filter(d=>!(norm(d.n)===norm(n)&&d.s===s));toast("Unfollowed "+n+".")}else{DRV.push({n,s});toast("Following "+n+". Results and news are under Following.")}saveDRV();renderDrivers();renderProfile();return}
  if(pr){showProfile(pr.dataset.prof,pr.dataset.fs);return}
