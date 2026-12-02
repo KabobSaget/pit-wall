@@ -75,7 +75,7 @@ The .ics files work with Apple Calendar (iPhone, iPad, Mac), Google Calendar (An
 | **Head-2-Head** | Compare two series' calendars and next races |
 | **Standings** | Live F1 standings, plus links to every series' official tables |
 | **2026 Recap** | Champions and season summaries |
-| **My Drivers** | Search verified grids (F1, MotoGP, IndyCar, Supercars and more) to see a driver's bio (from Wikipedia) and current team, then ★ follow them to keep their latest results (live for F1), next race and news in one place |
+| **My Drivers** | Search 700+ drivers and riders from the F1, MotoGP, Supercars and NASCAR Cup grids, the IndyCar line-up and the 2026 IMSA WeatherTech, Michelin Pilot Challenge, VP Racing SportsCar Challenge, WEC and GT World Challenge America entry lists. Each profile shows their current team, a Wikipedia bio when one exists, and links to DriverDB, 51GT3, LapRaptor and Racing Sports Cars. ★ Follow a driver to keep their latest results (live for F1), next race and news in one place |
 | **Watch** | TV, streaming and official live timing for every series |
 | **News** | Official news pages for every series |
 | **Picks** | Call the winner before each race |
