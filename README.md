@@ -49,7 +49,7 @@ Each session row shows where it streams: Apple TV for F1, Peacock and YouTube fo
 ![Phone view of the British Grand Prix weekend, with expected session times and streaming services](screenshots/2-phone-weekend-sessions.png)
 
 ### Timing Tower and live state
-The home screen shows an animated aerial race track, a countdown scoreboard for the next event and a **Timing Tower** with quick presets: *Next 5 races, This week, 30 days, My Garage, USA, Europe, Middle East* and *Asia/Pacific*. When a weekend is underway, a red **LIVE NOW** light appears.
+The home screen shows an animated aerial race track (cars lap clockwise and peel into the pit lane for stops), a countdown scoreboard for the next event and a **Timing Tower** with quick presets: *Next 5 races, This week, My Garage, USA, Europe, Middle East* and *Asia/Pacific*. When a weekend is underway, a red **LIVE NOW** light appears.
 
 ### Countdowns
 A live countdown to the next green flag for every series you follow.
@@ -71,16 +71,18 @@ The .ics files work with Apple Calendar (iPhone, iPad, Mac), Google Calendar (An
 |---|---|
 | **Circuits** | Every venue, with the series that race there |
 | **Race weeks** | A season heatmap of the busiest weekends |
-| **Head to head** | Compare two series' calendars and next races |
+| **Countdowns** | A live countdown to the next green flag for every series |
+| **Head-2-Head** | Compare two series' calendars and next races |
 | **Standings** | Live F1 standings, plus links to every series' official tables |
 | **2026 recap** | Champions and season summaries |
-| **My drivers** | Search verified grids (F1, MotoGP, IndyCar, Supercars and more) and follow drivers and riders |
+| **My Drivers** | Search verified grids (F1, MotoGP, IndyCar, Supercars and more) and follow drivers and riders |
+| **Watch** | TV, streaming and official live timing for every series |
 | **News** | Official news pages for every series |
-| **Flags 101** | Race flags explained, with a quick quiz |
-| **Glossary** | 30 racing terms, from apex to undercut |
 | **Picks** | Call the winner before each race |
+| **Subscribe** | Add whole seasons to your calendar |
 | **Contact** | Send feedback, report a wrong date or ask for a new series |
-| **Trip planner** | Plan a race trip in track time, with travel links and a packing checklist |
+| **Glossary** | 30 racing terms, from apex to undercut |
+| **Flags 101** | Race flags explained, with a quick quiz |
 
 A **Menu** button under the time-zone picker lists every section, and the tab bar scrolls sideways on smaller screens.
 
