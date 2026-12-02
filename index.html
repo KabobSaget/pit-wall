@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pit Wall · Motorsport Calendar</title>
+<meta name="theme-color" content="#0b0c0e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pit Wall">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="icon" href="icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icons/apple-touch-icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/apple-touch-icon-152.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="msapplication-TileImage" content="icons/windows-tile-310.png">
+<meta name="msapplication-TileColor" content="#0b0c0e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Saira+Semi+Condensed:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +54,7 @@ h2{font-size:clamp(30px,4vw,44px);line-height:1.02;margin:0 0 6px;font-weight:90
 /* scoreboard (broadcast style) */
 .sb{position:relative;background:linear-gradient(180deg,#0a0b0e40,#0a0b0e66);backdrop-filter:blur(6px) saturate(1.2);-webkit-backdrop-filter:blur(6px) saturate(1.2);border:1px solid #ffffff2e;box-shadow:0 30px 60px #000c;--cut:16px;cursor:pointer}
 .sb:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
-.sbtop{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--c);color:var(--t);padding:7px 16px;font:italic 800 15px "Saira Condensed",sans-serif;letter-spacing:.02em}
+.sbtop .lv{white-space:nowrap;margin-left:auto}.sbtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;background:var(--c);color:var(--t);padding:7px 16px;font:italic 800 15px "Saira Condensed",sans-serif;letter-spacing:.02em}
 .sbtop .lv{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .sig{display:inline-flex;padding:3px;background:#000;border-radius:50%;flex:none}
 .sig i{width:9px;height:9px;border-radius:50%;background:#21e05a;box-shadow:0 0 7px #21e05a;animation:gl 2s ease-in-out infinite}
@@ -102,7 +116,7 @@ h2{font-size:clamp(30px,4vw,44px);line-height:1.02;margin:0 0 6px;font-weight:90
 /* nav */
 nav.tabs{position:sticky;top:0;z-index:20;background:#0b0c0ef2;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
 nav.tabs .wrap{display:flex;align-items:stretch;gap:0;padding:0}
-.tabsc{display:flex;gap:2px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#e10600 #15171b;flex:1;min-width:0;padding:0 4px;-webkit-overflow-scrolling:touch}
+.tabsc{position:relative;display:flex;gap:2px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#e10600 #15171b;flex:1;min-width:0;padding:0 4px;-webkit-overflow-scrolling:touch}
 .tabsc::-webkit-scrollbar{height:4px}.tabsc::-webkit-scrollbar-thumb{background:#e10600}.tabsc::-webkit-scrollbar-track{background:#15171b}
 .tarr{flex:none;appearance:none;border:0;background:#15171b;color:#fff;width:40px;font-size:18px;cursor:pointer}
 .tarr:disabled{opacity:.25;cursor:default}
@@ -140,7 +154,7 @@ input[type=search]{flex:1 1 240px}
 .row .s{background:var(--c)}
 .row .d{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 6px;border-right:1px solid var(--line);line-height:1}
 .row .d b{font:italic 900 26px "Saira Condensed",sans-serif;white-space:nowrap}
-.row .d small{font:700 13px "Saira Semi Condensed",sans-serif;color:var(--mute);margin-top:3px;white-space:nowrap}
+.row .d small{font:700 13px "Saira Semi Condensed",sans-serif;color:var(--mute);margin-top:3px;text-align:center;line-height:1.15}
 .row .m{padding:10px 14px}
 .row .t{font:italic 800 21px/1.1 "Saira Condensed",sans-serif}
 .row .l{color:var(--mute);font-size:14px}
@@ -196,6 +210,8 @@ input[type=search]{flex:1 1 240px}
 .ss .dd{font:italic 800 16px "Saira Condensed",sans-serif;white-space:nowrap}
 .ss .tm{font-variant-numeric:tabular-nums;color:var(--yel);white-space:nowrap;font-weight:700}
 .ss .tm.na{color:var(--mute);font-weight:400}
+.ss .strm{grid-column:2/-1;color:#9aa3ad;font-size:12.5px;margin-top:-2px}
+@media(max-width:520px){.ss li{grid-template-columns:96px minmax(0,1fr);row-gap:2px;column-gap:8px}.ss .dd{font-size:13px}.ss li>span:nth-child(3){grid-column:2;justify-self:start}}.ss .tm.exp{color:#ffe680;font-weight:600}
 .ss button{border:0;background:none;color:var(--red);font:italic 800 15px "Saira Condensed",sans-serif;cursor:pointer;min-height:36px}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 .warn{background:#ff2d5522;border-left:4px solid #ff2d55;padding:8px 12px;font-size:15px}
@@ -314,7 +330,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sug .nos{padding:12px;color:var(--mute);font-size:14px}
 .cdc{appearance:none;border:0;text-align:left;cursor:pointer;background:var(--panel);color:var(--ink);padding:0;display:flex;flex-direction:column;font:inherit;--cut:12px}
 .cdh{display:flex;justify-content:space-between;align-items:center;background:var(--c);color:var(--t);padding:7px 12px;font:italic 900 20px "Saira Condensed",sans-serif}
-.cdh span{font:700 12px "Saira Semi Condensed",sans-serif;font-style:normal}
+.cdh{gap:10px;line-height:1.05}.cdh span{font:700 12px "Saira Semi Condensed",sans-serif;font-style:normal;white-space:nowrap}
 .cdt{display:flex;align-items:baseline;gap:3px;padding:12px 14px 4px}
 .cdt b{font:800 42px/1 "Saira Condensed",sans-serif;font-variant-numeric:tabular-nums}.cdt small{font:700 13px "Saira Semi Condensed",sans-serif;color:var(--mute);margin-right:8px}
 .cdt .lvn{display:flex;align-items:center;gap:8px;color:#ff5a5a;font:800 22px "Saira Condensed",sans-serif}
@@ -324,6 +340,48 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .gli summary{cursor:pointer;padding:11px 14px;font:italic 800 19px "Saira Condensed",sans-serif;list-style:none;display:flex;justify-content:space-between}
 .gli summary::-webkit-details-marker{display:none}.gli summary::after{content:"+";color:var(--mute)}.gli[open] summary::after{content:"−"}
 .gli p{margin:0;padding:0 14px 12px;color:#cfd3d9;font-size:15px}
+
+.ctc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.ctc{grid-template-columns:1fr}}
+.cside{display:grid;gap:12px}.cside a{color:var(--yel)}
+.radio{background:var(--panel);padding:0 18px 18px;display:grid;gap:14px;border-top:4px solid var(--red);--cut:14px}
+.rhd{display:flex;align-items:center;gap:10px;margin:0 -18px;padding:9px 18px;background:repeating-linear-gradient(-45deg,#111 0 10px,#16181c 10px 20px);font:800 14px "Saira Semi Condensed",sans-serif;letter-spacing:.14em;color:#9ff0b9}
+.rch{margin-left:auto;color:var(--mute);letter-spacing:.08em}
+.rhd{white-space:nowrap}@media(max-width:440px){.rch{display:none}}
+.tops{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.tops legend,.fld,.rate .fl{font:700 13px "Saira Semi Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:0;margin-bottom:6px}
+.tops label{position:relative;cursor:pointer}
+.tops input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.tops span{display:block;height:100%;box-sizing:border-box;padding:9px 11px;background:#14161a;border:1px solid #2a2e35;border-left:4px solid #2a2e35;font:italic 800 18px/1.1 "Saira Condensed",sans-serif;color:#fff}
+.tops small{display:block;font:400 13px "Saira Semi Condensed",sans-serif;color:var(--mute);margin-top:3px}
+.tops input:checked+span{border-color:var(--yel);background:#1d1f16}
+.tops input:focus-visible+span{outline:2px solid var(--yel);outline-offset:2px}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.fr2{grid-template-columns:1fr}}
+.fld{display:flex;flex-direction:column;gap:6px;margin:0;position:relative}.fld i{text-transform:none;letter-spacing:0;font-weight:400;font-style:normal}
+.fld input,.fld select,.fld textarea{font:16px "Saira Semi Condensed",sans-serif;padding:9px 12px;min-height:44px;border:1px solid var(--line);background:#14161a;color:var(--ink);border-radius:0;text-transform:none;letter-spacing:0;width:100%;box-sizing:border-box}
+.fld textarea{resize:vertical;min-height:130px}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--yel);outline-offset:-1px}
+.fld [aria-invalid=true]{border-color:#ff5a5a}
+.cnt{align-self:flex-end;font-weight:400;letter-spacing:0;text-transform:none}
+.rate{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.rate .fl{margin:0}
+.leds{display:flex;gap:6px}.leds button{width:28px;height:28px;border-radius:50%;border:2px solid #2a2e35;background:#0b0c0e;cursor:pointer;padding:0}
+.leds button.on:nth-child(-n+2){background:#21d07a;box-shadow:0 0 10px #21d07a}.leds button.on:nth-child(3),.leds button.on:nth-child(4){background:var(--yel);box-shadow:0 0 10px var(--yel)}.leds button.on:nth-child(5){background:var(--red);box-shadow:0 0 12px var(--red)}
+.leds button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.rlab{color:var(--mute);font-size:14px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px}
+.fact{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.ferr{color:#ff7a7a;font-size:14.5px}
+.fdone{background:#0f1a13;border-left:4px solid #21d07a;padding:12px 14px}.fdone b{font:italic 800 20px "Saira Condensed",sans-serif;display:block}.fdone p{margin:4px 0 0;color:#cfd3d9}.fdone .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#fbLog p{margin:0}.lg{border-top:1px solid #23272e;padding:7px 0;font-size:14px;color:#cfd3d9}.lg:first-child{border-top:0}.lg small{display:block;color:var(--mute)}
+.topR{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;max-width:520px}
+.mwrap{position:relative;flex-basis:100%;display:flex;justify-content:flex-end}
+.menuBtn{appearance:none;display:inline-flex;align-items:center;gap:9px;background:#000b;color:#fff;border:1px solid #3a3f47;padding:7px 14px;font:italic 800 17px "Saira Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;min-height:40px}
+.menuBtn:hover,.menuBtn[aria-expanded="true"]{border-color:var(--yel);color:var(--yel)}
+.hb{display:inline-flex;flex-direction:column;gap:3px}.hb i{display:block;width:16px;height:2px;background:currentColor}
+.menuP{position:absolute;right:0;top:calc(100% + 6px);z-index:40;background:#0f1114f7;border:1px solid #3a3f47;border-top:3px solid var(--red);box-shadow:0 18px 40px #000c;padding:10px;display:grid;grid-template-columns:repeat(3,minmax(140px,1fr));gap:4px;width:min(520px,calc(100vw - 32px))}
+.menuP[hidden]{display:none}
+.menuP a{color:#fff;text-decoration:none;padding:9px 12px;font:italic 800 18px "Saira Condensed",sans-serif;border-left:3px solid transparent;background:#16191e}
+.menuP a:hover,.menuP a:focus-visible{border-left-color:var(--yel);background:#1f242b}.menuP a[aria-current]{border-left-color:var(--red);color:var(--yel)}
+@media(max-width:600px){.menuP{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .empty{padding:30px;text-align:center;color:var(--mute);background:var(--panel)}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0 40px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);visibility:hidden;background:var(--yel);color:#000;font-weight:700;padding:12px 18px;max-width:min(92vw,540px);z-index:60;transition:transform .22s,visibility .22s}
@@ -342,24 +400,24 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07080a" stop-opacity=".25"/><stop offset=".4" stop-color="#07080a" stop-opacity=".05"/><stop offset=".75" stop-color="#07080a" stop-opacity=".35"/><stop offset="1" stop-color="#07080a" stop-opacity=".8"/></linearGradient>
 </defs>
 <rect width="1440" height="600" fill="url(#mow)"/>
-<g fill="#3a3428" opacity=".9"><ellipse cx="1120" cy="470" rx="70" ry="40"/><ellipse cx="1350" cy="200" rx="60" ry="55"/><ellipse cx="300" cy="140" rx="60" ry="40"/><ellipse cx="90" cy="440" rx="40" ry="50"/></g>
+<g fill="#3a3428" opacity=".9"><ellipse cx="1230" cy="420" rx="50" ry="30"/><ellipse cx="1390" cy="300" rx="40" ry="55"/><ellipse cx="300" cy="140" rx="60" ry="40"/><ellipse cx="90" cy="440" rx="40" ry="50"/></g>
 <g fill="#1c2026"><rect x="250" y="548" width="620" height="34"/><rect x="980" y="40" width="200" height="40"/></g>
 <g fill="#2a2f37"><rect x="262" y="553" width="22" height="24"/><rect x="292" y="553" width="22" height="24"/><rect x="322" y="553" width="22" height="24"/><rect x="352" y="553" width="22" height="24"/><rect x="382" y="553" width="22" height="24"/><rect x="412" y="553" width="22" height="24"/><rect x="442" y="553" width="22" height="24"/><rect x="472" y="553" width="22" height="24"/><rect x="502" y="553" width="22" height="24"/><rect x="532" y="553" width="22" height="24"/><rect x="562" y="553" width="22" height="24"/><rect x="592" y="553" width="22" height="24"/><rect x="622" y="553" width="22" height="24"/><rect x="652" y="553" width="22" height="24"/><rect x="682" y="553" width="22" height="24"/><rect x="712" y="553" width="22" height="24"/><rect x="742" y="553" width="22" height="24"/><rect x="772" y="553" width="22" height="24"/><rect x="802" y="553" width="22" height="24"/><rect x="832" y="553" width="22" height="24"/></g>
 <path id="pitPath" d="M230 500 Q248 530 290 530 L860 530 Q902 530 920 500" stroke="#2a2d33" stroke-width="16" fill="none"/>
 <path d="M290 538 L860 538" stroke="#fff" stroke-width="1" stroke-dasharray="10 8" fill="none" opacity=".4"/>
-<path id="trkPath" d="M140 500 L980 500 Q1080 500 1100 420 L1150 250 Q1175 170 1260 170 Q1340 175 1330 260 L1290 330 Q1260 380 1180 360 L900 290 Q820 270 790 200 Q760 120 660 120 L420 120 Q330 120 300 190 Q280 250 360 280 Q440 310 420 370 Q400 420 300 410 L190 400 Q110 400 105 450 Q100 500 140 500 Z" fill="none" stroke="#e8e8e8" stroke-width="46" stroke-linejoin="round"/>
-<path d="M140 500 L980 500 Q1080 500 1100 420 L1150 250 Q1175 170 1260 170 Q1340 175 1330 260 L1290 330 Q1260 380 1180 360 L900 290 Q820 270 790 200 Q760 120 660 120 L420 120 Q330 120 300 190 Q280 250 360 280 Q440 310 420 370 Q400 420 300 410 L190 400 Q110 400 105 450 Q100 500 140 500 Z" fill="none" stroke="#d11b1b" stroke-width="46" stroke-dasharray="14 14" stroke-linejoin="round"/>
-<path d="M140 500 L980 500 Q1080 500 1100 420 L1150 250 Q1175 170 1260 170 Q1340 175 1330 260 L1290 330 Q1260 380 1180 360 L900 290 Q820 270 790 200 Q760 120 660 120 L420 120 Q330 120 300 190 Q280 250 360 280 Q440 310 420 370 Q400 420 300 410 L190 400 Q110 400 105 450 Q100 500 140 500 Z" fill="none" stroke="#f4f4f4" stroke-width="38" stroke-linejoin="round"/>
-<path d="M140 500 L980 500 Q1080 500 1100 420 L1150 250 Q1175 170 1260 170 Q1340 175 1330 260 L1290 330 Q1260 380 1180 360 L900 290 Q820 270 790 200 Q760 120 660 120 L420 120 Q330 120 300 190 Q280 250 360 280 Q440 310 420 370 Q400 420 300 410 L190 400 Q110 400 105 450 Q100 500 140 500 Z" fill="none" stroke="#2b2e34" stroke-width="35" stroke-linejoin="round"/>
-<path d="M140 500 L980 500 Q1080 500 1100 420 L1150 250 Q1175 170 1260 170 Q1340 175 1330 260 L1290 330 Q1260 380 1180 360 L900 290 Q820 270 790 200 Q760 120 660 120 L420 120 Q330 120 300 190 Q280 250 360 280 Q440 310 420 370 Q400 420 300 410 L190 400 Q110 400 105 450 Q100 500 140 500 Z" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="3 22" opacity=".35"/>
+<path id="trkPath" d="M140 500 L1180 500 Q1320 500 1320 400 L1320 240 Q1320 160 1245 160 Q1190 160 1165 215 L1140 270 Q1115 320 1050 312 L900 290 Q820 270 790 200 Q760 120 660 120 L420 120 Q330 120 300 190 Q280 250 360 280 Q440 310 420 370 Q400 420 300 410 L190 400 Q110 400 105 450 Q100 500 140 500 Z" fill="none" stroke="#e8e8e8" stroke-width="46" stroke-linejoin="round"/>
+<path d="M140 500 L1180 500 Q1320 500 1320 400 L1320 240 Q1320 160 1245 160 Q1190 160 1165 215 L1140 270 Q1115 320 1050 312 L900 290 Q820 270 790 200 Q760 120 660 120 L420 120 Q330 120 300 190 Q280 250 360 280 Q440 310 420 370 Q400 420 300 410 L190 400 Q110 400 105 450 Q100 500 140 500 Z" fill="none" stroke="#d11b1b" stroke-width="46" stroke-dasharray="14 14" stroke-linejoin="round"/>
+<path d="M140 500 L1180 500 Q1320 500 1320 400 L1320 240 Q1320 160 1245 160 Q1190 160 1165 215 L1140 270 Q1115 320 1050 312 L900 290 Q820 270 790 200 Q760 120 660 120 L420 120 Q330 120 300 190 Q280 250 360 280 Q440 310 420 370 Q400 420 300 410 L190 400 Q110 400 105 450 Q100 500 140 500 Z" fill="none" stroke="#f4f4f4" stroke-width="38" stroke-linejoin="round"/>
+<path d="M140 500 L1180 500 Q1320 500 1320 400 L1320 240 Q1320 160 1245 160 Q1190 160 1165 215 L1140 270 Q1115 320 1050 312 L900 290 Q820 270 790 200 Q760 120 660 120 L420 120 Q330 120 300 190 Q280 250 360 280 Q440 310 420 370 Q400 420 300 410 L190 400 Q110 400 105 450 Q100 500 140 500 Z" fill="none" stroke="#2b2e34" stroke-width="35" stroke-linejoin="round"/>
+<path d="M140 500 L1180 500 Q1320 500 1320 400 L1320 240 Q1320 160 1245 160 Q1190 160 1165 215 L1140 270 Q1115 320 1050 312 L900 290 Q820 270 790 200 Q760 120 660 120 L420 120 Q330 120 300 190 Q280 250 360 280 Q440 310 420 370 Q400 420 300 410 L190 400 Q110 400 105 450 Q100 500 140 500 Z" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="3 22" opacity=".35"/>
 <rect x="556" y="483" width="16" height="34" fill="url(#chq)"/>
-<g font-family="Saira Condensed,sans-serif" font-style="italic" font-weight="900" fill="#fff" opacity=".5" font-size="18"><text x="1112" y="445">T1</text><text x="1268" y="150">T2</text><text x="1350" y="285">T3</text><text x="770" y="245">T5</text><text x="250" y="200">T7</text><text x="70" y="470">T10</text><text x="590" y="545">PIT LANE</text></g>
+<g font-family="Saira Condensed,sans-serif" font-style="italic" font-weight="900" fill="#fff" opacity=".5" font-size="18"><text x="1340" y="470">T1</text><text x="1252" y="140">T2</text><text x="1200" y="300">T3</text><text x="722" y="258">T5</text><text x="250" y="200">T7</text><text x="70" y="470">T10</text><text x="590" y="545">PIT LANE</text></g>
 <rect width="1440" height="600" fill="url(#veil)"/><g id="cars"></g></svg>
 <div class="wrap">
  <div class="top">
   <div><div class="logo"><span class="flag" aria-hidden="true"></span><b>PIT<i>/</i>WALL</b></div>
   <p class="tag1">Every series, every weekend, every session. The rest of 2026 and the full 2027 season.</p></div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end"><div id="livebar"></div><label class="tz"><span>Time in</span><select id="tzSel" aria-label="Time zone"></select></label></div>
+  <div class="topR"><div id="livebar"></div><label class="tz"><span>Time in</span><select id="tzSel" aria-label="Time zone"></select></label><div class="mwrap"><button type="button" class="menuBtn" id="menuBtn" aria-expanded="false" aria-controls="menuP"><span class="hb" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button><nav class="menuP cut" id="menuP" aria-label="All sections" hidden></nav></div></div>
  </div>
  <div class="stage">
   <div class="sb cut" id="pb" tabindex="0" role="button" aria-label="Open next event details"></div>
@@ -387,13 +445,14 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
  <a class="tab" href="#glossary" data-v="glossary">Glossary</a>
  <a class="tab" href="#picks" data-v="picks">Picks</a>
  <a class="tab" href="#subscribe" data-v="subscribe">Subscribe</a>
+ <a class="tab" href="#contact" data-v="contact">Contact</a>
  <a class="tab" href="#trip" data-v="trip">Trip planner</a>
 </div><button class="tarr" id="tr" aria-label="Scroll tabs right">▶</button></div></nav>
 
 <main class="wrap">
 <section id="v-schedule">
  <div class="bar"><span class="grp">CARS</span><span id="chipsCar" style="display:contents"></span></div>
- <div class="bar"><span class="grp">BIKES</span><span id="chipsBike" style="display:contents"></span><button class="btn" id="allOn">All</button><button class="btn" id="allOff">None</button></div>
+ <div class="bar"><span class="grp">TWO WHEELS</span><span id="chipsBike" style="display:contents"></span><button class="btn" id="allOn">All</button><button class="btn" id="allOff">None</button></div>
  <div class="bar">
   <div class="seg" role="group" aria-label="View"><button data-view="list" aria-pressed="true">List</button><button data-view="cal" aria-pressed="false">Calendar</button></div>
   <div class="seg" role="group" aria-label="Season"><button data-yr="all" aria-pressed="true">2026–27</button><button data-yr="2026" aria-pressed="false">2026</button><button data-yr="2027" aria-pressed="false">2027</button></div>
@@ -522,10 +581,46 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
  <div class="bar"><input type="search" id="gq" placeholder="Search a term, e.g. undercut, BoP, Hyperpole" aria-label="Search the glossary"></div>
  <div class="gls" id="gList"></div>
 </section>
+<section id="v-contact" hidden>
+ <h2>Radio the Pit Wall</h2>
+ <p class="note">Spotted a wrong date, want another series on the grid, or just want to talk cars? Key the radio. Every message is read by a human.</p>
+ <div class="ctc">
+  <form class="radio cut" id="fbForm" novalidate>
+   <div class="rhd"><span class="sig" aria-hidden="true"><i></i></span>CHANNEL OPEN<span class="rch">CH 01 · PIT WALL</span></div>
+   <fieldset class="tops"><legend>What's the call?</legend>
+    <label><input type="radio" name="topic" value="Mechanical failure (bug)" checked><span>Mechanical failure<small>Something's broken</small></span></label>
+    <label><input type="radio" name="topic" value="Timing error (wrong date or time)"><span>Timing error<small>Wrong date or time</small></span></label>
+    <label><input type="radio" name="topic" value="Add to the grid (series request)"><span>Add to the grid<small>Request a series</small></span></label>
+    <label><input type="radio" name="topic" value="Setup change (feature idea)"><span>Setup change<small>Feature idea</small></span></label>
+    <label><input type="radio" name="topic" value="Garage talk"><span>Garage talk<small>Cars, bikes, anything</small></span></label>
+   </fieldset>
+   <div class="fr2">
+    <label class="fld">Callsign<input type="text" id="fbName" maxlength="60" autocomplete="nickname" placeholder="Your name or handle"></label>
+    <label class="fld"><span>Email <i>(for a reply)</i></span><input type="email" id="fbEmail" maxlength="120" autocomplete="email" placeholder="you@example.com"></label>
+   </div>
+   <div class="fr2">
+    <label class="fld">Series<select id="fbSer"><option value="">General / all series</option></select></label>
+    <label class="fld"><span>Your ride <i>(optional)</i></span><input type="text" id="fbRide" maxlength="80" placeholder="e.g. '04 WRX, Miata on track days"></label>
+   </div>
+   <label class="fld">Radio message<textarea id="fbMsg" rows="6" maxlength="2000" required placeholder="Lap, corner, details. What happened and where?"></textarea><span class="cnt" id="fbCnt">0 / 2000</span></label>
+   <div class="rate"><span class="fl">Rate the setup</span><div class="leds" id="fbRate" role="radiogroup" aria-label="Rate Pit Wall from 1 to 5">
+    <button type="button" role="radio" aria-checked="false" aria-label="1 of 5" data-r="1"></button><button type="button" role="radio" aria-checked="false" aria-label="2 of 5" data-r="2"></button><button type="button" role="radio" aria-checked="false" aria-label="3 of 5" data-r="3"></button><button type="button" role="radio" aria-checked="false" aria-label="4 of 5" data-r="4"></button><button type="button" role="radio" aria-checked="false" aria-label="5 of 5" data-r="5"></button></div><span class="rlab" id="fbRateL">Tap the shift lights</span></div>
+   <label class="ck"><input type="checkbox" id="fbTech" checked> Attach telemetry (time zone, screen size, current tab) to help find bugs</label>
+   <input type="text" id="fbHp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+   <div class="fact"><button class="btn red" type="submit" id="fbSend">Box, box. Send it</button><span class="ferr" id="fbErr" role="alert"></span></div>
+   <div class="fdone" id="fbDone" hidden></div>
+  </form>
+  <div class="cside">
+   <div class="card cut" style="--c:var(--yel)"><h3>Direct line</h3><p>Prefer email? Write to <a href="mailto:kabobsaget@usa.com?subject=Pit%20Wall%20feedback">kabobsaget@usa.com</a>.</p></div>
+   <div class="card cut" style="--c:#13a36b"><h3>What happens next</h3><p>Timing errors are checked against the official series calendar and fixed first. Feature ideas go on the board under Subscribe › What's coming.</p></div>
+   <div class="card cut" style="--c:#3a3f47"><h3>Your radio log</h3><div id="fbLog"><p>No messages sent from this browser yet.</p></div></div>
+  </div>
+ </div>
+</section>
 </main>
 
 <footer><div class="wrap">
- <p><b>Sources:</b> calendars as announced by Formula 1/FIA, FIA WEC, IMSA, SRO Motorsports Group, Supercars, the GT Association (Super GT), Dorna/FIM (MotoGP), MotoAmerica, INDYCAR and the FIA. Rows marked <b>Provisional</b> can still move. Session lists show each series' usual weekend format; official times appear once published (the 2026 Abu Dhabi GP already shows them in your time zone). The GT America list follows the SRO America calendar; confirm each round at gtamerica.us. Not affiliated with any series.</p>
+ <p><b>Sources:</b> calendars as announced by Formula 1/FIA, FIA WEC, IMSA, SRO Motorsports Group, Supercars, the GT Association (Super GT), Dorna/FIM (MotoGP), MotoAmerica, INDYCAR, NASCAR, the FIA, Isle of Man TT Races and A.S.O. (Tour de France). Rows marked <b>Provisional</b> can still move. Session lists show each series' usual weekend format. Times marked ≈ are expected, based on the 2026 official timetable at the same track, and are replaced as 2027 times are published. The GT America list follows the SRO America calendar; confirm each round at gtamerica.us. Not affiliated with any series. Found a mistake? <a href="#contact">Radio the Pit Wall</a>.</p>
 </div></footer>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -539,13 +634,20 @@ const SER={
  wec:{n:"FIA World Endurance Championship",s:"WEC",c:"#2f6bff",t:"#fff",k:"car",url:"https://www.fiawec.com",news:"https://www.fiawec.com/en/news"},
  imsa:{n:"IMSA WeatherTech SportsCar",s:"IMSA",c:"#13a36b",t:"#fff",k:"car",url:"https://www.imsa.com",news:"https://www.imsa.com/news/"},
  indy:{n:"NTT IndyCar Series",s:"IndyCar",c:"#8bc34a",t:"#000",k:"car",url:"https://www.indycar.com",news:"https://www.indycar.com/news"},
- gtwca:{n:"GT World Challenge America",s:"GTWC America",c:"#ff8a00",t:"#000",k:"car",url:"https://www.gt-world-challenge-america.com",news:"https://www.gt-world-challenge-america.com/news"},
+ gtwca:{n:"GT World Challenge America",s:"GT World Challenge America",c:"#ff8a00",t:"#000",k:"car",url:"https://www.gt-world-challenge-america.com",news:"https://www.gt-world-challenge-america.com/news"},
  gta:{n:"GT America",s:"GT America",c:"#9b5cf5",t:"#fff",k:"car",url:"https://www.gtamerica.us",news:"https://www.gtamerica.us/news"},
- gtwce:{n:"GT World Challenge Europe",s:"GTWC Europe",c:"#00b4d8",t:"#000",k:"car",url:"https://www.gt-world-challenge-europe.com",news:"https://www.gt-world-challenge-europe.com/news"},
+ gtwcas:{n:"GT World Challenge Asia",s:"GT World Challenge Asia",c:"#ff4f6d",t:"#000",k:"car",url:"https://www.gt-world-challenge-asia.com",news:"https://www.gt-world-challenge-asia.com/news"},
+ gtwcau:{n:"GT World Challenge Australia",s:"GT World Challenge Australia",c:"#2ec4b6",t:"#000",k:"car",url:"https://www.gt-world-challenge-australia.com",news:"https://www.gt-world-challenge-australia.com/news"},
+ mpc:{n:"IMSA Michelin Pilot Challenge",s:"Michelin Pilot Challenge",c:"#4a7bd0",t:"#fff",k:"car",url:"https://www.imsa.com/michelinpilotchallenge/",news:"https://www.imsa.com/news/"},
+ vp:{n:"IMSA VP Racing SportsCar Challenge",s:"VP Racing SportsCar Challenge",c:"#e8d44d",t:"#000",k:"car",url:"https://www.imsa.com/vpracingchallenge/",news:"https://www.imsa.com/news/"},
+ gtwce:{n:"GT World Challenge Europe",s:"GT World Challenge Europe",c:"#00b4d8",t:"#000",k:"car",url:"https://www.gt-world-challenge-europe.com",news:"https://www.gt-world-challenge-europe.com/news"},
+ nascar:{n:"NASCAR Cup Series",s:"NASCAR",c:"#c8772e",t:"#000",k:"car",url:"https://www.nascar.com",news:"https://www.nascar.com/news/",st:"https://www.nascar.com/standings/nascar-cup-series/"},
  sgt:{n:"Super GT",s:"Super GT",c:"#f5c400",t:"#000",k:"car",url:"https://supergt.net",news:"https://supergt.net/news"},
  fiagt:{n:"FIA GT World Cup (Macau)",s:"FIA GT World Cup",c:"#c0c6cf",t:"#000",k:"car",url:"https://www.fia.com/championship/gt-world-cup",news:"https://www.fia.com/championship/gt-world-cup"},
  sc:{n:"Supercars Championship (V8)",s:"Supercars",c:"#e0218a",t:"#fff",k:"car",url:"https://www.supercars.com",news:"https://www.supercars.com/news"},
  motogp:{n:"MotoGP",s:"MotoGP",c:"#f4f4f4",t:"#000",k:"bike",url:"https://www.motogp.com",news:"https://www.motogp.com/en/news"},
+ iomtt:{n:"Isle of Man TT Races",s:"Isle of Man TT",c:"#d4af37",t:"#000",k:"bike",url:"https://www.iomttraces.com",news:"https://www.iomttraces.com/latest/news/"},
+ tdf:{n:"Tour de France (cycling)",s:"Tour de France",c:"#ffe100",t:"#000",k:"cycle",url:"https://www.letour.fr/en/",news:"https://www.letour.fr/en/news"},
  moto:{n:"MotoAmerica Superbike",s:"MotoAmerica",c:"#7b8cff",t:"#000",k:"bike",url:"https://www.motoamerica.com",news:"https://www.motoamerica.com/news/"}
 };
 // [series, round, name, circuit, city, country, start, end, flags, custom sessions]
@@ -641,6 +743,77 @@ const R=[
 ["indy",14,"Markham","Streets of Markham","Markham, ON","Canada","2027-08-13","2027-08-15",""],
 ["indy","15–16","Milwaukee doubleheader","Milwaukee Mile","West Allis, WI","USA","2027-08-27","2027-08-29","MIL"],
 ["indy",17,"Laguna Seca (finale)","WeatherTech Raceway Laguna Seca","Monterey, CA","USA","2027-09-03","2027-09-05",""],
+["nascar", "EX", "Wheatley Vodka Clash (exhibition)", "Daytona International Speedway", "Daytona Beach, FL", "USA", "2027-02-12", "2027-02-13", "EXH"],
+["nascar", 1, "Daytona 500", "Daytona International Speedway", "Daytona Beach, FL", "USA", "2027-02-17", "2027-02-21", "D500"],
+["nascar", 2, "Autotrader 400", "EchoPark Speedway", "Hampton, GA", "USA", "2027-02-27", "2027-02-28", ""],
+["nascar", 3, "Texas Grand Prix (COTA)", "Circuit of The Americas", "Austin, TX", "USA", "2027-03-06", "2027-03-07", ""],
+["nascar", 4, "Phoenix", "Phoenix Raceway", "Avondale, AZ", "USA", "2027-03-13", "2027-03-14", ""],
+["nascar", 5, "Las Vegas", "Las Vegas Motor Speedway", "Las Vegas, NV", "USA", "2027-03-20", "2027-03-21", ""],
+["nascar", 6, "Darlington", "Darlington Raceway", "Darlington, SC", "USA", "2027-04-03", "2027-04-04", ""],
+["nascar", 7, "Bristol", "Bristol Motor Speedway", "Bristol, TN", "USA", "2027-04-10", "2027-04-11", ""],
+["nascar", 8, "Martinsville", "Martinsville Speedway", "Ridgeway, VA", "USA", "2027-04-17", "2027-04-18", ""],
+["nascar", 9, "Talladega", "Talladega Superspeedway", "Lincoln, AL", "USA", "2027-04-24", "2027-04-25", ""],
+["nascar", 10, "Texas", "Texas Motor Speedway", "Fort Worth, TX", "USA", "2027-05-01", "2027-05-02", ""],
+["nascar", 11, "Kansas", "Kansas Speedway", "Kansas City, KS", "USA", "2027-05-08", "2027-05-09", ""],
+["nascar", 12, "Dover", "Dover Motor Speedway", "Dover, DE", "USA", "2027-05-15", "2027-05-16", ""],
+["nascar", "EX", "All-Star Race (exhibition)", "North Wilkesboro Speedway", "North Wilkesboro, NC", "USA", "2027-05-22", "2027-05-23", "EXH"],
+["nascar", 13, "Coca-Cola 600", "Charlotte Motor Speedway", "Concord, NC", "USA", "2027-05-29", "2027-05-30", ""],
+["nascar", 14, "Nashville", "Nashville Superspeedway", "Lebanon, TN", "USA", "2027-06-05", "2027-06-06", ""],
+["nascar", 15, "Great American Getaway 400", "Pocono Raceway", "Long Pond, PA", "USA", "2027-06-12", "2027-06-13", ""],
+["nascar", 16, "Michigan", "Michigan International Speedway", "Brooklyn, MI", "USA", "2027-06-19", "2027-06-20", ""],
+["nascar", 17, "Chicagoland", "Chicagoland Speedway", "Joliet, IL", "USA", "2027-06-26", "2027-06-27", ""],
+["nascar", 18, "Iowa (In-Season Challenge opener)", "Iowa Speedway", "Newton, IA", "USA", "2027-07-03", "2027-07-04", ""],
+["nascar", 19, "Toyota/Save Mart 350", "Sonoma Raceway", "Sonoma, CA", "USA", "2027-07-10", "2027-07-11", ""],
+["nascar", 20, "Dollar Tree 400", "EchoPark Speedway", "Hampton, GA", "USA", "2027-07-17", "2027-07-18", ""],
+["nascar", 21, "Brickyard 400", "Indianapolis Motor Speedway", "Indianapolis, IN", "USA", "2027-07-24", "2027-07-25", ""],
+["nascar", 22, "NASCAR San Diego", "Naval Base Coronado street circuit", "San Diego, CA", "USA", "2027-07-31", "2027-08-01", ""],
+["nascar", 23, "Bass Pro Shops Night Race", "Bristol Motor Speedway", "Bristol, TN", "USA", "2027-08-13", "2027-08-14", ""],
+["nascar", 24, "Enjoy Illinois 300", "World Wide Technology Raceway", "Madison, IL", "USA", "2027-08-21", "2027-08-22", ""],
+["nascar", 25, "Coke Zero Sugar 400", "Daytona International Speedway", "Daytona Beach, FL", "USA", "2027-08-27", "2027-08-28", ""],
+["nascar", 26, "Southern 500 (regular-season finale)", "Darlington Raceway", "Darlington, SC", "USA", "2027-09-04", "2027-09-05", ""],
+["nascar", 27, "Richmond", "Richmond Raceway", "Richmond, VA", "USA", "2027-09-10", "2027-09-11", "CHASE"],
+["nascar", 28, "Watkins Glen", "Watkins Glen International", "Watkins Glen, NY", "USA", "2027-09-18", "2027-09-19", "CHASE"],
+["nascar", 29, "New Hampshire", "New Hampshire Motor Speedway", "Loudon, NH", "USA", "2027-09-25", "2027-09-26", "CHASE"],
+["nascar", 30, "Kansas (fall)", "Kansas Speedway", "Kansas City, KS", "USA", "2027-10-02", "2027-10-03", "CHASE"],
+["nascar", 31, "Las Vegas (fall)", "Las Vegas Motor Speedway", "Las Vegas, NV", "USA", "2027-10-09", "2027-10-10", "CHASE"],
+["nascar", 32, "Charlotte (fall)", "Charlotte Motor Speedway", "Concord, NC", "USA", "2027-10-16", "2027-10-17", "CHASE"],
+["nascar", 33, "Phoenix (fall)", "Phoenix Raceway", "Avondale, AZ", "USA", "2027-10-23", "2027-10-24", "CHASE"],
+["nascar", 34, "Talladega (fall)", "Talladega Superspeedway", "Lincoln, AL", "USA", "2027-10-30", "2027-10-31", "CHASE"],
+["nascar", 35, "Martinsville (fall)", "Martinsville Speedway", "Ridgeway, VA", "USA", "2027-11-06", "2027-11-07", "CHASE"],
+["nascar", 36, "NASCAR Championship", "Homestead-Miami Speedway", "Homestead, FL", "USA", "2027-11-13", "2027-11-14", "CHASE"],
+["gtwcau", 6, "Adelaide Grand Final (2026 finale)", "Adelaide Street Circuit", "Adelaide, SA", "Australia", "2026-12-03", "2026-12-06", ""],
+["gtwcau", 1, "Phillip Island", "Phillip Island Grand Prix Circuit", "Phillip Island, VIC", "Australia", "2027-04-16", "2027-04-18", "P"],
+["gtwcau", 2, "The Bend", "The Bend Motorsport Park", "Tailem Bend, SA", "Australia", "2027-05-28", "2027-05-30", "P"],
+["gtwcau", 3, "Sydney", "Sydney Motorsport Park", "Eastern Creek, NSW", "Australia", "2027-07-23", "2027-07-25", "P"],
+["gtwcau", 4, "Queensland Raceway", "Queensland Raceway", "Ipswich, QLD", "Australia", "2027-09-17", "2027-09-19", "P"],
+["gtwcau", 5, "Bathurst", "Mount Panorama Circuit", "Bathurst, NSW", "Australia", "2027-10-29", "2027-10-31", "P"],
+["gtwcau", 6, "Round 6 (venue to be confirmed)", "TBC", "TBC", "Australia", "", "", "P"],
+["gtwcas", "1 & 2", "Sepang", "Sepang International Circuit", "Sepang", "Malaysia", "2027-04-03", "2027-04-04", "P"],
+["gtwcas", "3 & 4", "Buriram", "Chang International Circuit", "Buriram", "Thailand", "2027-05-01", "2027-05-02", "P"],
+["gtwcas", "5 & 6", "Suzuka", "Suzuka Circuit", "Suzuka", "Japan", "2027-06-12", "2027-06-13", "P"],
+["gtwcas", "7 & 8", "Fuji", "Fuji Speedway", "Oyama", "Japan", "2027-07-10", "2027-07-11", "P"],
+["gtwcas", "9 & 10", "Beijing", "Beijing Street Circuit", "Beijing", "China", "2027-10-02", "2027-10-03", "P"],
+["gtwcas", "11 & 12", "Shanghai", "Shanghai International Circuit", "Shanghai", "China", "2027-10-23", "2027-10-24", "P"],
+["mpc", "T", "Roar Before the Rolex 24", "Daytona International Speedway", "Daytona Beach, FL", "USA", "2027-01-22", "2027-01-24", "T"],
+["mpc", 1, "Daytona (4 hours)", "Daytona International Speedway", "Daytona Beach, FL", "USA", "2027-01-28", "2027-01-29", ""],
+["mpc", 2, "Sebring (2 hours)", "Sebring International Raceway", "Sebring, FL", "USA", "2027-03-17", "2027-03-19", ""],
+["mpc", 3, "Mid-Ohio (4 hours)", "Mid-Ohio Sports Car Course", "Lexington, OH", "USA", "2027-06-11", "2027-06-13", ""],
+["mpc", 4, "Watkins Glen", "Watkins Glen International", "Watkins Glen, NY", "USA", "2027-06-24", "2027-06-26", ""],
+["mpc", 5, "Canadian Tire Motorsport Park", "Canadian Tire Motorsport Park", "Bowmanville, ON", "Canada", "2027-07-09", "2027-07-10", ""],
+["mpc", 6, "Road America", "Road America", "Elkhart Lake, WI", "USA", "2027-07-29", "2027-07-31", ""],
+["mpc", 7, "Virginia International Raceway", "Virginia International Raceway", "Alton, VA", "USA", "2027-08-20", "2027-08-21", ""],
+["mpc", 8, "Indianapolis", "Indianapolis Motor Speedway", "Indianapolis, IN", "USA", "2027-09-17", "2027-09-18", ""],
+["mpc", 9, "Lime Rock Park (2 hours)", "Lime Rock Park", "Lakeville, CT", "USA", "2027-09-23", "2027-09-25", ""],
+["mpc", 10, "Road Atlanta (finale)", "Michelin Raceway Road Atlanta", "Braselton, GA", "USA", "2027-10-06", "2027-10-08", ""],
+["vp", 1, "Sebring (2 hours)", "Sebring International Raceway", "Sebring, FL", "USA", "2027-02-26", "2027-02-28", ""],
+["vp", 2, "Barber (2 hours)", "Barber Motorsports Park", "Leeds, AL", "USA", "2027-04-02", "2027-04-04", ""],
+["vp", 3, "Mid-Ohio (2 hours)", "Mid-Ohio Sports Car Course", "Lexington, OH", "USA", "2027-06-11", "2027-06-13", ""],
+["vp", 4, "Watkins Glen (3 hours)", "Watkins Glen International", "Watkins Glen, NY", "USA", "2027-07-02", "2027-07-04", ""],
+["vp", 5, "Road America (2 hours)", "Road America", "Elkhart Lake, WI", "USA", "2027-08-13", "2027-08-15", ""],
+["vp", 6, "Road Atlanta (3 hours)", "Michelin Raceway Road Atlanta", "Braselton, GA", "USA", "2027-09-10", "2027-09-12", ""],
+["vp", 7, "Lime Rock Park (90 minutes)", "Lime Rock Park", "Lakeville, CT", "USA", "2027-09-23", "2027-09-25", ""],
+["iomtt", "2027", "Isle of Man TT Races", "Snaefell Mountain Course", "Douglas", "Isle of Man", "2027-05-31", "2027-06-12", "", [[0, "Qualifying"], [1, "Qualifying"], [2, "Qualifying"], [3, "Qualifying"], [4, "Qualifying"], [5, "RST Superbike TT (6 laps)"], [6, "Monster Energy Supersport TT Race 1 (4 laps)"], [7, "Contingency day"], [8, "RL360 Superstock TT (4 laps)"], [8, "Motul Sidecar TT Race 1 (2 laps)"], [9, "Supersport TT Race 2 (4 laps)"], [9, "Carole Nash Sportbike TT Race 1 (4 laps)"], [10, "Contingency day"], [11, "Milwaukee Senior TT, 100th edition (6 laps)"], [12, "Motul Sidecar TT Race 2 (2 laps)"], [12, "Carole Nash Sportbike TT Race 2 (4 laps)"]]],
+["tdf", "2027", "Tour de France", "21 stages, Edinburgh to Paris", "Edinburgh → Paris", "France", "2027-07-02", "2027-07-25", "", [[0, "Stage 1 · Edinburgh → Carlisle (185 km, flat)"], [1, "Stage 2 · Keswick → Liverpool (223 km, hilly)"], [2, "Stage 3 · Welshpool → Cardiff (223 km, hilly)"], [3, "Rest day"], [4, "Stage 4 · Cherbourg-en-Cotentin → Cherbourg-en-Cotentin (171 km, hilly)"], [5, "Stage 5 · Pontorson → Plumelec (178 km, hilly)"], [6, "Stage 6 · Vannes → Angers (193 km, flat)"], [7, "Stage 7 · Blois → Chambord (38 km, individual time trial)"], [8, "Stage 8 · Bourges → Le Creusot (224 km, hilly)"], [9, "Stage 9 · Villars-les-Dombes → Grand Colombier (162 km, mountain)"], [10, "Rest day"], [11, "Stage 10 · Annecy → Sallanches (171 km, mountain)"], [12, "Stage 11 · Cluses → Les Saisies (150 km, mountain)"], [13, "Stage 12 · Chambéry → Valence (162 km, flat)"], [14, "Stage 13 · Aubenas → Montpellier (164 km, flat)"], [15, "Stage 14 · Montpellier → Mende (199 km, mountain)"], [16, "Stage 15 · Rodez → Albi (169 km, hilly)"], [17, "Rest day"], [18, "Stage 16 · Toulouse → Toulouse (33 km, individual time trial)"], [19, "Stage 17 · Muret → Pau (186 km, flat)"], [20, "Stage 18 · Pau → Col du Portet (174 km, mountain)"], [21, "Stage 19 · Hasparren → Laruns (160 km, mountain)"], [22, "Stage 20 · Maubourguet → Libourne (198 km, flat)"], [23, "Stage 21 · Saint-Quentin-en-Yvelines → Paris (Champs-Élysées) (116 km, flat)"]]],
 ["moto",1,"Daytona 200","Daytona International Speedway","Daytona Beach, FL","USA","2027-03-11","2027-03-13","D200"],
 ["moto",2,"Road Atlanta","Michelin Raceway Road Atlanta","Braselton, GA","USA","2027-04-16","2027-04-18",""],
 ["moto",3,"Road America","Road America","Elkhart Lake, WI","USA","2027-06-04","2027-06-06",""],
@@ -676,6 +849,10 @@ function tpl(e){const f=e.f,s=e.ser,n=span(e);
   if(f.includes("SPR"))return[[n-1,"Free practice"],[1,"Qualifying 1"],[1,"Race 1"],[0,"Qualifying 2"],[0,"Race 2"]];return[[1,"Free practice"],[1,"Pre-qualifying"],[1,"Qualifying"],[0,"Race"]]}
  if(s==="sc")return f==="B"?[[3,"Practice"],[2,"Qualifying"],[1,"Top 10 Shootout"],[0,"Bathurst 1000"]]:[[2,"Practice"],[1,"Qualifying"],[1,"Race"],[0,"Qualifying"],[0,"Race"]];
  if(s==="sgt")return[[1,"Practice"],[1,"Qualifying"],[0,"Race"]];
+ if(s==="gtwcas")return[[1,"Practice & qualifying"],[1,"Race 1 (1 hour)"],[0,"Race 2 (1 hour)"]];
+ if(s==="gtwcau")return[[n-1,"Practice"],[1,"Qualifying"],[1,"Race 1"],[0,"Race 2"]];
+ if(s==="mpc"||s==="vp")return n<=2?[[1,"Practice"],[1,"Qualifying"],[0,"Race"]]:[[n-1,"Practice"],[1,"Qualifying"],[0,"Race"]];
+ if(s==="nascar"){if(f==="D500")return[[4,"Pole qualifying"],[3,"Duel races"],[0,"Daytona 500"]];if(f==="EXH")return[[1,"Practice & qualifying"],[0,"Main event"]];return[[1,"Practice"],[1,"Qualifying"],[0,"Race"]]}
  if(s==="fiagt")return[[3,"Free Practice 1"],[3,"Free Practice 2"],[2,"Qualifying & Super Pole"],[1,"Qualification Race"],[0,"Main Race"]];
  if(s==="indy"){if(f==="I500")return[[8,"Qualifying"],[7,"Top 12 & Fast Six"],[2,"Carb Day"],[0,"Indianapolis 500"]];
   if(f==="MIL")return[[2,"Practice"],[2,"Qualifying"],[1,"Race 1"],[0,"Race 2"]];
@@ -690,17 +867,51 @@ const dayRange=e=>{const o=[];for(let i=span(e)-1;i>=0;i--)o.push(i);return o};
 const fmt=(s,o)=>D(s).toLocaleDateString(undefined,Object.assign({timeZone:"UTC"},o));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const t0=new Date(),TODAY=`${t0.getFullYear()}-${String(t0.getMonth()+1).padStart(2,"0")}-${String(t0.getDate()).padStart(2,"0")}`;
+// expected session times (local track time unless tz given). Source: the 2026 official timetable at the same venue.
+const F1EU=["13:30","17:00","12:30","16:00","15:00"],F1SPR=["12:30","16:30","12:00","16:00","15:00"];
+const XT={
+ "f1|Bahrain Grand Prix":[["15:30","19:30","15:00","19:00","18:00"]],"f1|Saudi Arabian Grand Prix":[["16:30","20:00","16:30","20:00","20:00"]],
+ "f1|Australian Grand Prix":[["12:30","16:30","12:00","16:00","15:00"]],"f1|Japanese Grand Prix":[["11:30","15:30","11:00","15:00","14:00"]],
+ "f1|Chinese Grand Prix":[["11:30","15:00","11:30","15:00","15:00"]],"f1|Miami Grand Prix":[["12:30","16:00","12:00","16:00","16:00"]],
+ "f1|Canadian Grand Prix":[["12:30","16:30","12:00","16:00","16:00"]],"f1|Monaco Grand Prix":[F1SPR],"f1|Portuguese Grand Prix":[F1EU,"","standard European F1 timetable (new venue for 2027)"],
+ "f1|British Grand Prix":[F1SPR],"f1|Austrian Grand Prix":[F1EU],"f1|Belgian Grand Prix":[F1EU],"f1|Hungarian Grand Prix":[F1EU],"f1|Italian Grand Prix":[F1SPR],
+ "f1|Spanish Grand Prix":[F1EU],"f1|Azerbaijan Grand Prix":[["12:30","16:00","12:30","16:00","15:00"]],"f1|Turkish Grand Prix":[F1EU,"","standard European F1 timetable (new venue for 2027)"],
+ "f1|Singapore Grand Prix":[["17:30","21:00","17:30","21:00","20:00"]],"f1|United States Grand Prix":[["12:30","16:00","12:00","16:00","15:00"]],
+ "f1|Mexico City Grand Prix":[["12:30","16:00","11:30","15:00","14:00"]],"f1|São Paulo Grand Prix":[["11:30","15:30","11:00","15:00","14:00"]],
+ "f1|Las Vegas Grand Prix":[["16:30","20:00","16:30","20:00","19:00"]],"f1|Qatar Grand Prix":[["17:30","21:30","17:00","21:00","20:00"]],"f1|Abu Dhabi Grand Prix":[["14:30","18:30","14:00","18:00","17:00"]],
+ "imsa|Rolex 24 at Daytona":[[,,,"13:40","13:40"],"ET","the traditional 1:40 p.m. ET green flag"],"imsa|Twelve Hours of Sebring":[[,,,"10:10"],"ET"],
+ "imsa|Grand Prix of Long Beach (GTP, GTD)":[[,,"16:05"],"ET"],"imsa|Monterey SportsCar Championship":[[,,,"16:10"],"ET"],"imsa|Six Hours of The Glen":[[,,,"12:10"],"ET"],
+ "imsa|Canadian Tire Motorsport Park (LMP2, GTD Pro, GTD)":[[,,,"14:00"],"ET"],"imsa|Battle on the Bricks":[[,,,"15:10"],"ET"],"imsa|Petit Le Mans":[[,,,"12:10"],"ET"],
+ "indy|Grand Prix of St. Petersburg":[[,,,"12:00"],"ET","the 2026 FOX broadcast start at this track"],"indy|Phoenix":[[,,"15:00"],"ET","the 2026 FOX broadcast start at this track"],
+ "indy|Grand Prix of Arlington":[[,,,"12:30"],"ET","the 2026 FOX broadcast start at this track"],"indy|Barber":[[,,,"13:00"],"ET","the 2026 FOX broadcast start at this track"],
+ "indy|Grand Prix of Long Beach":[[,,,"17:30"],"ET","the 2026 FOX broadcast start at this track"],"indy|Indianapolis Road Course":[[,,"16:30"],"ET","the 2026 FOX broadcast start at this track"],
+ "indy|Detroit Grand Prix":[[,,,"12:30"],"ET","the 2026 FOX broadcast start at this track"],"indy|Road America":[[,,,"14:00"],"ET","the 2026 FOX broadcast start at this track"],
+ "indy|Mid-Ohio":[[,,,"12:30"],"ET","the 2026 FOX broadcast start at this track"],"indy|Portland":[[,,,"16:00"],"ET","the 2026 FOX broadcast start at this track"],
+ "indy|Markham":[[,,,"12:00"],"ET","the 2026 FOX broadcast start at this track"],"indy|Milwaukee doubleheader":[[,,"14:30","13:00"],"ET","the 2026 FOX broadcast starts at this track"],
+ "indy|Laguna Seca (finale)":[[,,,"14:30"],"ET","the 2026 FOX broadcast start at this track"],
+ "wec|24 Hours of Le Mans":[[,,,,,"16:00","16:00"],"","the traditional 4 p.m. local start"],"gtwce|CrowdStrike 24 Hours of Spa":[[,,,"16:30","16:30"],"","the traditional 4:30 p.m. local start"]};
+[["Daytona 500",[,"19:00","14:30"]],["Autotrader 400","15:00"],["Texas Grand Prix (COTA)","15:30"],["Phoenix","15:30"],["Las Vegas","16:00"],["Darlington","15:00"],["Bristol","15:00"],["Martinsville","15:30"],["Talladega","15:00"],["Texas","15:30"],["Kansas","14:00"],["Dover","13:00"],["Coca-Cola 600","18:00"],["Nashville","19:00"],["Great American Getaway 400","13:00"],["Michigan","15:00"],["Chicagoland","18:00"],["Iowa (In-Season Challenge opener)","15:30"],["Toyota/Save Mart 350","15:30"],["Dollar Tree 400","19:00"],["Brickyard 400","14:00"],["NASCAR San Diego","16:00"],["Bass Pro Shops Night Race","19:30"],["Enjoy Illinois 300","15:00"],["Coke Zero Sugar 400","19:30"],["Southern 500 (regular-season finale)","17:00"],["Richmond","19:00"],["Watkins Glen","15:00"],["New Hampshire","15:00"],["Kansas (fall)","15:00"],["Las Vegas (fall)","17:30"],["Charlotte (fall)","15:00"],["Phoenix (fall)","15:00"],["Talladega (fall)","14:00"],["Martinsville (fall)","14:00"],["NASCAR Championship","15:00"]]
+ .forEach(([n,t])=>XT["nascar|"+n]=[Array.isArray(t)?t:[,,t],"ET","the 2026 NASCAR start time at this track"]);
+function zOff(ms,tz){const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date(ms)).map(x=>[x.type,x.value]));
+ return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute)-Math.floor(ms/6e4)*6e4}
+function zoned(date,hm,tz){const [y,m,d]=date.split("-").map(Number),[H,M]=hm.split(":").map(Number),g=Date.UTC(y,m-1,d,H,M);let u=g-zOff(g,tz);u=g-zOff(u,tz);return new Date(u).toISOString()}
 // sessions: custom (offset from start, with optional UTC time) or template (offset from end)
 function sessOf(e){if(e.cs)return e.cs.map(([o,n,u])=>({date:add(e.start,o),name:n,utc:u||""}));
- return tpl(e).map(([o,n])=>({date:add(e.end,-o),name:n,utc:""})).filter(x=>x.date>=e.start)}
-const rdLabel=e=>String(e.rd)==="T"?"Test":/^\d+$/.test(String(e.rd))?"Round "+e.rd:(/^\d{4}$/.test(String(e.rd))?(e.ser==="fiagt"?"Edition "+e.rd:e.rd+" season"):e.rd==="GT300"?"Special event":"Rounds "+e.rd);
+ const x=e.start>="2027"&&XT[e.ser+"|"+e.name],tz=x?(x[1]==="ET"?"America/New_York":trackTZ(e)):"",src=x?(x[2]||"the 2026 official timetable at this venue"):"";
+ return tpl(e).map(([o,n],i)=>{const date=add(e.end,-o),t=x&&x[0][i];return{date,name:n,utc:t?zoned(date,t,tz):"",exp:!!t,src}}).filter(x=>x.date>=e.start)}
+const tmTxt=(x,full)=>{if(!x.utc)return"TBA";const d=new Date(x.utc),sameDay=new Intl.DateTimeFormat("en-CA",{timeZone:TZ}).format(d)===x.date;
+ return(x.exp?"≈ ":"")+(full||!sameDay?localTime(x.utc):d.toLocaleString(undefined,{hour:"numeric",minute:"2-digit",timeZone:TZ,timeZoneName:"short"}))};
+const tmCls=x=>"tm"+(x.utc?(x.exp?" exp":""):" na");
+function sessNote(e,ss){if(e.cs&&!ss.some(x=>x.utc))return"Official "+e.start.slice(0,4)+" schedule. Start times are added once the organisers publish them.";const off=ss.some(x=>x.utc&&!x.exp),ex=ss.find(x=>x.exp);
+ return off?"Official times, shown in your time zone.":ex?`≈ marks an expected time, based on ${ex.src}. Shown in your time zone; official 2027 times replace these once published.`:"Typical "+SER[e.ser].s+" weekend format. Official times are added once released."}
+const rdLabel=e=>String(e.rd)==="T"?"Test":e.rd==="EX"?"Exhibition":/^\d{4}$/.test(String(e.rd))?e.rd+" edition":/^\d+$/.test(String(e.rd))?"Round "+e.rd:(e.rd==="GT300"?"Special event":"Rounds "+e.rd);
 
 function clashMap(){return{}}
 
 // state
 const st={on:Object.keys(SER),q:"",past:false,yr:"all",view:"list",fav:[],favOnly:false,calM:null};
-try{const v=JSON.parse(localStorage.getItem("pitwall2")||"null");if(v){if(Array.isArray(v.on))st.on=v.on.filter(k=>SER[k]);if(Array.isArray(v.fav))st.fav=v.fav;if(v.view==="list"||v.view==="cal")st.view=v.view}}catch(_){}
-const save=()=>{try{localStorage.setItem("pitwall2",JSON.stringify({on:st.on,fav:st.fav,view:st.view}))}catch(_){}};
+try{const v=JSON.parse(localStorage.getItem("pitwall2")||"null");if(v){if(Array.isArray(v.on)){const known=Array.isArray(v.known)?v.known:["f1","wec","imsa","indy","gtwca","gta","gtwce","nascar","sgt","fiagt","sc","motogp","moto"];st.on=v.on.filter(k=>SER[k]).concat(Object.keys(SER).filter(k=>!known.includes(k)&&!v.on.includes(k)))}if(Array.isArray(v.fav))st.fav=v.fav;if(v.view==="list"||v.view==="cal")st.view=v.view}}catch(_){}
+const save=()=>{try{localStorage.setItem("pitwall2",JSON.stringify({on:st.on,known:Object.keys(SER),fav:st.fav,view:st.view}))}catch(_){}};
 const $=id=>document.getElementById(id);
 const DEVTZ=Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";
 const TZS=["America/Los_Angeles","America/Denver","America/Phoenix","America/Chicago","America/New_York","America/Toronto","America/Mexico_City","America/Sao_Paulo","Europe/London","Europe/Paris","Europe/Madrid","Europe/Rome","Europe/Berlin","Europe/Istanbul","Asia/Dubai","Asia/Kolkata","Asia/Singapore","Asia/Shanghai","Asia/Tokyo","Australia/Perth","Australia/Adelaide","Australia/Brisbane","Australia/Sydney","Pacific/Auckland","UTC"];
@@ -714,16 +925,25 @@ function base(){return EV.filter(e=>st.on.includes(e.ser)&&(st.yr==="all"||e.sta
 function visible(){const q=st.q.trim().toLowerCase(),b=base(),cm=clashMap(b);
  return{list:b.filter(e=>(st.past||e.end>=TODAY)&&(!st.favOnly||st.fav.includes(e.id))&&(!q||[e.name,e.circuit,e.city,e.country,SER[e.ser].n,SER[e.ser].s].join(" ").toLowerCase().includes(q))),cm}}
 
-const TV={f1:"Apple TV",wec:"FIAWEC+ app",imsa:"NBC · Peacock",indy:"FOX",gtwca:"GT World (YouTube)",gta:"GT World (YouTube)",gtwce:"GT World (YouTube)",sgt:"RACER+",fiagt:"Macau GP stream",sc:"Kayo · Fox · Seven",motogp:"ESPN · Disney+",moto:"MotoAmerica Live+"};
-const tvOf=e=>e.ser==="motogp"&&e.start<"2027"?"FS1 · VideoPass":TV[e.ser];
+const TV={f1:"Apple TV",wec:"FIAWEC+ app",imsa:"NBC · Peacock",indy:"FOX",nascar:"FOX · FS1",gtwca:"GT World (YouTube)",gta:"GT World (YouTube)",gtwce:"GT World (YouTube)",sgt:"RACER+",fiagt:"Macau GP stream",sc:"Kayo · Fox · Seven",motogp:"ESPN · Disney+",moto:"MotoAmerica Live+",gtwcas:"GT World (YouTube)",gtwcau:"GT World (YouTube) · Kayo",mpc:"Peacock",vp:"IMSA YouTube",iomtt:"TT+",tdf:"Peacock · NBC"};
+const PRAC=/practice|warm|test|night|carb/i,QUAL=/quali|pole|superpole|hyperpole|shootout|top 12|pre-qual/i;
+function streamOf(e,x){const n=x.name,k=e.ser,P=PRAC.test(n)&&!QUAL.test(n),Q=QUAL.test(n);
+ if(k==="f1")return"Apple TV";if(k==="wec")return"FIAWEC+ app";if(k==="sc")return"Kayo · Fox";if(k==="iomtt")return n==="Contingency day"?"":"TT+";if(k==="tdf")return n==="Rest day"?"":"Peacock";
+ if(k==="imsa")return P?"IMSA YouTube":Q?"Peacock":tvOf(e);if(k==="mpc")return P||Q?"IMSA YouTube":"Peacock";if(k==="vp")return"IMSA YouTube";
+ if(k==="indy")return P||Q?"FS1 · FOX One":tvOf(e);
+ if(k==="nascar"){if(!(P||Q))return tvOf(e);return e.end<="2027-05-23"?"FS1":e.end<="2027-06-27"?"Prime Video":e.end<="2027-08-01"?"truTV · HBO Max":"USA Network · Peacock"}
+ if(/^(gtwc|gta)/.test(k))return P?"Live timing only":"GT World (YouTube)";if(k==="sgt")return P?"Live timing only":tvOf(e);
+ return tvOf(e)}
+const tvOf=e=>e.ser==="motogp"&&e.start<"2027"?"FS1 · VideoPass":e.ser==="nascar"?(e.end<="2027-05-23"?"FOX · FS1":e.end<="2027-06-27"?"Prime Video":e.end<="2027-08-01"?"TNT Sports · HBO Max":"USA Network · NBC · Peacock"):TV[e.ser];
 const isLive=e=>e.start&&e.start<=TODAY&&e.end>=TODAY;
 const liveSer=()=>new Set(EV.filter(isLive).map(e=>e.ser));
 const LIVE='<span class="rl" aria-hidden="true"></span>';
 function chips(){const mk=k=>{const v=SER[k];return`<button class="chip" style="--c:${v.c};--t:${v.t}" data-k="${k}" aria-pressed="${st.on.includes(k)}"${liveSer().has(k)?' title="Live now"':""}>${esc(v.s)}${liveSer().has(k)?LIVE:""}</button>`};
- $("chipsCar").innerHTML=Object.keys(SER).filter(k=>SER[k].k==="car").map(mk).join("");$("chipsBike").innerHTML=Object.keys(SER).filter(k=>SER[k].k==="bike").map(mk).join("")}
+ $("chipsCar").innerHTML=Object.keys(SER).filter(k=>SER[k].k==="car").map(mk).join("");$("chipsBike").innerHTML=Object.keys(SER).filter(k=>SER[k].k!=="car").map(mk).join("")}
 const sv=(e)=>`--c:${SER[e.ser].c};--t:${SER[e.ser].t}`;
 function pills(e,cm){let t=`<span class="pill" style="${sv(e)}">${esc(SER[e.ser].s)}</span><span class="pill o">${esc(rdLabel(e))}</span>`;
  if(e.ser==="f1"&&e.f.includes("S"))t+=`<span class="pill w">Sprint</span>`;
+ if(e.f==="CHASE")t+=`<span class="pill w">The Chase</span>`;
  if(e.f.includes("P"))t+=`<span class="pill o">Provisional</span>`;
  if(isLive(e))t+=`<span class="pill lv">${LIVE}LIVE NOW</span>`;
  if(e.end<TODAY)t+=`<span class="pill o">Finished</span>`;return t}
@@ -740,14 +960,14 @@ function render(){
  else if(st.view==="list"){const op=[...document.querySelectorAll("#out details.evd[open]")].map(d=>d.id);$("out").innerHTML=listView(list,cm);op.forEach(id=>{const d=document.getElementById(id);if(d)d.open=true})}
  else $("out").innerHTML=calView(list);
  const tb=TBA.filter(e=>st.on.includes(e.ser));
- $("tbd").innerHTML=tb.length?`<div class="mo">Awaiting dates</div>`+tb.map(e=>`<div class="row cut" style="${sv(e)}"><span class="s"></span><div class="d"><b>TBA</b><small>${esc(e.rd)}</small></div><div class="m"><div>${pills(e)}</div><div class="t">${esc(e.name)}</div><div class="l">${esc(e.circuit)} · ${esc(e.city)}, ${esc(e.country)} · usually mid-to-late November</div></div><div class="a"></div></div>`).join(""):"";
+ $("tbd").innerHTML=tb.length?`<div class="mo">Awaiting dates</div>`+tb.map(e=>`<div class="row cut" style="${sv(e)}"><span class="s"></span><div class="d"><b>TBA</b><small>${esc(e.rd)}</small></div><div class="m"><div>${pills(e)}</div><div class="t">${esc(e.name)}</div><div class="l">${esc(e.circuit)} · ${esc(e.city)}, ${esc(e.country)}${e.ser==="fiagt"?" · usually mid-to-late November":""}</div></div><div class="a"></div></div>`).join(""):"";
  hero();try{place()}catch(_){};if(!$("v-circuits").hidden)renderCircuits();if(!$("v-weeks").hidden)renderWeeks();if(!$("v-picks").hidden)renderPicks()}
 function listView(list,cm){let h="",mo="";
  for(const e of list){const m=fmt(e.start,{month:"long",year:"numeric"});if(m!==mo){h+=`<div class="mo">${esc(m)}</div>`;mo=m}
   const d=dl(e),fv=st.fav.includes(e.id),ss=sessOf(e),timed=ss.some(x=>x.utc);
   h+=`<details class="evd cut${e.end<TODAY?" past":""}" style="${sv(e)}" id="row-${e.id}"><summary class="row"><span class="s"></span><div class="d"><b>${esc(d.big)}</b><small>${esc(d.small)}</small></div><div class="m"><div>${pills(e,cm)}</div><div class="t">${esc(e.name)}</div><div class="l">${esc(e.circuit)} · ${esc(e.city)}, ${esc(e.country)}</div><div class="w">Watch: <b>${esc(tvOf(e))}</b></div></div><div class="a"><button class="star" data-fav="${e.id}" aria-pressed="${fv}" aria-label="Add ${esc(e.name)} to My Garage">★</button><span class="chev" aria-hidden="true">▾</span></div></summary>
-  <div class="evb"><p class="note" style="margin:0 0 6px">${timed?"Times shown in your time zone where published.":"Typical "+esc(SER[e.ser].s)+" weekend format. Official times are added once released."}</p>
-  <ul class="ss">${ss.map((x,i)=>`<li><span class="dd">${esc(fmt(x.date,{weekday:"short",day:"numeric",month:"short"}))}</span><span>${esc(x.name)}</span><span><span class="tm${x.utc?"":" na"}">${x.utc?esc(localTime(x.utc)):"TBA"}</span> <button data-one="${e.id}" data-i="${i}" aria-label="Add ${esc(x.name)} to calendar">+ Cal</button></span></li>`).join("")}</ul>
+  <div class="evb"><p class="note" style="margin:0 0 6px">${esc(sessNote(e,ss))}</p>
+  <ul class="ss">${ss.map((x,i)=>`<li><span class="dd">${esc(fmt(x.date,{weekday:"short",day:"numeric",month:"short"}))}</span><span>${esc(x.name)}</span><span><span class="${tmCls(x)}"${x.exp?` title="Expected: ${esc(x.src)}"`:""}>${esc(tmTxt(x))}</span>${x.utc?` <button data-one="${e.id}" data-i="${i}" aria-label="Add ${esc(x.name)} to calendar">+ Cal</button>`:""}</span>${streamOf(e,x)?`<small class="strm">▶ ${esc(streamOf(e,x))}</small>`:""}</li>`).join("")}</ul>
   <div class="tune"><span>Tune in</span><b>${esc(tvOf(e))}</b><span class="lt">Live timing: ${esc(LT[e.ser])}</span></div>
   <div class="acts"><button class="btn red" data-wk="${e.id}">Add weekend (.ics)</button><a class="btn" href="${gcal(e)}" target="_blank" rel="noopener">Google Calendar</a><a class="btn" href="${mapUrl(e)}" target="_blank" rel="noopener">Track map</a><a class="btn" href="${SER[e.ser].url}" target="_blank" rel="noopener">Official site</a><button class="btn" data-copy="${e.id}">Copy .ics</button></div></div></details>`}
  return h}
@@ -776,19 +996,21 @@ function hero(){
  <div class="sbb"><h2 class="sbname">${esc(n.name)}</h2>
  <div class="sbloc"><b>${esc(n.circuit)}</b> · ${esc(n.city)}, ${esc(n.country)}<br>${esc(fmt(n.start,{weekday:"short",month:"short",day:"numeric"}))} – ${esc(fmt(n.end,{weekday:"short",month:"short",day:"numeric",year:"numeric"}))}</div>
  <div class="clk" id="cd" aria-live="off"></div>
- <div class="sbsub">${timed.length?timed.map(x=>`<span>${esc(x.name)}: <b>${esc(localTime(x.utc))}</b></span>`).join(""):"<span>Session times: TBA by the series</span>"}<span>Watch: <b>${esc(tvOf(n))}</b></span><span>Tap for full weekend</span></div></div>`;
+ <div class="sbsub">${timed.length?timed.map(x=>`<span>${esc(x.name)}: <b>${esc(tmTxt(x,1))}</b></span>`).join("")+(timed.some(x=>x.exp)?"<span>≈ expected</span>":""):"<span>Session times: TBA by the series</span>"}<span>Watch: <b>${esc(tvOf(n))}</b></span><span>Tap for full weekend</span></div></div>`;
  renderTower();
  tick()}
-const PRESETS=[["next","Next 5"],["week","This week"],["month","30 days"],["garage","My Garage"],["usa","USA"]];
+const PRESETS=[["next","Next 5 races"],["week","This week"],["month","30 days"],["garage","My Garage"],["usa","USA"],["eu","Europe"],["me","Middle East"],["apac","Asia/Pacific"]];
+const EU=new Set(["United Kingdom","Austria","Belgium","Hungary","Italy","Spain","France","Germany","Netherlands","Czechia","Portugal","Monaco","San Marino","Türkiye","Poland","Sweden","Finland","Azerbaijan","Isle of Man"]),ME=new Set(["Bahrain","Saudi Arabia","Qatar","UAE"]),
+ APAC=new Set(["Japan","China","Macau","Singapore","Thailand","Malaysia","Indonesia","India","South Korea","Philippines","Vietnam","Australia","New Zealand"]);
 const ENDUR=/(Hours?\b|24 Hours|Rolex 24|Twelve Hours|Petit Le Mans|1812km|1000km|Bathurst 1000|8 Hour|Indianapolis 500)/i;
 let preset="next";try{preset=localStorage.getItem("pw-preset")||"next"}catch(_){}
 if(!PRESETS.some(p=>p[0]===preset))preset="next";
 function renderPresets(){$("presets").innerHTML=PRESETS.map(([k,l])=>`<button data-pre="${k}" aria-pressed="${k===preset}">${l}</button>`).join("")}
 function renderTower(){
  const all=EV.filter(e=>st.on.includes(e.ser)&&e.end>=TODAY),cm=clashMap(base());
- const plus=n=>add(TODAY,n),f={next:()=>true,week:e=>e.start<=plus(7),month:e=>e.start<=plus(30),garage:e=>st.fav.includes(e.id),cars:e=>SER[e.ser].k==="car",bikes:e=>SER[e.ser].k==="bike",endur:e=>ENDUR.test(e.name),usa:e=>e.country==="USA",clash:e=>cm[e.id]}[preset];
+ const plus=n=>add(TODAY,n),f={next:e=>String(e.rd)!=="T",week:e=>e.start<=plus(7),month:e=>e.start<=plus(30),garage:e=>st.fav.includes(e.id),cars:e=>SER[e.ser].k==="car",bikes:e=>SER[e.ser].k==="bike",endur:e=>ENDUR.test(e.name),usa:e=>e.country==="USA",eu:e=>EU.has(e.country),me:e=>ME.has(e.country),apac:e=>APAC.has(e.country),clash:e=>cm[e.id]}[preset];
  const L=all.filter(f).slice(0,5);
- if(!L.length){$("tower").innerHTML=`<li class="none">${preset==="garage"?"Star races (★) to fill My Garage.":"Nothing on this board right now."}</li>`;return}
+ if(!L.length){$("tower").innerHTML=`<li class="none">${preset==="garage"?"Star races (★) to fill My Garage.":["eu","me","apac"].includes(preset)?"No races in this region for the series you follow.":"Nothing on this board right now."}</li>`;return}
   $("tower").innerHTML=L.map((e,i)=>{const on=e.start<=TODAY;
   return`<li class="tw" tabindex="0" data-open="${e.id}" style="${sv(e)}"><span class="p">${i+1}</span><span class="c"></span><span class="n">${esc(e.name)}<small>${esc(SER[e.ser].s)} · ${esc(e.circuit)}<span class="mtv"> · ${esc(tvOf(e))}</span></small></span><span class="dt">${esc(rangeLbl(e))}${on?`<small class="lvn">${LIVE}LIVE NOW</small>`:`<small>${esc(e.start.slice(0,4))}</small>`}</span><span class="tv">${esc(tvOf(e))}</span></li>`}).join("")}
 function tick(){const c=$("cd");if(!c||!NEXT)return;
@@ -811,8 +1033,8 @@ function openEv(id){const e=byId(id);if(!e||!e.start)return;lastFocus=document.a
   ${e.f.includes("P")?`<div class="warn">Provisional date, so it may still change.</div>`:""}
   <dl class="facts"><dt>Circuit</dt><dd>${esc(e.circuit)}</dd><dt>Location</dt><dd>${esc(e.city)}, ${esc(e.country)}</dd><dt>Weekend</dt><dd>${span(e)} days</dd><dt>Watch</dt><dd><b style="color:var(--yel)">${esc(tvOf(e))}</b></dd>${e.end<TODAY?"<dt>Status</dt><dd>Finished</dd>":""}</dl>
   <div><div class="cond" style="font:italic 800 20px 'Saira Condensed',sans-serif;margin-bottom:6px">Weekend schedule</div>
-  <p class="note" style="margin:0 0 6px">${timed?"Times shown in your time zone where published.":"Typical "+esc(SER[e.ser].s)+" format. Official times are added once released."}</p>
-  <ul class="ss">${ss.map((x,i)=>`<li><span class="dd">${esc(fmt(x.date,{weekday:"short",day:"numeric",month:"short"}))}</span><span>${esc(x.name)}</span><span><span class="tm${x.utc?"":" na"}">${x.utc?esc(localTime(x.utc)):"TBA"}</span> <button data-one="${e.id}" data-i="${i}" aria-label="Add ${esc(x.name)} to calendar">+ Cal</button></span></li>`).join("")}</ul></div>
+  <p class="note" style="margin:0 0 6px">${esc(sessNote(e,ss))}</p>
+  <ul class="ss">${ss.map((x,i)=>`<li><span class="dd">${esc(fmt(x.date,{weekday:"short",day:"numeric",month:"short"}))}</span><span>${esc(x.name)}</span><span><span class="${tmCls(x)}"${x.exp?` title="Expected: ${esc(x.src)}"`:""}>${esc(tmTxt(x))}</span>${x.utc?` <button data-one="${e.id}" data-i="${i}" aria-label="Add ${esc(x.name)} to calendar">+ Cal</button>`:""}</span>${streamOf(e,x)?`<small class="strm">▶ ${esc(streamOf(e,x))}</small>`:""}</li>`).join("")}</ul></div>
   <div class="acts"><button class="btn red" data-wk="${e.id}">Add weekend (.ics)</button><a class="btn" href="${gcal(e)}" target="_blank" rel="noopener">Google Calendar</a><button class="btn yel" data-fav="${e.id}" aria-pressed="${st.fav.includes(e.id)}">${st.fav.includes(e.id)?"★ In My Garage":"☆ Add to My Garage"}</button></div>
   <div class="acts"><a class="btn" href="${mapUrl(e)}" target="_blank" rel="noopener">Track on map</a><a class="btn" href="${SER[e.ser].url}" target="_blank" rel="noopener">Official site</a><a class="btn" href="#watch" data-close="1">Live timing</a><button class="btn" data-copy="${e.id}">Copy .ics</button></div>
  </div>`;
@@ -827,8 +1049,8 @@ function fold(l){const o=[];let s=l;while(s.length>70){o.push(s.slice(0,70));s="
 function vev(uid,title,e,desc,s,en,utc){const t=utc?["DTSTART:"+utcStamp(new Date(utc)),"DTEND:"+utcStamp(new Date(new Date(utc).getTime()+2*36e5))]:["DTSTART;VALUE=DATE:"+s.replace(/-/g,""),"DTEND;VALUE=DATE:"+add(en,1).replace(/-/g,"")];
  return["BEGIN:VEVENT","UID:"+uid+"@pitwall","DTSTAMP:"+utcStamp(new Date())].concat(t,["SUMMARY:"+ie(title),"LOCATION:"+ie(`${e.circuit}, ${e.city}, ${e.country}`),"DESCRIPTION:"+ie(desc),"TRANSP:TRANSPARENT","END:VEVENT"])}
 function evLines(e,ws){const S=SER[e.ser].s;let L=vev(e.id,`${S}: ${e.name}`,e,`${SER[e.ser].n} · ${rdLabel(e)}. Dates local to the track. ${SER[e.ser].url}`,e.start,e.end);
- if(ws)sessOf(e).forEach((x,i)=>{L=L.concat(sessLines(e,x,i))});return L}
-const sessLines=(e,x,i)=>vev(e.id+"-s"+i,`${SER[e.ser].s} ${e.name}: ${x.name}`,e,x.utc?`Official session time. ${SER[e.ser].url}`:`Usual-format session; official start time TBA. ${SER[e.ser].url}`,x.date,x.date,x.utc);
+ if(ws)sessOf(e).forEach((x,i)=>{if(x.utc)L=L.concat(sessLines(e,x,i))});return L}
+const sessLines=(e,x,i)=>vev(e.id+"-s"+i,`${SER[e.ser].s} ${e.name}: ${x.name}${x.exp?" (expected time)":""}`,e,x.utc?(x.exp?`Expected start, based on ${x.src}. Confirm on ${SER[e.ser].url}`:`Official session time. ${SER[e.ser].url}`):`Usual-format session; official start time TBA. ${SER[e.ser].url}`,x.date,x.date,x.utc);
 function ics(lines,name){return["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Pit Wall//Motorsport Calendar//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:"+ie(name)].concat(lines,["END:VCALENDAR"]).map(fold).join("\r\n")+"\r\n"}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),4500)}
 const framed=(()=>{try{return window.self!==window.top}catch(_){return true}})();
@@ -900,12 +1122,12 @@ function renderWeeks(){
 }
 
 // tabs via hash
-const VIEWS=["schedule","circuits","weeks","countdowns","h2h","standings","recap","drivers","watch","news","flags","glossary","picks","subscribe","trip"];
+const VIEWS=["schedule","circuits","weeks","countdowns","h2h","standings","recap","drivers","watch","news","flags","glossary","picks","subscribe","contact","trip"];
 function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:"schedule";
  for(const x of VIEWS)$("v-"+x).hidden=x!==v;
  document.querySelectorAll(".tab").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- if(v==="standings")loadSt();if(v==="circuits")renderCircuits();if(v==="weeks")renderWeeks();if(v==="h2h")renderH2H();if(v==="flags")renderFlags();if(v==="picks")renderPicks();if(v==="countdowns")renderCD();if(v==="glossary")renderGl();if(v==="subscribe")renderSub();if(v==="trip")renderTrip();if(v==="recap")renderRecap();if(v==="drivers")renderDrivers();const at=document.querySelector(`.tab[data-v="${v}"]`);if(at)at.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});tabArrows()}
-window.addEventListener("hashchange",()=>{closeEv();route();const nav=document.querySelector("nav.tabs");if(nav.getBoundingClientRect().top>1||window.scrollY>nav.offsetTop)window.scrollTo({top:nav.offsetTop})});
+ if(v==="standings")loadSt();if(v==="circuits")renderCircuits();if(v==="weeks")renderWeeks();if(v==="h2h")renderH2H();if(v==="flags")renderFlags();if(v==="picks")renderPicks();if(v==="countdowns")renderCD();if(v==="glossary")renderGl();if(v==="subscribe")renderSub();if(v==="trip")renderTrip();if(v==="recap")renderRecap();if(v==="drivers")renderDrivers();const at=document.querySelector(`.tab[data-v="${v}"]`);if(at){const sc=$("tabsc");sc.scrollTo({left:at.offsetLeft-(sc.clientWidth-at.offsetWidth)/2,behavior:"smooth"})}tabArrows()}
+window.addEventListener("hashchange",()=>{closeEv();closeMenu();route();const nav=document.querySelector("nav.tabs");if(window.scrollY>nav.offsetTop+2)window.scrollTo({top:nav.offsetTop})});
 
 // standings
 const stCache={};
@@ -929,19 +1151,20 @@ const CH=[["f1","Title decided at the Abu Dhabi finale on Dec 6. The live table 
 ["gtwce","Season ended at Portimão, Oct 17.",[["Overall","Team WRT","Teams' title · BMW"],["Sprint","Team WRT","Teams' title"]]],
 ["sc","Grand Final in Adelaide, Nov 26–29, with finalists Payne, Kostecki, Feeney and Mostert.",[]],
 ["motogp","Season ended at Valencia on Nov 22.",[]],
+["nascar","Season ended at the Homestead-Miami championship race on Nov 8.",[]],
 ["gtwca","Season ended at the Indianapolis 8 Hour in October.",[]],
 ["gta","Season ended at Indianapolis in October.",[]],
-["fiagt","2026 edition held Nov 19–22 on the Guia Circuit.",[]]];
+["fiagt","2026 edition held Nov 19–22 on the Guia Circuit.",[]],["gtwcas","2026 season ended on the Beijing street circuit in October.",[]],["gtwcau","2026 title decided at the Adelaide Grand Final, Dec 3–6.",[]],["mpc","2026 season ended at Road Atlanta in October.",[]],["vp","2026 season complete; 2027 switches to an all-endurance format.",[]],["iomtt","TT 2026 ran in late May and early June.",[]],["tdf","Cycling, not motorsport: included at readers' request.",[]]];
 $("champs").innerHTML=CH.map(([k,note,rows])=>`<div class="champ cut" style="--c:${SER[k].c}"><h3>${esc(SER[k].s)}<small>2026</small></h3>${rows.length?`<ol>${rows.map(r=>`<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span><span>${esc(r[2])}</span></li>`).join("")}</ol>`:""}<p>${esc(note)}</p><div class="acts"><a class="btn" href="${SER[k].st||SER[k].url}" target="_blank" rel="noopener">Full standings</a></div></div>`).join("");
 
 // watch
-const W=[["f1","Apple TV (exclusive in the US); F1 TV Premium included with an Apple TV subscription","Select races and all practice free in the Apple TV app (2026)"],["wec","FIA WEC TV+ in the official app; US TV partner varies","Check \"TV distribution\" on each fiawec.com race page"],["imsa","NBC, USA Network and Peacock","Practice and qualifying streams on imsa.com"],["indy","FOX: every race nationally","INDYCAR Radio on SiriusXM 190 and the INDYCAR app"],["gtwca","GT World on YouTube","Races streamed free"],["gta","GT World on YouTube","Races streamed free"],["gtwce","GT World on YouTube","Races streamed free"],["sgt","RACER Network / RACER+ (US live coverage)","Highlights on Super GT's YouTube"],["fiagt","Macau Grand Prix live coverage","Check fia.com close to the event"],["sc","Kayo and Foxtel; free on Seven and 7plus (Australia)","SuperView for viewers outside Australia"],["motogp","ESPN and Disney+ in the US from 2027 (FS1 in 2026)","MotoGP VideoPass (official, every session)"],["moto","MotoAmerica Live+","TV partner confirmed each season"]];
-const LT={"f1": "Official F1 App (Live Timing, premium) and F1 TV Premium", "wec": "FIAWEC+ (Al Kamel timing)", "imsa": "Official IMSA app and imsa.com (Al Kamel timing)", "indy": "INDYCAR App: real-time leaderboard + track map", "gtwca": "\"Live Timing\" page on the series site", "gta": "SRO America live timing (series site)", "gtwce": "\"Live Timing\" on the series site", "sgt": "Official SUPER GT app (lap times)", "fiagt": "Macau GP / FIA timing pages", "sc": "supercars.com & Supercars App (basic free)", "motogp": "TimingPass (MotoGP VideoPass)", "moto": "Series site / MotoAmerica Live+"};
+const W=[["f1","Apple TV (exclusive in the US); F1 TV Premium included with an Apple TV subscription","Select races and all practice free in the Apple TV app (2026)"],["wec","FIA WEC TV+ in the official app; US TV partner varies","Check \"TV distribution\" on each fiawec.com race page"],["imsa","NBC, USA Network and Peacock","Practice and qualifying streams on imsa.com"],["indy","FOX: every race nationally","INDYCAR Radio on SiriusXM 190 and the INDYCAR app"],["nascar","FOX/FS1 (Feb–May), Prime Video (late May–June), TNT Sports (July), USA Network/NBC/Peacock (Aug–Nov)","MRN and PRN radio; SiriusXM NASCAR Radio"],["gtwca","GT World on YouTube","Races streamed free"],["gta","GT World on YouTube","Races streamed free"],["gtwce","GT World on YouTube","Races streamed free"],["sgt","RACER Network / RACER+ (US live coverage)","Highlights on Super GT's YouTube"],["fiagt","Macau Grand Prix live coverage","Check fia.com close to the event"],["sc","Kayo and Foxtel; free on Seven and 7plus (Australia)","SuperView for viewers outside Australia"],["motogp","ESPN and Disney+ in the US from 2027 (FS1 in 2026)","MotoGP VideoPass (official, every session)"],["moto","MotoAmerica Live+","TV partner confirmed each season"],["gtwcas","GT World on YouTube","Races streamed free worldwide"],["gtwcau","GT World on YouTube; Kayo and Fox Sports in Australia","Races streamed free outside Australia"],["mpc","Peacock (US)","Practice and qualifying on IMSA's YouTube"],["vp","IMSA YouTube","Every race streamed free"],["iomtt","TT+ (every qualifying session and race live)","Manx Radio TT commentary"],["tdf","Peacock and NBC (US); every stage live on Peacock","Highlights on the official Tour de France YouTube"]];
+const LT={"f1": "Official F1 App (Live Timing, premium) and F1 TV Premium", "wec": "FIAWEC+ (Al Kamel timing)", "imsa": "Official IMSA app and imsa.com (Al Kamel timing)", "indy": "INDYCAR App: real-time leaderboard + track map", "nascar": "NASCAR app & nascar.com live leaderboard", "gtwca": "\"Live Timing\" page on the series site", "gta": "SRO America live timing (series site)", "gtwce": "\"Live Timing\" on the series site", "sgt": "Official SUPER GT app (lap times)", "fiagt": "Macau GP / FIA timing pages", "sc": "supercars.com & Supercars App (basic free)", "motogp": "TimingPass (MotoGP VideoPass)", "moto": "Series site / MotoAmerica Live+", "gtwcas": "\"Live Timing\" on the series site", "gtwcau": "\"Live Timing\" on the series site", "mpc": "Official IMSA app and imsa.com (Al Kamel timing)", "vp": "Official IMSA app and imsa.com", "iomtt": "TT+ live timing and rider tracker", "tdf": "Official Tour de France app (live race tracker)"};
 $("watchBody").innerHTML=W.map(([k,tv,fr])=>`<tr><td><span class="pill" style="${sv({ser:k})}">${esc(SER[k].s)}</span></td><td>${esc(tv)}</td><td>${esc(fr)}</td><td>${esc(LT[k])}</td><td><a href="${SER[k].url}" target="_blank" rel="noopener">Verify</a></td></tr>`).join("");
 $("newsGrid").innerHTML=Object.values(SER).map(v=>`<div class="card cut" style="--c:${v.c}"><h3>${esc(v.s)}</h3><p>Official news, results and entry lists.</p><div class="acts"><a class="btn" href="${v.news}" target="_blank" rel="noopener">Latest news</a></div></div>`).join("")+`<div class="card cut" style="--c:#fff"><h3>All series</h3><p>Cross-series coverage.</p><div class="acts"><a class="btn" href="https://www.motorsport.com" target="_blank" rel="noopener">motorsport.com</a><a class="btn" href="https://www.autosport.com" target="_blank" rel="noopener">autosport.com</a></div></div>`;
 
 // roadmap
-const ROAD=[["In this version","#13a36b",[["12 series, remaining 2026 + all of 2027","F1, WEC, IMSA, IndyCar, GTWC America & Europe, GT America, Super GT, FIA GT World Cup, Supercars, MotoGP, MotoAmerica."],["Two views","List with drop-down weekends, and a month calendar."],["My Garage","Star the races you care about and export only those to your calendar."],["Calendar export","Weekend, single-session or whole-season .ics, plus Google Calendar links."],["Local times","Published session times convert to your time zone (live on the Abu Dhabi finale)."],["Circuit atlas & race weeks","Every venue with its series, and a season heatmap of the busiest weekends."],["Live Now","A red light marks any series whose race weekend is underway."],["Head to head, Flags 101, Picks","Compare two series, learn race flags with a quiz, and call winners before each race."],["Trip planner, 2026 recap, My drivers","Plan a race trip in track time, review every 2026 champion and follow the drivers you choose."],["Your time zone","Pick any time zone, top right; every published session time follows it."],["Countdowns, Glossary, Subscribe","A countdown for every series, racing terms decoded, and one-tap season calendars."],["Driver search","Search verified grids for F1, MotoGP, IndyCar and Supercars plus 2026 champions."],["Timing tower presets","Next 5, This week, 30 days, My Garage and USA."]]],
+const ROAD=[["In this version","#13a36b",[["19 series, remaining 2026 + all of 2027","F1, WEC, IMSA, Michelin Pilot Challenge, VP Racing SportsCar Challenge, IndyCar, NASCAR Cup, GT World Challenge America, Europe, Asia & Australia, GT America, Super GT, FIA GT World Cup, Supercars, MotoGP, MotoAmerica, Isle of Man TT, plus the Tour de France."],["Where to stream each session","Every practice, qualifying and race row shows its stream: Apple TV, Peacock, YouTube, TT+ and more."],["Menu","A full section menu under the time-zone picker."],["Two views","List with drop-down weekends, and a month calendar."],["My Garage","Star the races you care about and export only those to your calendar."],["Calendar export","Weekend, single-session or whole-season .ics, plus Google Calendar links."],["Local times","Published session times convert to your time zone (live on the Abu Dhabi finale)."],["Circuit atlas & race weeks","Every venue with its series, and a season heatmap of the busiest weekends."],["Live Now","A red light marks any series whose race weekend is underway."],["Head to head, Flags 101, Picks","Compare two series, learn race flags with a quiz, and call winners before each race."],["Trip planner, 2026 recap, My drivers","Plan a race trip in track time, review every 2026 champion and follow the drivers you choose."],["Your time zone","Pick any time zone, top right; every published session time follows it."],["Countdowns, Glossary, Subscribe","A countdown for every series, racing terms decoded, and one-tap season calendars."],["Driver search","Search verified grids for F1, MotoGP, IndyCar and Supercars plus 2026 champions."],["Timing tower presets","Next 5 races, This week, 30 days, My Garage, USA, Europe, Middle East and Asia/Pacific."],["Expected session times","Practice, qualifying, Sprint and race times for 2027, based on each track's 2026 official timetable and marked ≈ until confirmed."],["Contact","Radio the Pit Wall with bugs, timing errors, series requests and ideas."]]],
 ["Next","#ffd400",[["Subscribe, don't download","A webcal:// feed per series on GitHub Pages, so phone calendars update when dates move."],["Official session times","Fill every weekend with real start times as series publish them, in your time zone."],["Race-start alerts","Installable app (PWA) with push alerts: \"Qualifying in 30 minutes\"."],["Spoiler-free mode","Hide results and news until you've watched the race."],["Track pages","Layout, length, lap record, local weather and travel links for each circuit."],["Multi-device garage","Sign in to keep My Garage on phone and desktop."],["Pick'em & trivia","Predict winners each weekend and test your motorsport knowledge."]]],
 ["Needs a server","#e10600",[["Live standings for every series","A small backend that pulls official results after each race."],["Combined news feed","Collect each series' RSS feed into one filterable stream."],["Live timing links","Deep links to each series' official live timing and the right stream for your country."],["Results archive","Past winners, poles and fastest laps by circuit."],["App stores","Wrap the web app for Google Play and the App Store."],["Ticket alerts","Notify when tickets go on sale for races in My Garage."]]]];
 $("road").innerHTML=ROAD.map(([h,c,items])=>`<div class="cut" style="--c:${c}"><h3>${esc(h)} <span>${items.length}</span></h3><ul>${items.map(([a,b])=>`<li><b>${esc(a)}</b><small>${esc(b)}</small></li>`).join("")}</ul></div>`).join("");
@@ -1008,10 +1231,10 @@ $("plist").addEventListener("input",ev=>{const i=ev.target.closest("[data-pick]"
 $("plist").addEventListener("click",ev=>{const b=ev.target.closest("[data-pres]");if(!b)return;const p=PK[b.dataset.pres]||{};p.r=p.r===b.dataset.v?"":b.dataset.v;PK[b.dataset.pres]=p;savePK();renderPicks()});
 
 // ---------- track time zones ----------
-const CTZ={Bahrain:"Asia/Bahrain","Saudi Arabia":"Asia/Riyadh",Japan:"Asia/Tokyo",China:"Asia/Shanghai",Macau:"Asia/Macau",Monaco:"Europe/Monaco",Portugal:"Europe/Lisbon","United Kingdom":"Europe/London",Austria:"Europe/Vienna",Belgium:"Europe/Brussels",Hungary:"Europe/Budapest",Italy:"Europe/Rome",Spain:"Europe/Madrid",France:"Europe/Paris",Germany:"Europe/Berlin",Netherlands:"Europe/Amsterdam",Czechia:"Europe/Prague",Azerbaijan:"Asia/Baku","Türkiye":"Europe/Istanbul",Singapore:"Asia/Singapore",Mexico:"America/Mexico_City",Brazil:"America/Sao_Paulo",Argentina:"America/Argentina/Buenos_Aires",Qatar:"Asia/Qatar",UAE:"Asia/Dubai",Thailand:"Asia/Bangkok",Malaysia:"Asia/Kuala_Lumpur",Indonesia:"Asia/Makassar","New Zealand":"Pacific/Auckland",Canada:"America/Toronto"};
-const STZ={FL:"America/New_York",GA:"America/New_York",NY:"America/New_York",VA:"America/New_York",NJ:"America/New_York",OH:"America/New_York",MI:"America/Detroit",IN:"America/Indiana/Indianapolis",TX:"America/Chicago",WI:"America/Chicago",AL:"America/Chicago",IL:"America/Chicago",AZ:"America/Phoenix",UT:"America/Denver",CA:"America/Los_Angeles",NV:"America/Los_Angeles",OR:"America/Los_Angeles",WA:"America/Los_Angeles",
- NSW:"Australia/Sydney",VIC:"Australia/Melbourne",TAS:"Australia/Hobart",QLD:"Australia/Brisbane",WA_AU:"Australia/Perth",SA:"Australia/Adelaide",NT:"Australia/Darwin"};
-function trackTZ(e){const st2=(e.city.split(", ")[1]||"").trim();
+const CTZ={Bahrain:"Asia/Bahrain","Saudi Arabia":"Asia/Riyadh",Japan:"Asia/Tokyo",China:"Asia/Shanghai",Macau:"Asia/Macau",Monaco:"Europe/Monaco",Portugal:"Europe/Lisbon","United Kingdom":"Europe/London",Austria:"Europe/Vienna",Belgium:"Europe/Brussels",Hungary:"Europe/Budapest",Italy:"Europe/Rome",Spain:"Europe/Madrid",France:"Europe/Paris",Germany:"Europe/Berlin",Netherlands:"Europe/Amsterdam",Czechia:"Europe/Prague",Azerbaijan:"Asia/Baku","Türkiye":"Europe/Istanbul",Singapore:"Asia/Singapore",Mexico:"America/Mexico_City",Brazil:"America/Sao_Paulo",Argentina:"America/Argentina/Buenos_Aires",Qatar:"Asia/Qatar",UAE:"Asia/Dubai",Thailand:"Asia/Bangkok",Malaysia:"Asia/Kuala_Lumpur",Indonesia:"Asia/Makassar","New Zealand":"Pacific/Auckland",Canada:"America/Toronto","Isle of Man":"Europe/Isle_of_Man",Australia:"Australia/Sydney"};
+const STZ={CT:"America/New_York",FL:"America/New_York",GA:"America/New_York",NY:"America/New_York",VA:"America/New_York",NJ:"America/New_York",OH:"America/New_York",MI:"America/Detroit",IN:"America/Indiana/Indianapolis",TX:"America/Chicago",WI:"America/Chicago",AL:"America/Chicago",IL:"America/Chicago",AZ:"America/Phoenix",UT:"America/Denver",CA:"America/Los_Angeles",NV:"America/Los_Angeles",OR:"America/Los_Angeles",WA:"America/Los_Angeles",
+ SC:"America/New_York",NC:"America/New_York",DE:"America/New_York",PA:"America/New_York",NH:"America/New_York",KS:"America/Chicago",IA:"America/Chicago",TN:"America/Chicago",NSW:"Australia/Sydney",VIC:"Australia/Melbourne",TAS:"Australia/Hobart",QLD:"Australia/Brisbane",WA_AU:"Australia/Perth",SA:"Australia/Adelaide",NT:"Australia/Darwin"};
+function trackTZ(e){const st2=(e.city.split(", ")[1]||"").trim();if(e.city==="Bristol, TN")return "America/New_York";
  if(e.country==="USA")return STZ[st2]||"America/New_York";
  if(e.country==="Australia"){if(st2==="WA")return STZ.WA_AU;if(STZ[st2])return STZ[st2];return /Melbourne|Phillip/.test(e.city)?"Australia/Melbourne":"Australia/Sydney"}
  if(e.country==="China"&&/Macau/.test(e.city))return "Asia/Macau";
@@ -1032,8 +1255,8 @@ function renderTrip(){
  const q=encodeURIComponent(e.city.split(",")[0]+", "+e.country);
  $("tripOut").innerHTML=`<div class="trip"><div class="tp cut" style="${sv(e)}"><div class="tph"><span>${esc(SER[e.ser].n)} · ${esc(rdLabel(e))}</span></div>
  <h3>${esc(e.name)}</h3><p class="note" style="margin:0">${esc(e.circuit)} · ${esc(e.city)}, ${esc(e.country)}</p>
- <div class="tstats"><div><b>${days}</b><small>days to go</small></div><div><b id="trackClock">${esc(clockIn(z))}</b><small>track time now</small></div><div><b>${diff===0?"Same":(diff>0?"+":"")+(Math.round(diff*2)/2)+"h"}</b><small>vs ${esc(tzName(TZ))}</small></div><div><b>${esc(tvOf(e))}</b><small>watch at home</small></div></div>
- <ul class="ss">${sessOf(e).map(x=>`<li><span class="dd">${esc(fmt(x.date,{weekday:"short",day:"numeric",month:"short"}))}</span><span>${esc(x.name)}</span><span class="tm${x.utc?"":" na"}">${x.utc?esc(new Date(x.utc).toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit",timeZone:z}))+" track":"TBA"}</span></li>`).join("")}</ul>
+ <div class="tstats"><div><b>${days}</b><small>${days===1?"day":"days"} to go</small></div><div><b id="trackClock">${esc(clockIn(z))}</b><small>track time now</small></div><div><b>${diff===0?"Same":(diff>0?"+":"")+(Math.round(diff*2)/2)+"h"}</b><small>vs ${esc(tzName(TZ))}</small></div><div><b>${esc(tvOf(e))}</b><small>watch at home</small></div></div>
+ <ul class="ss">${sessOf(e).map(x=>`<li><span class="dd">${esc(fmt(x.date,{weekday:"short",day:"numeric",month:"short"}))}</span><span>${esc(x.name)}</span><span class="${tmCls(x)}">${x.utc?(x.exp?"≈ ":"")+esc(new Date(x.utc).toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit",timeZone:z}))+" track":"TBA"}</span></li>`).join("")}</ul>
  <div class="acts" style="margin-top:12px"><button class="btn red" data-wk="${e.id}">Add weekend (.ics)</button><a class="btn" href="https://www.google.com/travel/flights?q=${encodeURIComponent("Flights to "+e.city.split(",")[0])}" target="_blank" rel="noopener">Flights</a><a class="btn" href="https://www.google.com/maps/search/hotels+near+${encodeURIComponent(e.circuit+" "+e.city)}" target="_blank" rel="noopener">Hotels nearby</a><a class="btn" href="https://www.google.com/search?q=weather+${q}" target="_blank" rel="noopener">Weather</a><a class="btn" href="${mapUrl(e)}" target="_blank" rel="noopener">Track map</a><a class="btn" href="${SER[e.ser].url}" target="_blank" rel="noopener">Tickets &amp; info</a></div></div>
  <div class="tck cut"><h3>Packing &amp; prep <small>${done}/${CHECK.length}</small></h3><div class="pbar"><i style="width:${done/CHECK.length*100}%"></i></div>${CHECK.map((c,i)=>`<label class="ck"><input type="checkbox" data-tck="${i}"${ck.includes(i)?" checked":""}> ${esc(c)}</label>`).join("")}</div></div>
  <p class="note" style="margin-top:10px">Session times for this race are shown in track time. Track time zone: ${esc(tzName(z))}.</p>`}
@@ -1066,17 +1289,25 @@ $("drvName").addEventListener("keydown",ev=>{const b=[...$("drvSug").querySelect
 $("drvSug").addEventListener("click",ev=>{const b=ev.target.closest("[data-sug]");if(b)followDrv(b.dataset.n,b.dataset.s)});
 document.addEventListener("click",ev=>{if(!ev.target.closest(".drvwrap"))$("drvSug").hidden=true});
 
+// ---------- Menu ----------
+function closeMenu(){const p=$("menuP");if(!p.hidden){p.hidden=true;$("menuBtn").setAttribute("aria-expanded","false")}}
+function openMenu(){const cur=location.hash.slice(1)||"schedule";$("menuP").innerHTML=[...document.querySelectorAll(".tab")].map(a=>`<a href="${a.getAttribute("href")}"${a.dataset.v===cur?' aria-current="page"':""}>${esc(a.textContent)}</a>`).join("");$("menuP").hidden=false;$("menuBtn").setAttribute("aria-expanded","true");$("menuP").querySelector("a").focus()}
+$("menuBtn").addEventListener("click",ev=>{ev.stopPropagation();$("menuP").hidden?openMenu():closeMenu()});
+$("menuP").addEventListener("click",ev=>{const a=ev.target.closest("a");if(!a)return;closeMenu();if(a.getAttribute("href")===location.hash)route();setTimeout(()=>window.scrollTo({top:document.querySelector("nav.tabs").offsetTop,behavior:"smooth"}),30)});
+document.addEventListener("click",ev=>{if(!ev.target.closest(".mwrap"))closeMenu()});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("menuP").hidden){closeMenu();$("menuBtn").focus()}});
+
 // ---------- Countdowns ----------
 function renderCD(){const now=new Date();
  $("cdGrid").innerHTML=Object.keys(SER).filter(k=>st.on.includes(k)).map(k=>{const n=EV.find(e=>e.ser===k&&e.end>=TODAY&&String(e.rd)!=="T");
   if(!n)return`<div class="cdc cut" style="--c:${SER[k].c};--t:${SER[k].t}"><div class="cdh">${esc(SER[k].s)}</div><p class="note" style="padding:12px 14px;margin:0">${TBA.some(e=>e.ser===k)?"2027 date to be announced by the series.":"No upcoming race listed."}</p></div>`;
-  const [y,m,d]=n.start.split("-").map(Number);let ms=new Date(y,m-1,d)-now;
+  const [y,m,d]=n.start.split("-").map(Number),ft=sessOf(n).find(x=>x.utc);let ms=(ft?new Date(ft.utc):new Date(y,m-1,d))-now;if(ms<=0&&!isLive(n)&&n.start>TODAY)ms=1;
   const t=ms<=0?`<div class="cdt"><span class="lvn">${LIVE}LIVE NOW</span></div>`:(()=>{const p=[864e5,36e5,6e4].map(u=>{const v=Math.floor(ms/u);ms-=v*u;return v});return`<div class="cdt"><b>${p[0]}</b><small>D</small><b>${String(p[1]).padStart(2,"0")}</b><small>H</small><b>${String(p[2]).padStart(2,"0")}</b><small>M</small></div>`})();
   return`<button class="cdc cut" data-open="${n.id}" style="--c:${SER[k].c};--t:${SER[k].t}"><div class="cdh">${esc(SER[k].s)}<span>${esc(rdLabel(n))}</span></div>${t}<div class="cdn">${esc(n.name)}<small>${esc(n.circuit)} · ${esc(rangeLbl(n))} ${esc(n.start.slice(0,4))}</small><small>Watch: <b>${esc(tvOf(n))}</b></small></div></button>`}).join("")}
 setInterval(()=>{if(!$("v-countdowns").hidden)renderCD()},30000);
 
 // ---------- Glossary ----------
-const GL=[["Apex","The innermost point of a corner on the racing line."],["Balance of Performance (BoP)","Weight, power and aero adjustments that let different car models race on equal terms, used in GT3, GTP and Hypercar classes."],["Box, box","Radio call telling a driver to pit this lap."],["Chicane","A tight sequence of corners added to slow cars on a straight."],["Dirty air","Turbulent air behind a car that cuts downforce for the car following."],["Downforce","Aerodynamic load pressing the car onto the track for more grip in corners."],["DRS","Drag Reduction System: F1's opening rear-wing flap for overtaking, used through 2025. From 2026 F1 uses active aerodynamics and an overtake mode instead."],["Endurance Cup","The long-distance races within a championship, such as IMSA's Michelin Endurance Cup or GTWC Europe's Endurance Cup."],["Full Course Yellow (FCY)","Every car slows to a set speed and holds position; used in WEC and IMSA instead of, or before, a safety car."],["GT3","The global class of production-based race cars used in GTWC, IMSA GTD, WEC LMGT3, Super GT GT300 and the FIA GT World Cup."],["GTP / Hypercar","Top prototype classes: GTP in IMSA and Hypercar in WEC, both built to LMDh or LMH rules."],["Hyperpole","WEC's top-ten qualifying shoot-out that sets the front of the grid."],["In-lap / out-lap","The lap into the pits and the first lap after leaving them; both are slower than a flying lap."],["Marbles","Bits of worn tyre rubber off the racing line; very slippery."],["Overcut","Pitting later than a rival and gaining time on older tyres in clean air."],["Oversteer","The rear of the car loses grip first and slides out."],["Parc fermé","Post-session rules that stop teams changing the car's setup."],["Pit window","The laps in which a team can make a stop without losing out on fuel or tyre strategy."],["Pole position","First place on the starting grid, earned in qualifying."],["Pro-Am","A class pairing professional drivers with amateur (often Bronze-rated) drivers."],["Push to pass","IndyCar's limited extra-boost system drivers use for attacking or defending."],["Racing line","The fastest path through a corner, usually outside–apex–outside."],["Safety car","A pace car that leads the field at reduced speed while an incident is cleared."],["Sector","One of usually three timed parts of a lap; colour codes on timing screens show personal and overall bests."],["Slipstream / draft","Following closely behind another car to cut drag and gain speed."],["Splash and dash","A very short fuel-only stop late in a race."],["Sprint","A short race held on the Saturday of some weekends, in F1 and MotoGP among others."],["Stint","The time a driver or set of tyres spends between pit stops."],["Undercut","Pitting before a rival so fresh tyres make up time and you emerge ahead."],["Understeer","The front tyres lose grip first and the car runs wide."]];
+const GL=[["Apex","The innermost point of a corner on the racing line."],["Balance of Performance (BoP)","Weight, power and aero adjustments that let different car models race on equal terms, used in GT3, GTP and Hypercar classes."],["Box, box","Radio call telling a driver to pit this lap."],["Chicane","A tight sequence of corners added to slow cars on a straight."],["Dirty air","Turbulent air behind a car that cuts downforce for the car following."],["Downforce","Aerodynamic load pressing the car onto the track for more grip in corners."],["DRS","Drag Reduction System: F1's opening rear-wing flap for overtaking, used through 2025. From 2026 F1 uses active aerodynamics and an overtake mode instead."],["Endurance Cup","The long-distance races within a championship, such as IMSA's Michelin Endurance Cup or GT World Challenge Europe's Endurance Cup."],["Full Course Yellow (FCY)","Every car slows to a set speed and holds position; used in WEC and IMSA instead of, or before, a safety car."],["GT3","The global class of production-based race cars used in GT World Challenge, IMSA GTD, WEC LMGT3, Super GT GT300 and the FIA GT World Cup."],["GTP / Hypercar","Top prototype classes: GTP in IMSA and Hypercar in WEC, both built to LMDh or LMH rules."],["Hyperpole","WEC's top-ten qualifying shoot-out that sets the front of the grid."],["In-lap / out-lap","The lap into the pits and the first lap after leaving them; both are slower than a flying lap."],["Marbles","Bits of worn tyre rubber off the racing line; very slippery."],["Overcut","Pitting later than a rival and gaining time on older tyres in clean air."],["Oversteer","The rear of the car loses grip first and slides out."],["Parc fermé","Post-session rules that stop teams changing the car's setup."],["Pit window","The laps in which a team can make a stop without losing out on fuel or tyre strategy."],["Pole position","First place on the starting grid, earned in qualifying."],["Pro-Am","A class pairing professional drivers with amateur (often Bronze-rated) drivers."],["Push to pass","IndyCar's limited extra-boost system drivers use for attacking or defending."],["Racing line","The fastest path through a corner, usually outside–apex–outside."],["Safety car","A pace car that leads the field at reduced speed while an incident is cleared."],["Sector","One of usually three timed parts of a lap; colour codes on timing screens show personal and overall bests."],["Slipstream / draft","Following closely behind another car to cut drag and gain speed."],["Splash and dash","A very short fuel-only stop late in a race."],["Sprint","A short race held on the Saturday of some weekends, in F1 and MotoGP among others."],["Stint","The time a driver or set of tyres spends between pit stops."],["Undercut","Pitting before a rival so fresh tyres make up time and you emerge ahead."],["Understeer","The front tyres lose grip first and the car runs wide."]];
 function renderGl(){const q=norm($("gq").value.trim());const L=GL.filter(([t,d])=>!q||norm(t+" "+d).includes(q));
  $("gList").innerHTML=L.length?L.map(([t,d])=>`<details class="gli"><summary>${esc(t)}</summary><p>${esc(d)}</p></details>`).join(""):`<div class="empty cut">No term matches “${esc($("gq").value)}”.</div>`;
  if(q&&L.length<=4)document.querySelectorAll("#gList details").forEach(x=>x.open=true)}
@@ -1087,6 +1318,40 @@ function renderSub(){$("subGrid").innerHTML=Object.keys(SER).map(k=>{const L=EV.
 $("v-subscribe").addEventListener("click",ev=>{const b=ev.target.closest("[data-subk],#subMine");if(!b)return;const ks=b.id==="subMine"?st.on:[b.dataset.subk];
  const L=EV.filter(e=>ks.includes(e.ser)&&e.end>=TODAY);if(!L.length){toast("No upcoming events for that selection.");return}
  download(ics(L.flatMap(e=>evLines(e,$("subSess").checked)),"Pit Wall · "+(ks.length===1?SER[ks[0]].s:"my series")),`pitwall-${ks.length===1?slug(SER[ks[0]].s):"my-series"}.ics`)});
+
+// ---------- Contact / feedback ----------
+const FB_TO="kabobsaget@usa.com",RATEL=["","Blown engine","Limping home","Midfield","Podium pace","Pole position"];
+let fbRate=0;
+$("fbSer").insertAdjacentHTML("beforeend",Object.keys(SER).map(k=>`<option value="${esc(SER[k].s)}">${esc(SER[k].s)}</option>`).join(""));
+function setRate(n){fbRate=n;$("fbRate").querySelectorAll("button").forEach((b,i)=>{b.classList.toggle("on",i<n);b.setAttribute("aria-checked",String(i+1===n))});$("fbRateL").textContent=n?n+"/5 · "+RATEL[n]:"Tap the shift lights"}
+$("fbRate").addEventListener("click",ev=>{const b=ev.target.closest("[data-r]");if(b)setRate(+b.dataset.r===fbRate?0:+b.dataset.r)});
+$("fbRate").addEventListener("keydown",ev=>{if(ev.key==="ArrowRight"||ev.key==="ArrowUp"){ev.preventDefault();setRate(Math.min(5,fbRate+1));$("fbRate").children[fbRate-1].focus()}if(ev.key==="ArrowLeft"||ev.key==="ArrowDown"){ev.preventDefault();setRate(Math.max(1,fbRate-1));$("fbRate").children[fbRate-1].focus()}});
+$("fbMsg").addEventListener("input",()=>{$("fbCnt").textContent=$("fbMsg").value.length+" / 2000";$("fbMsg").removeAttribute("aria-invalid")});
+$("fbEmail").addEventListener("input",()=>$("fbEmail").removeAttribute("aria-invalid"));
+function fbLoad(){try{return JSON.parse(localStorage.getItem("pw-fb")||"[]")}catch(_){return[]}}
+function fbLogRender(){const L=fbLoad();$("fbLog").innerHTML=L.length?L.slice(-5).reverse().map(x=>`<div class="lg"><b>${esc(x.t)}</b> · ${esc(x.m.slice(0,90))}${x.m.length>90?"…":""}<small>${esc(new Date(x.d).toLocaleString([], {timeZone:TZ,month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))} · ${x.ok?"Delivered":"Sent by email app or copied"}</small></div>`).join(""):"<p>No messages sent from this browser yet.</p>"}
+function fbPayload(){const topic=(document.querySelector('#fbForm [name=topic]:checked')||{}).value||"General";
+ const d={topic,name:$("fbName").value.trim(),email:$("fbEmail").value.trim(),series:$("fbSer").value||"General",ride:$("fbRide").value.trim(),rating:fbRate?fbRate+"/5":"Not rated",message:$("fbMsg").value.trim()};
+ if($("fbTech").checked)d.telemetry=`TZ ${TZ} · ${innerWidth}×${innerHeight} · tab ${location.hash||"#schedule"} · ${navigator.userAgent.slice(0,120)}`;return d}
+function fbText(d){return Object.entries(d).filter(([k,v])=>v&&k!=="message").map(([k,v])=>k[0].toUpperCase()+k.slice(1)+": "+v).join("\n")+"\n\n"+d.message}
+function fbSave(d,ok){const L=fbLoad();L.push({t:d.topic.replace(/ \(.*\)/,""),m:d.message,d:Date.now(),ok});try{localStorage.setItem("pw-fb",JSON.stringify(L.slice(-20)))}catch(_){}fbLogRender()}
+function fbReset(){$("fbMsg").value="";$("fbCnt").textContent="0 / 2000";setRate(0)}
+$("fbForm").addEventListener("submit",async ev=>{ev.preventDefault();$("fbErr").textContent="";const d=fbPayload();
+ if($("fbHp").value)return;
+ if(d.message.length<5){$("fbMsg").setAttribute("aria-invalid","true");$("fbErr").textContent="Add a radio message first (at least a few words).";$("fbMsg").focus();return}
+ if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)){$("fbEmail").setAttribute("aria-invalid","true");$("fbErr").textContent="That email doesn't look right. Fix it or leave it blank.";$("fbEmail").focus();return}
+ const btn=$("fbSend");btn.disabled=true;btn.textContent="Transmitting…";let ok=false;
+ try{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
+  const r=await fetch("https://formsubmit.co/ajax/"+FB_TO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},signal:c.signal,body:JSON.stringify({...d,_subject:"Pit Wall · "+d.topic,_template:"table",_captcha:"false",_replyto:d.email||undefined})});
+  clearTimeout(t);const j=await r.json().catch(()=>({}));ok=r.ok&&String(j.success)!=="false"}catch(_){ok=false}
+ btn.disabled=false;btn.textContent="Box, box. Send it";const box=$("fbDone");
+ if(ok){box.innerHTML=`<b>Copy that. Message received.</b><p>Thanks${d.name?", "+esc(d.name):""}. ${d.email?"A reply will come to "+esc(d.email)+".":"Add an email next time if you'd like a reply."}</p>`;fbSave(d,true);fbReset();toast("Message received. Copy that.")}
+ else{const mail=`mailto:${FB_TO}?subject=${encodeURIComponent("Pit Wall · "+d.topic)}&body=${encodeURIComponent(fbText(d))}`;
+  box.innerHTML=`<b>Radio's breaking up.</b><p>The message couldn't go out from here. Send it with your email app instead, or copy it; nothing you typed is lost.</p><div class="acts"><a class="btn red" href="${esc(mail)}" target="_blank" rel="noopener" id="fbMail">Open email app</a><button type="button" class="btn" id="fbCopy">Copy message</button></div>`;
+  $("fbMail").addEventListener("click",()=>{fbSave(d,false)});
+  $("fbCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("To: "+FB_TO+"\n"+fbText(d));toast("Copied. Paste it into an email to "+FB_TO+".");fbSave(d,false)}catch(_){toast("Copy blocked. Email "+FB_TO+" directly.")}})}
+ box.hidden=false;box.scrollIntoView({block:"nearest",behavior:"smooth"})});
+fbLogRender();
 
 // ---------- My drivers ----------
 let DRV=[];try{DRV=JSON.parse(localStorage.getItem("pw-drv")||"[]")||[]}catch(_){DRV=[]}
@@ -1111,9 +1376,9 @@ TSC.addEventListener("wheel",ev=>{if(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)&&TS
 const tp=$("trkPath"),carsG=$("cars"),TL=tp.getTotalLength();
 // pit lane: cars peel off at the end of the main straight, stop at their box, rejoin after the pit exit
 const pp=$("pitPath"),PL=pp.getTotalLength(),PIT_IN=90,PIT_OUT=780;
-const CARS=Object.keys(SER).map((k,i,A)=>({k,s:TL*i/A.length,v:92+((i*37)%17),ph:i*1.7,m:"trk",p:0,hold:0,due:i%4===1}));
-const NUM=[1,7,31,10,23,96,32,100,3,88,93,50];
-const boxP=CARS.map((c,i)=>{const x=290+i*46;let lo=0,hi=PL;for(let n=0;n<24;n++){const mid=(lo+hi)/2;pp.getPointAtLength(mid).x<x?lo=mid:hi=mid}return lo});
+const CARS=Object.keys(SER).filter(k=>SER[k].k!=="cycle").map((k,i,A)=>({k,s:TL*i/A.length,v:92+((i*37)%17),ph:i*1.7,m:"trk",p:0,hold:0,due:i%4===1}));
+const NUM=[1,7,31,10,48,23,96,32,100,3,88,93,50,6,9,27,77,4];
+const boxP=CARS.map((c,i)=>{const x=290+i*(560/Math.max(1,CARS.length-1));let lo=0,hi=PL;for(let n=0;n<24;n++){const mid=(lo+hi)/2;pp.getPointAtLength(mid).x<x?lo=mid:hi=mid}return lo});
 carsG.innerHTML=CARS.map((c,i)=>`<g id="car-${c.k}"><title>${esc(SER[c.k].s)} · car ${NUM[i]}</title><circle r="9" fill="${SER[c.k].c}" stroke="#000" stroke-width="1.5"/><text text-anchor="middle" dy="3.3" font-family="Saira Condensed,sans-serif" font-style="italic" font-weight="800" font-size="9.5" fill="${SER[c.k].t}">${NUM[i]}</text></g>`).join("");
 const carEls=CARS.map(c=>document.getElementById("car-"+c.k));
 function place(){CARS.forEach((c,i)=>{const pt=c.m==="pit"?pp.getPointAtLength(Math.min(c.p,PL)):tp.getPointAtLength(((c.s%TL)+TL)%TL);carEls[i].setAttribute("transform",`translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);carEls[i].firstChild.nextSibling.setAttribute("stroke",c.m==="pit"?"#ffd400":"#000")})}
