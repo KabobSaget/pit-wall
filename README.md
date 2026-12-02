@@ -89,7 +89,7 @@ A **Menu** button beside the time-zone picker lists every section in alphabetica
 ![Phone view with the section menu open](screenshots/4-phone-menu.png)
 
 ### Built for every screen
-Pit Wall adapts to phones, tablets and desktop monitors. Pick any time zone from the **Time in** selector in the top right, and every published time follows it.
+Pit Wall adapts to phones, tablets and desktop monitors. Pick any time zone from the **Time Zone** selector in the top right, and every published time follows it.
 
 ---
 
