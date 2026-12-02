@@ -90,7 +90,9 @@ h2{font-size:clamp(30px,4vw,44px);line-height:1.02;margin:0 0 6px;font-weight:90
 
 @media(max-width:600px){.th .tlab{display:none}}
 .th a{white-space:nowrap;font:italic 800 14px "Saira Condensed",sans-serif;color:#fff;text-decoration:none;background:#0006;padding:3px 9px}
-.pre{display:flex;flex-wrap:wrap;gap:4px;overflow:visible;padding:7px 8px;background:#111317;border-bottom:1px solid #23272e;scrollbar-width:none}
+.prew{display:flex;align-items:stretch;background:#111317;border-bottom:1px solid #23272e}
+.parr{flex:none;appearance:none;border:0;background:#15171b;color:#fff;width:32px;font-size:14px;cursor:pointer}.parr:disabled{opacity:.25;cursor:default}.parr:hover:not(:disabled){color:var(--yel)}
+.pre{position:relative;flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;scroll-behavior:smooth;padding:7px 8px;background:#111317;scrollbar-width:none}.pre::-webkit-scrollbar{display:none}
 .pre button{flex:none;appearance:none;border:1px solid #30343b;background:#181b20;color:#aab0b8;font:italic 800 15px "Saira Condensed",sans-serif;padding:0 12px;min-height:36px;cursor:pointer}
 .pre button[aria-pressed=true]{background:var(--yel);color:#000;border-color:var(--yel)}
 .tw{display:grid;grid-template-columns:36px 6px minmax(0,1fr) 96px 118px;gap:0 10px;align-items:center}
@@ -379,10 +381,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fact{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.ferr{color:#ff7a7a;font-size:14.5px}
 .fdone{background:#0f1a13;border-left:4px solid #21d07a;padding:12px 14px}.fdone b{font:italic 800 20px "Saira Condensed",sans-serif;display:block}.fdone p{margin:4px 0 0;color:#cfd3d9}.fdone .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 #fbLog p{margin:0}.lg{border-top:1px solid #23272e;padding:7px 0;font-size:14px;color:#cfd3d9}.lg:first-child{border-top:0}.lg small{display:block;color:var(--mute)}
-.topR{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;max-width:560px;margin-left:auto}
-#livebar:not(:empty){flex-basis:100%;display:flex;justify-content:flex-end}
-.top{align-items:flex-start}
-.mwrap{position:relative;flex-basis:100%;display:flex;justify-content:flex-end}
+.top{flex-wrap:nowrap;align-items:flex-start}.top>div:first-child{flex:1 1 auto;min-width:0}
+.topR{position:relative;flex:none;display:flex;flex-wrap:nowrap;gap:8px;align-items:center;justify-content:flex-end;margin-left:auto}
+#livebar:not(:empty){position:absolute;top:calc(100% + 10px);right:0;white-space:nowrap;z-index:5}
+@media(max-width:820px){.top{flex-wrap:wrap}.topR{flex-wrap:wrap;width:100%;justify-content:flex-end}#livebar:not(:empty){position:static;flex-basis:100%;white-space:normal}}
+.mwrap{position:relative;display:flex;justify-content:flex-end}
 .menuBtn{appearance:none;display:inline-flex;align-items:center;gap:9px;background:#000b;color:#fff;border:1px solid #3a3f47;padding:7px 14px;font:italic 800 17px "Saira Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;min-height:40px}
 .menuBtn:hover,.menuBtn[aria-expanded="true"]{border-color:var(--yel);color:var(--yel)}
 .hb{display:inline-flex;flex-direction:column;gap:3px}.hb i{display:block;width:16px;height:2px;background:currentColor}
@@ -432,7 +435,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
  <div class="stage">
   <div class="sb cut" id="pb" tabindex="0" role="button" aria-label="Open next event details"></div>
   <div class="tower cut"><div class="th"><h3><span class="sig" aria-hidden="true" title="Green flag"><i></i></span><span class="tlab">TIMING TOWER ·&nbsp;</span>UP NEXT</h3><a href="#watch" title="Official live timing for each series">LIVE TIMING ▸</a></div>
-  <div class="pre" id="presets" role="group" aria-label="Board presets"></div>
+  <div class="prew"><button type="button" class="parr" id="pl" aria-label="Scroll presets left">◀</button><div class="pre" id="presets" role="group" aria-label="Board presets"></div><button type="button" class="parr" id="pr" aria-label="Scroll presets right">▶</button></div>
   <div class="tw hd" aria-hidden="true"><span>POS</span><span></span><span>EVENT · CIRCUIT</span><span>DATES</span><span>WATCH</span></div>
   <ol id="tower"></ol></div>
  </div>
@@ -1010,7 +1013,12 @@ const ENDUR=/(Hours?\b|24 Hours|Rolex 24|Twelve Hours|Petit Le Mans|1812km|1000k
 let preset="next";try{preset=localStorage.getItem("pw-preset")||"next"}catch(_){}
 if(!PRESETS.some(p=>p[0]===preset))preset="next";
 if(!PRESETS.some(p=>p[0]===preset))preset="next";
-function renderPresets(){$("presets").innerHTML=PRESETS.map(([k,l])=>`<button data-pre="${k}" aria-pressed="${k===preset}">${l}</button>`).join("")}
+function renderPresets(){const P=$("presets");P.innerHTML=PRESETS.map(([k,l])=>`<button data-pre="${k}" aria-pressed="${k===preset}">${l}</button>`).join("");
+ const on=P.querySelector('[aria-pressed="true"]');if(on&&(on.offsetLeft<P.scrollLeft||on.offsetLeft+on.offsetWidth>P.scrollLeft+P.clientWidth))P.scrollTo({left:on.offsetLeft-8,behavior:"auto"});preArrows()}
+function preArrows(){const P=$("presets");$("pl").disabled=P.scrollLeft<4;$("pr").disabled=P.scrollLeft+P.clientWidth>=P.scrollWidth-4}
+$("pl").addEventListener("click",()=>$("presets").scrollBy({left:-180,behavior:"smooth"}));$("pr").addEventListener("click",()=>$("presets").scrollBy({left:180,behavior:"smooth"}));
+$("presets").addEventListener("scroll",preArrows,{passive:true});window.addEventListener("resize",preArrows);
+$("presets").addEventListener("wheel",ev=>{const P=$("presets");if(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)&&P.scrollWidth>P.clientWidth){P.scrollLeft+=ev.deltaY;ev.preventDefault()}},{passive:false});
 function renderTower(){
  const all=EV.filter(e=>st.on.includes(e.ser)&&e.end>=TODAY),cm=clashMap(base());
  const plus=n=>add(TODAY,n),f={next:e=>String(e.rd)!=="T",week:e=>e.start<=plus(7),garage:e=>st.fav.includes(e.id),cars:e=>SER[e.ser].k==="car",bikes:e=>SER[e.ser].k==="bike",endur:e=>ENDUR.test(e.name),usa:e=>e.country==="USA",eu:e=>EU.has(e.country),me:e=>ME.has(e.country),apac:e=>APAC.has(e.country),clash:e=>cm[e.id]}[preset];
