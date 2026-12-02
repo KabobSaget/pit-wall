@@ -387,7 +387,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fdone{background:#0f1a13;border-left:4px solid #21d07a;padding:12px 14px}.fdone b{font:italic 800 20px "Saira Condensed",sans-serif;display:block}.fdone p{margin:4px 0 0;color:#cfd3d9}.fdone .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 #fbLog p{margin:0}.lg{border-top:1px solid #23272e;padding:7px 0;font-size:14px;color:#cfd3d9}.lg:first-child{border-top:0}.lg small{display:block;color:var(--mute)}
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px 24px;padding:16px 0 18px}.top>div:first-child{min-width:0;justify-self:start}
-.emb{display:block;width:76px;height:76px;justify-self:center;filter:drop-shadow(0 6px 14px #000c);transition:transform .2s}.emb svg{width:100%;height:100%;display:block}.emb:hover{transform:rotate(-8deg) scale(1.04)}
+.emb{display:block;width:92px;height:92px;justify-self:center;filter:drop-shadow(0 6px 14px #000c);transition:transform .2s}.emb svg{width:100%;height:100%;display:block}.emb:hover{transform:rotate(-8deg) scale(1.04)}
 .trow{display:flex;gap:8px;align-items:center;justify-content:flex-end}
 .tz span{white-space:nowrap}.tz select{min-width:0;max-width:100%}
 .tag1{text-wrap:balance;max-width:31em}
@@ -691,7 +691,6 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
    <div class="fdone" id="fbDone" hidden></div>
   </form>
   <div class="cside">
-   <div class="card cut" style="--c:var(--yel)"><h3>Direct line</h3><p>Prefer email? Write to <a href="mailto:kabobsaget@usa.com?subject=Pit%20Wall%20feedback">kabobsaget@usa.com</a>.</p></div>
    <div class="card cut" style="--c:#fff"><h3>Under the hood</h3><p>Pit Wall is open source. See the code, the README and every update on GitHub.</p><div class="acts"><a class="btn" href="https://github.com/KabobSaget/pit-wall" target="_blank" rel="noopener">GitHub: KabobSaget/pit-wall ▸</a></div></div>
    <div class="card cut" style="--c:#13a36b"><h3>What happens next</h3><p>Timing errors are checked against the official series calendar and fixed first. Feature ideas go on the board under Subscribe › What's coming.</p></div>
    <div class="card cut" style="--c:#3a3f47"><h3>Your radio log</h3><div id="fbLog"><p>No messages sent from this browser yet.</p></div></div>
@@ -1401,7 +1400,7 @@ $("v-subscribe").addEventListener("click",ev=>{const b=ev.target.closest("[data-
  download(ics(L.flatMap(e=>evLines(e,$("subSess").checked)),"Pit Wall · "+(ks.length===1?SER[ks[0]].s:"my series")),`pitwall-${ks.length===1?slug(SER[ks[0]].s):"my-series"}.ics`)});
 
 // ---------- Contact / feedback ----------
-const FB_TO="kabobsaget@usa.com",RATEL=["","Blown engine","Limping home","Midfield","Podium pace","Pole position"];
+const FB_TO=atob("a2Fib2JzYWdldEB1c2EuY29t"),RATEL=["","Blown engine","Limping home","Midfield","Podium pace","Pole position"];
 let fbRate=0;
 $("fbSer").insertAdjacentHTML("beforeend",Object.keys(SER).map(k=>`<option value="${esc(SER[k].s)}">${esc(SER[k].s)}</option>`).join(""));
 function setRate(n){fbRate=n;$("fbRate").querySelectorAll("button").forEach((b,i)=>{b.classList.toggle("on",i<n);b.setAttribute("aria-checked",String(i+1===n))});$("fbRateL").textContent=n?n+"/5 · "+RATEL[n]:"Tap the shift lights"}
@@ -1427,10 +1426,11 @@ $("fbForm").addEventListener("submit",async ev=>{ev.preventDefault();$("fbErr").
   clearTimeout(t);const j=await r.json().catch(()=>({}));ok=r.ok&&String(j.success)!=="false"}catch(_){ok=false}
  btn.disabled=false;btn.textContent="Box, box. Send it";const box=$("fbDone");
  if(ok){box.innerHTML=`<b>Copy that. Message received.</b><p>Thanks${d.name?", "+esc(d.name):""}. ${d.email?"A reply will come to "+esc(d.email)+".":"Add an email next time if you'd like a reply."}</p>`;fbSave(d,true);fbReset();toast("Message received. Copy that.")}
- else{const mail=`mailto:${FB_TO}?subject=${encodeURIComponent("Pit Wall · "+d.topic)}&body=${encodeURIComponent(fbText(d))}`;
-  box.innerHTML=`<b>Radio's breaking up.</b><p>The message couldn't go out from here. Send it with your email app instead, or copy it; nothing you typed is lost.</p><div class="acts"><a class="btn red" href="${esc(mail)}" target="_blank" rel="noopener" id="fbMail">Open email app</a><button type="button" class="btn" id="fbCopy">Copy message</button></div>`;
-  $("fbMail").addEventListener("click",()=>{fbSave(d,false)});
-  $("fbCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("To: "+FB_TO+"\n"+fbText(d));toast("Copied. Paste it into an email to "+FB_TO+".");fbSave(d,false)}catch(_){toast("Copy blocked. Email "+FB_TO+" directly.")}})}
+ else{const gh="https://github.com/KabobSaget/pit-wall/issues/new?title="+encodeURIComponent("Pit Wall · "+d.topic)+"&body="+encodeURIComponent(fbText(d));
+  box.innerHTML=`<b>Radio's breaking up.</b><p>The message couldn't go out from here. Nothing you typed is lost: try again in a minute, copy it for later, or post it on GitHub.</p><div class="acts"><button type="button" class="btn red" id="fbRetry">Try again</button><button type="button" class="btn" id="fbCopy">Copy message</button><a class="btn" href="${esc(gh)}" target="_blank" rel="noopener" id="fbGh">Post on GitHub ▸</a></div>`;
+  $("fbRetry").addEventListener("click",()=>{box.hidden=true;$("fbForm").requestSubmit()});
+  $("fbGh").addEventListener("click",()=>{fbSave(d,false)});
+  $("fbCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(fbText(d));toast("Message copied.");fbSave(d,false)}catch(_){toast("Copy blocked by the browser. Select the text and copy it manually.")}})}
  box.hidden=false;box.scrollIntoView({block:"nearest",behavior:"smooth"})});
 fbLogRender();
 
