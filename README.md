@@ -70,11 +70,11 @@ The .ics files work with Apple Calendar (iPhone, iPad, Mac), Google Calendar (An
 | Tab | What it does |
 |---|---|
 | **Circuits** | Every venue, with the series that race there |
-| **Race weeks** | A season heatmap of the busiest weekends |
+| **Race Weeks** | A season heatmap of the busiest weekends |
 | **Countdowns** | A live countdown to the next green flag for every series |
 | **Head-2-Head** | Compare two series' calendars and next races |
 | **Standings** | Live F1 standings, plus links to every series' official tables |
-| **2026 recap** | Champions and season summaries |
+| **2026 Recap** | Champions and season summaries |
 | **My Drivers** | Search verified grids (F1, MotoGP, IndyCar, Supercars and more) and follow drivers and riders |
 | **Watch** | TV, streaming and official live timing for every series |
 | **News** | Official news pages for every series |
@@ -84,7 +84,7 @@ The .ics files work with Apple Calendar (iPhone, iPad, Mac), Google Calendar (An
 | **Glossary** | 30 racing terms, from apex to undercut |
 | **Flags 101** | Race flags explained, with a quick quiz |
 
-A **Menu** button under the time-zone picker lists every section, and the tab bar scrolls sideways on smaller screens.
+A **Menu** button under the time-zone picker lists every section in alphabetical order, and the tab bar scrolls sideways on smaller screens.
 
 ![Phone view with the section menu open](screenshots/4-phone-menu.png)
 
@@ -141,6 +141,7 @@ Pit Wall is a single HTML file with no build step, no server and no database. Yo
 - Rounds marked **Provisional** can still move. Times marked **≈** are estimates until each series publishes its official timetable.
 - Streaming and TV information is for the United States unless stated, and broadcast deals change. Always check the series' official site, linked on every event, before race day.
 - Live F1 standings load from the public Jolpica (Ergast) API when the site is hosted online.
+- To double-check a session time, use the series' official site or app, or [RACER's What's On](https://racer.com/watch/whats-on), a weekly guide to every series with start times (Eastern Time) and where to watch. Pit Wall links to both from the **Watch** tab.
 
 Found a mistake? Use the **Contact** tab in the app. Every message is read.
 

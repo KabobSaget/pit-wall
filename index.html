@@ -88,9 +88,9 @@ h2{font-size:clamp(30px,4vw,44px);line-height:1.02;margin:0 0 6px;font-weight:90
 .th{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:var(--red)}
 .th h3{margin:0;font:italic 900 21px "Saira Condensed",sans-serif;display:flex;align-items:center;gap:8px}
 
-@media(max-width:600px){.th .lg{display:none}}
+@media(max-width:600px){.th .tlab{display:none}}
 .th a{white-space:nowrap;font:italic 800 14px "Saira Condensed",sans-serif;color:#fff;text-decoration:none;background:#0006;padding:3px 9px}
-.pre{display:flex;gap:4px;overflow-x:auto;padding:7px 8px;background:#111317;border-bottom:1px solid #23272e;scrollbar-width:none}
+.pre{display:flex;flex-wrap:wrap;gap:4px;overflow:visible;padding:7px 8px;background:#111317;border-bottom:1px solid #23272e;scrollbar-width:none}
 .pre button{flex:none;appearance:none;border:1px solid #30343b;background:#181b20;color:#aab0b8;font:italic 800 15px "Saira Condensed",sans-serif;padding:0 12px;min-height:36px;cursor:pointer}
 .pre button[aria-pressed=true]{background:var(--yel);color:#000;border-color:var(--yel)}
 .tw{display:grid;grid-template-columns:36px 6px minmax(0,1fr) 96px 118px;gap:0 10px;align-items:center}
@@ -391,6 +391,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .menuP a{color:#fff;text-decoration:none;padding:9px 12px;font:italic 800 18px "Saira Condensed",sans-serif;border-left:3px solid transparent;background:#16191e}
 .menuP a:hover,.menuP a:focus-visible{border-left-color:var(--yel);background:#1f242b}.menuP a[aria-current]{border-left-color:var(--red);color:var(--yel)}
 @media(max-width:600px){.menuP{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.srcs{margin:0 0 14px}.srcs p{margin:6px 0 10px;color:#cfd3d9}
 .empty{padding:30px;text-align:center;color:var(--mute);background:var(--panel)}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0 40px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);visibility:hidden;background:var(--yel);color:#000;font-weight:700;padding:12px 18px;max-width:min(92vw,540px);z-index:60;transition:transform .22s,visibility .22s}
@@ -430,7 +431,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
  </div>
  <div class="stage">
   <div class="sb cut" id="pb" tabindex="0" role="button" aria-label="Open next event details"></div>
-  <div class="tower cut"><div class="th"><h3><span class="sig" aria-hidden="true" title="Green flag"><i></i></span><span class="lg">TIMING TOWER ·&nbsp;</span>UP NEXT</h3><a href="#watch" title="Official live timing for each series">LIVE TIMING ▸</a></div>
+  <div class="tower cut"><div class="th"><h3><span class="sig" aria-hidden="true" title="Green flag"><i></i></span><span class="tlab">TIMING TOWER ·&nbsp;</span>UP NEXT</h3><a href="#watch" title="Official live timing for each series">LIVE TIMING ▸</a></div>
   <div class="pre" id="presets" role="group" aria-label="Board presets"></div>
   <div class="tw hd" aria-hidden="true"><span>POS</span><span></span><span>EVENT · CIRCUIT</span><span>DATES</span><span>WATCH</span></div>
   <ol id="tower"></ol></div>
@@ -442,11 +443,11 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <nav class="tabs" aria-label="Sections"><div class="wrap"><button class="tarr" id="tl" aria-label="Scroll tabs left">◀</button><div class="tabsc" id="tabsc">
  <a class="tab" href="#schedule" data-v="schedule">Schedule</a>
  <a class="tab" href="#circuits" data-v="circuits">Circuits</a>
- <a class="tab" href="#weeks" data-v="weeks">Race weeks</a>
+ <a class="tab" href="#weeks" data-v="weeks">Race Weeks</a>
  <a class="tab" href="#countdowns" data-v="countdowns">Countdowns</a>
  <a class="tab" href="#h2h" data-v="h2h">Head-2-Head</a>
  <a class="tab" href="#standings" data-v="standings">Standings</a>
- <a class="tab" href="#recap" data-v="recap">2026 recap</a>
+ <a class="tab" href="#recap" data-v="recap">2026 Recap</a>
  <a class="tab" href="#drivers" data-v="drivers">My Drivers</a>
  <a class="tab" href="#watch" data-v="watch">Watch</a>
  <a class="tab" href="#news" data-v="news">News</a>
@@ -488,7 +489,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </section>
 
 <section id="v-weeks" hidden>
- <h2>Race weeks</h2>
+ <h2>Race Weeks</h2>
  <p class="note">Every weekend of the season, shaded by how much of your selected racing it holds. Darker red means a bigger weekend. Tap a week to see what's on and add it to your calendar.</p>
  <div class="bar"><div class="seg" role="group" aria-label="Season"><button data-wy="2027" aria-pressed="true">2027</button><button data-wy="2026" aria-pressed="false">Dec 2026</button></div><span class="stats" id="wstats" style="margin:0"></span></div>
  <div class="weeks" id="wgrid"></div>
@@ -510,6 +511,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <section id="v-watch" hidden>
  <h2>Where to watch</h2>
  <p class="note">US-focused. Broadcast deals change between seasons, so confirm on the official site before race day.</p>
+ <div class="card cut srcs" style="--c:var(--yel)"><h3>Check session times</h3><p>Each series' official site and app (the <b>Check</b> links below) publish the final timetable, usually in race week. For one weekly view of every series, RACER's <b>What's On</b> lists each session with its start time (Eastern Time) and where to watch it.</p><div class="acts"><a class="btn red" href="https://racer.com/watch/whats-on" target="_blank" rel="noopener">RACER: What's On ▸</a><a class="btn" href="https://www.formula1.com/en/racing/2026" target="_blank" rel="noopener">F1 official schedule ▸</a></div></div>
  <table class="stack"><thead><tr><th>Series</th><th>TV / streaming</th><th>Free or extra</th><th>Official live timing</th><th>Check</th></tr></thead><tbody id="watchBody"></tbody></table>
 </section>
 
@@ -543,7 +545,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 
 
 <section id="v-recap" hidden>
- <h2>2026 season recap</h2>
+ <h2>2026 Season Recap</h2>
  <p class="note">Who won what in 2026, and how long until each series starts again. Only results confirmed by the series or series-confirmed reports are named.</p>
  <div class="grid" id="recapGrid"></div>
 </section>
@@ -661,7 +663,7 @@ const R=[
 ["sgt","2026","Motegi Grand Final (2026 double-header)","Mobility Resort Motegi","Motegi","Japan","2026-11-07","2026-11-08",""],
 ["motogp","2026","Valencia Grand Prix (2026 finale)","Circuit Ricardo Tormo","Cheste","Spain","2026-11-20","2026-11-22",""],
 ["sc","2026","Adelaide Grand Final (2026 finale)","Adelaide Street Circuit","Adelaide, SA","Australia","2026-11-26","2026-11-29",""],
-["f1",22,"Abu Dhabi Grand Prix (2026 finale)","Yas Marina Circuit","Abu Dhabi","UAE","2026-12-04","2026-12-06","",[[0,"Free Practice 1",""],[0,"Free Practice 2",""],[1,"Free Practice 3",""],[1,"Qualifying","2026-12-05T14:00:00Z"],[2,"Grand Prix","2026-12-06T13:00:00Z"]]],
+["f1",22,"Abu Dhabi Grand Prix (2026 finale)","Yas Marina Circuit","Abu Dhabi","UAE","2026-12-04","2026-12-06","",[[0,"Free Practice 1","2026-12-04T09:30:00Z"],[0,"Free Practice 2","2026-12-04T13:00:00Z"],[1,"Free Practice 3","2026-12-05T10:30:00Z"],[1,"Qualifying","2026-12-05T14:00:00Z"],[2,"Grand Prix","2026-12-06T13:00:00Z"]]],
 ["fiagt","2027","FIA GT World Cup · Macau GT Cup","Guia Circuit","Macau","China","","","P"],
 ["imsa","T","Roar Before the Rolex 24","Daytona International Speedway","Daytona Beach, FL","USA","2027-01-22","2027-01-24","T"],
 ["imsa",1,"Rolex 24 at Daytona","Daytona International Speedway","Daytona Beach, FL","USA","2027-01-28","2027-01-31","R24"],
@@ -783,7 +785,7 @@ const R=[
 ["nascar", 34, "Talladega (fall)", "Talladega Superspeedway", "Lincoln, AL", "USA", "2027-10-30", "2027-10-31", "CHASE"],
 ["nascar", 35, "Martinsville (fall)", "Martinsville Speedway", "Ridgeway, VA", "USA", "2027-11-06", "2027-11-07", "CHASE"],
 ["nascar", 36, "NASCAR Championship", "Homestead-Miami Speedway", "Homestead, FL", "USA", "2027-11-13", "2027-11-14", "CHASE"],
-["gtwcau", 6, "Adelaide Grand Final (2026 finale)", "Adelaide Street Circuit", "Adelaide, SA", "Australia", "2026-12-03", "2026-12-06", ""],
+["gtwcau", 6, "Adelaide Grand Final (2026 finale)", "Adelaide Street Circuit", "Adelaide, SA", "Australia", "2026-11-26", "2026-11-29", ""],
 ["gtwcau", 1, "Phillip Island", "Phillip Island Grand Prix Circuit", "Phillip Island, VIC", "Australia", "2027-04-16", "2027-04-18", "P"],
 ["gtwcau", 2, "The Bend", "The Bend Motorsport Park", "Tailem Bend, SA", "Australia", "2027-05-28", "2027-05-30", "P"],
 ["gtwcau", 3, "Sydney", "Sydney Motorsport Park", "Eastern Creek, NSW", "Australia", "2027-07-23", "2027-07-25", "P"],
@@ -1157,7 +1159,7 @@ const CH=[["f1","Title decided at the Abu Dhabi finale on Dec 6. The live table 
 ["nascar","Season ended at the Homestead-Miami championship race on Nov 8.",[]],
 ["gtwca","Season ended at the Indianapolis 8 Hour in October.",[]],
 ["gta","Season ended at Indianapolis in October.",[]],
-["fiagt","2026 edition held Nov 19–22 on the Guia Circuit.",[]],["gtwcas","2026 season ended on the Beijing street circuit in October.",[]],["gtwcau","2026 title decided at the Adelaide Grand Final, Dec 3–6.",[]],["mpc","2026 season ended at Road Atlanta in October.",[]],["vp","2026 season complete; 2027 switches to an all-endurance format.",[]],["iomtt","TT 2026 ran in late May and early June.",[]],["tdf","Cycling, not motorsport: included at readers' request.",[]]];
+["fiagt","2026 edition held Nov 19–22 on the Guia Circuit.",[]],["gtwcas","2026 season ended on the Beijing street circuit in October.",[]],["gtwcau","Season ended at the Adelaide Grand Final on Nov 29.",[]],["mpc","2026 season ended at Road Atlanta in October.",[]],["vp","2026 season complete; 2027 switches to an all-endurance format.",[]],["iomtt","TT 2026 ran in late May and early June.",[]],["tdf","Cycling, not motorsport: included at readers' request.",[]]];
 $("champs").innerHTML=CH.map(([k,note,rows])=>`<div class="champ cut" style="--c:${SER[k].c}"><h3>${esc(SER[k].s)}<small>2026</small></h3>${rows.length?`<ol>${rows.map(r=>`<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span><span>${esc(r[2])}</span></li>`).join("")}</ol>`:""}<p>${esc(note)}</p><div class="acts"><a class="btn" href="${SER[k].st||SER[k].url}" target="_blank" rel="noopener">Full standings</a></div></div>`).join("");
 
 // watch
@@ -1167,7 +1169,7 @@ $("watchBody").innerHTML=W.map(([k,tv,fr])=>`<tr><td><span class="pill" style="$
 $("newsGrid").innerHTML=Object.values(SER).map(v=>`<div class="card cut" style="--c:${v.c}"><h3>${esc(v.s)}</h3><p>Official news, results and entry lists.</p><div class="acts"><a class="btn" href="${v.news}" target="_blank" rel="noopener">Latest news</a></div></div>`).join("")+`<div class="card cut" style="--c:#fff"><h3>All series</h3><p>Cross-series coverage.</p><div class="acts"><a class="btn" href="https://www.motorsport.com" target="_blank" rel="noopener">motorsport.com</a><a class="btn" href="https://www.autosport.com" target="_blank" rel="noopener">autosport.com</a></div></div>`;
 
 // roadmap
-const ROAD=[["In this version","#13a36b",[["19 series, remaining 2026 + all of 2027","F1, WEC, IMSA, Michelin Pilot Challenge, VP Racing SportsCar Challenge, IndyCar, NASCAR Cup, GT World Challenge America, Europe, Asia & Australia, GT America, Super GT, FIA GT World Cup, Supercars, MotoGP, MotoAmerica, Isle of Man TT, plus the Tour de France."],["Where to stream each session","Every practice, qualifying and race row shows its stream: Apple TV, Peacock, YouTube, TT+ and more."],["Menu","A full section menu under the time-zone picker."],["Two views","List with drop-down weekends, and a month calendar."],["My Garage","Star the races you care about and export only those to your calendar."],["Calendar export","Weekend, single-session or whole-season .ics, plus Google Calendar links."],["Local times","Published session times convert to your time zone (live on the Abu Dhabi finale)."],["Circuit atlas & race weeks","Every venue with its series, and a season heatmap of the busiest weekends."],["Live Now","A red light marks any series whose race weekend is underway."],["Head-2-Head, Flags 101, Picks","Compare two series, learn race flags with a quiz, and call winners before each race."],["2026 recap and My Drivers","Review every 2026 champion and follow the drivers you choose."],["Your time zone","Pick any time zone, top right; every published session time follows it."],["Countdowns, Glossary, Subscribe","A countdown for every series, racing terms decoded, and one-tap season calendars."],["Driver search","Search verified grids for F1, MotoGP, IndyCar and Supercars plus 2026 champions."],["Timing tower presets","Next 5 races, This week, My Garage, USA, Europe, Middle East and Asia/Pacific."],["Expected session times","Practice, qualifying, Sprint and race times for 2027, based on each track's 2026 official timetable and marked ≈ until confirmed."],["Contact","Radio the Pit Wall with bugs, timing errors, series requests and ideas."]]],
+const ROAD=[["In this version","#13a36b",[["19 series, remaining 2026 + all of 2027","F1, WEC, IMSA, Michelin Pilot Challenge, VP Racing SportsCar Challenge, IndyCar, NASCAR Cup, GT World Challenge America, Europe, Asia & Australia, GT America, Super GT, FIA GT World Cup, Supercars, MotoGP, MotoAmerica, Isle of Man TT, plus the Tour de France."],["Where to stream each session","Every practice, qualifying and race row shows its stream: Apple TV, Peacock, YouTube, TT+ and more."],["Menu","A full section menu under the time-zone picker."],["Two views","List with drop-down weekends, and a month calendar."],["My Garage","Star the races you care about and export only those to your calendar."],["Calendar export","Weekend, single-session or whole-season .ics, plus Google Calendar links."],["Local times","Published session times convert to your time zone (live on the Abu Dhabi finale)."],["Circuit atlas & race weeks","Every venue with its series, and a season heatmap of the busiest weekends."],["Live Now","A red light marks any series whose race weekend is underway."],["Head-2-Head, Flags 101, Picks","Compare two series, learn race flags with a quiz, and call winners before each race."],["2026 Recap and My Drivers","Review every 2026 champion and follow the drivers you choose."],["Your time zone","Pick any time zone, top right; every published session time follows it."],["Countdowns, Glossary, Subscribe","A countdown for every series, racing terms decoded, and one-tap season calendars."],["Driver search","Search verified grids for F1, MotoGP, IndyCar and Supercars plus 2026 champions."],["Timing tower presets","Next 5 races, This week, My Garage, USA, Europe, Middle East and Asia/Pacific."],["Expected session times","Practice, qualifying, Sprint and race times for 2027, based on each track's 2026 official timetable and marked ≈ until confirmed."],["Contact","Radio the Pit Wall with bugs, timing errors, series requests and ideas."]]],
 ["Next","#ffd400",[["Subscribe, don't download","A webcal:// feed per series on GitHub Pages, so phone calendars update when dates move."],["Official session times","Fill every weekend with real start times as series publish them, in your time zone."],["Race-start alerts","Installable app (PWA) with push alerts: \"Qualifying in 30 minutes\"."],["Spoiler-free mode","Hide results and news until you've watched the race."],["Track pages","Layout, length, lap record, local weather and travel links for each circuit."],["Multi-device garage","Sign in to keep My Garage on phone and desktop."],["Pick'em & trivia","Predict winners each weekend and test your motorsport knowledge."]]],
 ["Needs a server","#e10600",[["Live standings for every series","A small backend that pulls official results after each race."],["Combined news feed","Collect each series' RSS feed into one filterable stream."],["Live timing links","Deep links to each series' official live timing and the right stream for your country."],["Results archive","Past winners, poles and fastest laps by circuit."],["App stores","Wrap the web app for Google Play and the App Store."],["Ticket alerts","Notify when tickets go on sale for races in My Garage."]]]];
 $("road").innerHTML=ROAD.map(([h,c,items])=>`<div class="cut" style="--c:${c}"><h3>${esc(h)} <span>${items.length}</span></h3><ul>${items.map(([a,b])=>`<li><b>${esc(a)}</b><small>${esc(b)}</small></li>`).join("")}</ul></div>`).join("");
@@ -1273,7 +1275,7 @@ document.addEventListener("click",ev=>{if(!ev.target.closest(".drvwrap"))$("drvS
 
 // ---------- Menu ----------
 function closeMenu(){const p=$("menuP");if(!p.hidden){p.hidden=true;$("menuBtn").setAttribute("aria-expanded","false")}}
-function openMenu(){const cur=location.hash.slice(1)||"schedule";$("menuP").innerHTML=[...document.querySelectorAll(".tab")].map(a=>`<a href="${a.getAttribute("href")}"${a.dataset.v===cur?' aria-current="page"':""}>${esc(a.textContent)}</a>`).join("");$("menuP").hidden=false;$("menuBtn").setAttribute("aria-expanded","true");$("menuP").querySelector("a").focus()}
+function openMenu(){const cur=location.hash.slice(1)||"schedule";$("menuP").innerHTML=[...document.querySelectorAll(".tab")].sort((a,b)=>a.textContent.localeCompare(b.textContent,undefined,{numeric:true})).map(a=>`<a href="${a.getAttribute("href")}"${a.dataset.v===cur?' aria-current="page"':""}>${esc(a.textContent)}</a>`).join("");$("menuP").hidden=false;$("menuBtn").setAttribute("aria-expanded","true");$("menuP").querySelector("a").focus()}
 $("menuBtn").addEventListener("click",ev=>{ev.stopPropagation();$("menuP").hidden?openMenu():closeMenu()});
 $("menuP").addEventListener("click",ev=>{const a=ev.target.closest("a");if(!a)return;closeMenu();if(a.getAttribute("href")===location.hash)route();setTimeout(()=>window.scrollTo({top:document.querySelector("nav.tabs").offsetTop,behavior:"smooth"}),30)});
 document.addEventListener("click",ev=>{if(!ev.target.closest(".mwrap"))closeMenu()});
