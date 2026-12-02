@@ -31,6 +31,7 @@ Following motorsport means juggling a dozen official websites, each with its own
 | IMSA Michelin Pilot Challenge | Tour de France *(cycling, included by request)* |
 | IMSA VP Racing SportsCar Challenge | |
 | NTT IndyCar Series | |
+| INDY NXT by Firestone | |
 | NASCAR Cup Series | |
 | GT World Challenge America, Europe, Asia and Australia | |
 | GT America | |
@@ -44,7 +45,7 @@ Following motorsport means juggling a dozen official websites, each with its own
 Every event opens into its weekend: free practice, Sprint qualifying, Sprints, qualifying and the race. Published session times are converted to your time zone. For 2027 rounds without official times yet, Pit Wall shows **expected times (marked ≈)** based on the 2026 official timetable at the same track, and replaces them as each series publishes its schedule.
 
 ### Where to watch, session by session
-Each session row shows where it streams: Apple TV for F1, Peacock and YouTube for IMSA, FOX for IndyCar, the network for each part of the NASCAR season, GT World on YouTube, TT+ for the Isle of Man TT and more. The **Watch** tab lists TV, free options and official live-timing apps for every series.
+Each session row shows where it streams: Apple TV for F1, Peacock and YouTube for IMSA, FOX for IndyCar, FS1 and FS2 for Indy NXT, the network for each part of the NASCAR season, GT World on YouTube, TT+ for the Isle of Man TT and more. The **Watch** tab lists TV, free options and official live-timing apps for every series.
 
 ![Phone view of the British Grand Prix weekend, with expected session times and streaming services](screenshots/2-phone-weekend-sessions.png)
 
@@ -75,7 +76,7 @@ The .ics files work with Apple Calendar (iPhone, iPad, Mac), Google Calendar (An
 | **Head-2-Head** | Compare two series' calendars and next races |
 | **Standings** | Live F1 standings, plus links to every series' official tables |
 | **2026 Recap** | Champions and season summaries |
-| **My Drivers** | Search 700+ drivers and riders from the F1, MotoGP, Supercars and NASCAR Cup grids, the IndyCar line-up and the 2026 IMSA WeatherTech, Michelin Pilot Challenge, VP Racing SportsCar Challenge, WEC and GT World Challenge America entry lists. Each profile shows their current team, a Wikipedia bio when one exists, and links to DriverDB, 51GT3, LapRaptor and Racing Sports Cars. ★ Follow a driver to keep their latest results (live for F1), next race and news in one place |
+| **My Drivers** | Search 760+ drivers and riders from the F1, MotoGP, Supercars and NASCAR Cup grids, the IndyCar line-up and the 2026 Indy NXT, IMSA WeatherTech, Michelin Pilot Challenge, VP Racing SportsCar Challenge, WEC and GT World Challenge America entry lists. Each profile shows the driver's current team and team website, their co-drivers and teammates (tap one to open their profile), a Wikipedia bio when one exists, and links to DriverDB, 51GT3, LapRaptor and Racing Sports Cars. ★ Follow a driver to keep their latest results (live for F1), next race and news in one place |
 | **Watch** | TV, streaming and official live timing for every series |
 | **News** | Official news pages for every series |
 | **Picks** | Call the winner before each race |
