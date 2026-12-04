@@ -2,7 +2,7 @@
 
 **Every series. Every weekend. Every session.**
 
-**Live app:** https://kabobsaget.github.io/pit-wall/
+**Live app:** https://pitwall.pixelpeaktools.com/
 
 Pit Wall is a free motorsport schedule tracker for fans who follow more than one series. It keeps every race weekend in one place: dates, circuits and sessions in your own time zone, where to watch, and one-tap adding to your phone or computer calendar. It covers the rest of the 2026 season and the full 2027 season.
 
