@@ -32,6 +32,7 @@ Following motorsport means juggling a dozen official websites, each with its own
 | IMSA VP Racing SportsCar Challenge | |
 | NTT IndyCar Series | |
 | INDY NXT by Firestone | |
+| Lamborghini Super Trofeo North America | |
 | NASCAR Cup Series | |
 | GT World Challenge America, Europe, Asia and Australia | |
 | GT America | |
@@ -76,7 +77,7 @@ The .ics files work with Apple Calendar (iPhone, iPad, Mac), Google Calendar (An
 | **Head-2-Head** | Compare two series' calendars and next races |
 | **Standings** | Live F1 standings, plus links to every series' official tables |
 | **2026 Recap** | Champions and season summaries |
-| **My Drivers** | Search 760+ drivers and riders from the F1, MotoGP, Supercars and NASCAR Cup grids, the IndyCar line-up and the 2026 Indy NXT, IMSA WeatherTech, Michelin Pilot Challenge, VP Racing SportsCar Challenge, WEC and GT World Challenge America entry lists. Each profile shows the driver's current team and team website, their co-drivers and teammates (tap one to open their profile), a Wikipedia bio when one exists, and links to DriverDB, 51GT3, LapRaptor and Racing Sports Cars. ★ Follow a driver to keep their latest results (live for F1), next race and news in one place |
+| **My Drivers** | Search 840+ drivers and riders from the F1, MotoGP, Supercars and NASCAR Cup grids, the IndyCar line-up and the 2026 Indy NXT, IMSA WeatherTech, Michelin Pilot Challenge, VP Racing SportsCar Challenge, Lamborghini Super Trofeo North America, WEC and GT World Challenge America entry lists. Each profile shows the driver's current team and team website, their co-drivers and teammates (tap one to open their profile), a Wikipedia bio when one exists, and links to DriverDB, 51GT3, LapRaptor and Racing Sports Cars. ★ Follow a driver to keep their latest results (live for F1), next race and news in one place |
 | **Watch** | TV, streaming and official live timing for every series |
 | **News** | Official news pages for every series |
 | **Picks** | Call the winner before each race |
