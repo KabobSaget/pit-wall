@@ -128,6 +128,10 @@ h2{font-size:clamp(30px,4vw,44px);line-height:1.02;margin:0 0 6px;font-weight:90
 .livebar{appearance:none;display:flex;align-items:center;gap:9px;background:#000b;border:1px solid #ff202088;padding:6px 12px;font:italic 800 16px "Saira Condensed",sans-serif;color:#fff;cursor:pointer}
 .pill.lv{background:#ff2020;color:#fff;display:inline-flex;align-items:center;gap:5px}.pill.lv .rl{width:7px;height:7px;background:#fff;box-shadow:none}
 .chip .rl{width:8px;height:8px;margin-left:7px}
+.rwk{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffd400;flex:none}.chip .rwk{margin-left:7px}
+.pill.rwd{background:#ffd400;color:#000;display:inline-flex;align-items:center;gap:5px}.pill.rwd .rwk{width:7px;height:7px;background:#000}
+.livebar.wkbar{border-color:#ffd40088}.lvn.wkn{color:#ffd400}
+.sbtop .lv.rwd{gap:8px;background:#000;padding:2px 9px;color:#ffd400}.sbtop .lv.rwd::before{display:none}
 @media(prefers-reduced-motion:reduce){.rl{animation:none}}
 /* nav */
 nav.tabs{position:sticky;top:0;z-index:20;background:#0b0c0ef2;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
@@ -482,7 +486,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <path d="M42 330 L47 322 L52 330 Z" fill="#f0a830"/>
 </g>
 <path id="pitPath" d="M1110 500 Q1092 530 1050 530 L360 530 Q318 530 300 500" stroke="#2a2d33" stroke-width="16" fill="none"/>
-<path d="M360 538 L1050 538" stroke="#fff" stroke-width="1" stroke-dasharray="10 8" fill="none" opacity=".4"/><g font-family="Saira Condensed,sans-serif" font-style="italic" font-weight="900" font-size="13" fill="#ffd400" opacity=".75"><text x="1050" y="560">◀ PIT IN</text><text x="300" y="560">◀ PIT OUT</text></g>
+<path d="M360 538 L1050 538" stroke="#fff" stroke-width="1" stroke-dasharray="10 8" fill="none" opacity=".4"/><g font-family="Saira Condensed,sans-serif" font-style="italic" font-weight="900" font-size="13" fill="#ffd400" opacity=".75"><text x="1050" y="560">◀ PIT IN</text><text x="300" y="560">◀ PIT EXIT</text></g>
 <path id="trkPath" d="M140 500 L1180 500 Q1320 500 1320 400 L1320 240 Q1320 160 1245 160 Q1190 160 1165 215 L1140 270 Q1115 320 1050 312 L900 290 Q820 270 790 200 Q760 120 660 120 L420 120 Q330 120 300 190 Q280 250 360 280 Q440 310 420 370 Q400 420 300 410 L190 400 Q110 400 105 450 Q100 500 140 500 Z" fill="none" stroke="#e8e8e8" stroke-width="46" stroke-linejoin="round"/>
 <path d="M140 500 L1180 500 Q1320 500 1320 400 L1320 240 Q1320 160 1245 160 Q1190 160 1165 215 L1140 270 Q1115 320 1050 312 L900 290 Q820 270 790 200 Q760 120 660 120 L420 120 Q330 120 300 190 Q280 250 360 280 Q440 310 420 370 Q400 420 300 410 L190 400 Q110 400 105 450 Q100 500 140 500 Z" fill="none" stroke="#d11b1b" stroke-width="46" stroke-dasharray="14 14" stroke-linejoin="round"/>
 <path d="M140 500 L1180 500 Q1320 500 1320 400 L1320 240 Q1320 160 1245 160 Q1190 160 1165 215 L1140 270 Q1115 320 1050 312 L900 290 Q820 270 790 200 Q760 120 660 120 L420 120 Q330 120 300 190 Q280 250 360 280 Q440 310 420 370 Q400 420 300 410 L190 400 Q110 400 105 450 Q100 500 140 500 Z" fill="none" stroke="#f4f4f4" stroke-width="38" stroke-linejoin="round"/>
@@ -1033,17 +1037,25 @@ function streamOf(e,x){const n=x.name,k=e.ser,P=PRAC.test(n)&&!QUAL.test(n),Q=QU
  if(/^(gtwc|gta)/.test(k))return P?"Live timing only":"GT World (YouTube)";if(k==="sgt")return P?"Live timing only":tvOf(e);
  return tvOf(e)}
 const tvOf=e=>e.ser==="lst"&&/World Finals/.test(e.name)?"Lamborghini YouTube":e.ser==="motogp"&&e.start<"2027"?"FS1 · VideoPass":e.ser==="nascar"?(e.end<="2027-05-23"?"FOX · FS1":e.end<="2027-06-27"?"Prime Video":e.end<="2027-08-01"?"TNT Sports · HBO Max":"USA Network · NBC · Peacock"):TV[e.ser];
-const isLive=e=>e.start&&e.start<=TODAY&&e.end>=TODAY;
-const liveSer=()=>new Set(EV.filter(isLive).map(e=>e.ser));
+const isWknd=e=>!!(e.start&&e.start<=TODAY&&e.end>=TODAY);
+const RACE=/race|stage|feature|grand prix|main event|duel|heat|senior|superbike|supersport|sidecar|lightweight|supertwin|superstock/i,NONRACE=/practice|qualif|warm|test|shootout|pole|top 1\d|session|parade/i;
+function sessMin(e,x){const n=x.name;if(!RACE.test(n)||NONRACE.test(n))return 75;if(/sprint/i.test(n))return 60;
+ const t=e.name;if(/\b24\b|Twenty-Four/i.test(t))return 1440;if(/Twelve|\b12 ?H(ou)?r/i.test(t))return 720;if(/Ten Hours|\b10 ?H(ou)?r|Petit Le Mans/i.test(t))return 600;
+ if(/Eight|\b8 ?H(ou)?r/i.test(t))return 480;if(/Six Hours|\b6 ?H(ou)?r/i.test(t))return 360;if(/\b5 ?H(ou)?r|Five Hours/i.test(t))return 300;if(/\b4 ?h(ou)?r|Four Hours/i.test(t))return 240;if(/\b3 ?h(ou)?r|Three Hours/i.test(t))return 180;
+ if(/\b(500|600|1000)\b|Bathurst/.test(t))return 270;return{nascar:210,tdf:330,iomtt:150,lst:60,sc:100,f1:120,motogp:60,moto:60,sgt:180}[e.ser]||120}
+function liveSess(e){if(!e.start||e.start>add(TODAY,1)||e.end<add(TODAY,-1))return null;const now=Date.now();
+ return sessOf(e).find(x=>{if(!x.utc)return false;const t=new Date(x.utc).getTime();return now>=t&&now<t+sessMin(e,x)*6e4})||null}
+const isLive=e=>!!liveSess(e); const liveSer=()=>new Set(EV.filter(isLive).map(e=>e.ser)); const wkSer=()=>new Set(EV.filter(isWknd).map(e=>e.ser));
+const WK='<span class="rwk" aria-hidden="true"></span>';
 const LIVE='<span class="rl" aria-hidden="true"></span>';
-function chips(){const mk=k=>{const v=SER[k];return`<button class="chip" style="--c:${v.c};--t:${v.t}" data-k="${k}" aria-pressed="${st.on.includes(k)}"${liveSer().has(k)?' title="Live now"':""}>${esc(v.s)}${liveSer().has(k)?LIVE:""}</button>`};
- $("chipsCar").innerHTML=Object.keys(SER).filter(k=>SER[k].k==="car").map(mk).join("");$("chipsBike").innerHTML=Object.keys(SER).filter(k=>SER[k].k!=="car").map(mk).join("")}
+function chips(){const L=liveSer(),W=wkSer(),AZ=(a,b)=>SER[a].s.localeCompare(SER[b].s),mk=k=>{const v=SER[k];return`<button class="chip" style="--c:${v.c};--t:${v.t}" data-k="${k}" aria-pressed="${st.on.includes(k)}"${L.has(k)?' title="On track now"':W.has(k)?' title="Race weekend"':""}>${esc(v.s)}${L.has(k)?LIVE:W.has(k)?WK:""}</button>`};
+ $("chipsCar").innerHTML=Object.keys(SER).filter(k=>SER[k].k==="car").sort(AZ).map(mk).join("");$("chipsBike").innerHTML=Object.keys(SER).filter(k=>SER[k].k!=="car").sort(AZ).map(mk).join("")}
 const sv=(e)=>`--c:${SER[e.ser].c};--t:${SER[e.ser].t}`;
 function pills(e,cm){let t=`<span class="pill" style="${sv(e)}">${esc(SER[e.ser].s)}</span><span class="pill o">${esc(rdLabel(e))}</span>`;
  if(e.ser==="f1"&&e.f.includes("S"))t+=`<span class="pill w">Sprint</span>`;
  if(e.f==="CHASE")t+=`<span class="pill w">The Chase</span>`;
  if(e.f.includes("P"))t+=`<span class="pill o">Provisional</span>`;
- if(isLive(e))t+=`<span class="pill lv">${LIVE}LIVE NOW</span>`;
+ if(isLive(e))t+=`<span class="pill lv">${LIVE}LIVE NOW</span>`;else if(isWknd(e))t+=`<span class="pill rwd">${WK}RACE WEEKEND</span>`;
  if(e.end&&e.end<TODAY)t+=`<span class="pill o">Finished</span>`;return t}
 function dl(e){const a=D(e.start),b=D(e.end),m1=fmt(e.start,{month:"short"}),m2=fmt(e.end,{month:"short"});
  return{big:a.getTime()===b.getTime()?`${a.getUTCDate()}`:`${a.getUTCDate()}–${b.getUTCDate()}`,small:(m1===m2?m1:m1+"–"+m2)+" "+e.start.slice(0,4)}}
@@ -1084,17 +1096,18 @@ const rangeLbl=e=>{const a=fmt(e.start,{month:"short",day:"numeric"}),b=D(e.end)
 let NEXT=null;
 function hero(){
  const up=EV.filter(e=>st.on.includes(e.ser)&&e.end>=TODAY).slice(0,8);
- const lv=EV.filter(e=>st.on.includes(e.ser)&&isLive(e));
- $("livebar").innerHTML=lv.length?`<button class="livebar" data-open="${lv[0].id}">${LIVE}LIVE NOW · ${esc(SER[lv[0].ser].s)} ${esc(lv[0].name.replace(/\s*\(.*\)/,""))}${lv.length>1?` <span style="color:#ff8a8a">+${lv.length-1} more</span>`:""}</button>`:"";
+ const lv=EV.filter(e=>st.on.includes(e.ser)&&isLive(e)),wk=EV.filter(e=>st.on.includes(e.ser)&&isWknd(e)&&!isLive(e));LIVESIG=liveSig();
+ $("livebar").innerHTML=lv.length?`<button class="livebar" data-open="${lv[0].id}">${LIVE}LIVE NOW · ${esc(SER[lv[0].ser].s)} · ${esc(liveSess(lv[0]).name)}${lv.length>1?` <span style="color:#ff8a8a">+${lv.length-1} more</span>`:""}</button>`
+  :wk.length?`<button class="livebar wkbar" data-open="${wk[0].id}">${WK}RACE WEEKEND · ${esc(SER[wk[0].ser].s)} ${esc(wk[0].name.replace(/\s*\(.*\)/,""))}${wk.length>1?` <span style="color:#ffe07a">+${wk.length-1} more</span>`:""}</button>`:"";
  const pb=$("pb");
  if(!up.length){NEXT=null;pb.style.setProperty("--c","#2a2e35");pb.innerHTML=`<div class="sbtop"><span>NO EVENTS SELECTED</span></div><div class="sbb"><p class="sbloc">Switch on a series below to start the countdown.</p></div>`;$("tower").innerHTML="";return}
- const n=NEXT=up[0];pb.dataset.open=n.id;pb.style.setProperty("--c",SER[n.ser].c);pb.style.setProperty("--t",SER[n.ser].t);
+ const n=NEXT=EV.find(e=>st.on.includes(e.ser)&&isLive(e))||up[0];pb.dataset.open=n.id;pb.style.setProperty("--c",SER[n.ser].c);pb.style.setProperty("--t",SER[n.ser].t);
  const timed=sessOf(n).filter(x=>x.utc&&new Date(x.utc)>new Date()).slice(0,2);
  pb.innerHTML=`<div class="sbtop"><span>${esc(SER[n.ser].n.toUpperCase())} · ${esc(rdLabel(n).toUpperCase())}</span><span class="lv" id="sbState"><span class="sig" aria-hidden="true" title="Green flag"><i></i></span>NEXT EVENT</span></div>
  <div class="sbb"><h2 class="sbname">${esc(n.name)}</h2>
  <div class="sbloc"><b>${esc(n.circuit)}</b> · ${esc(n.city)}, ${esc(n.country)}<br>${esc(fmt(n.start,{weekday:"short",month:"short",day:"numeric"}))} – ${esc(fmt(n.end,{weekday:"short",month:"short",day:"numeric",year:"numeric"}))}</div>
  <div class="clk" id="cd" aria-live="off"></div>
- <div class="sbsub">${timed.length?timed.map(x=>`<span>${esc(x.name)}: <b>${esc(tmTxt(x,1))}</b></span>`).join("")+(timed.some(x=>x.exp)?"<span>≈ expected</span>":""):"<span>Session times: TBA by the series</span>"}<span>Watch: <b>${esc(tvOf(n))}</b></span><span>Tap for full weekend</span></div></div>`;
+ <div class="sbsub">${timed.length?timed.map(x=>`<span>${esc(x.name)}: <b>${esc(tmTxt(x,1))}</b></span>`).join("")+(timed.some(x=>x.exp)?"<span>≈ expected</span>":""):sessOf(n).some(x=>x.utc)?"":"<span>Session times: TBA by the series</span>"}<span>Watch: <b>${esc(tvOf(n))}</b></span><span>Tap for full weekend</span></div></div>`;
  renderTower();
  tick()}
 const PRESETS=[["next","Next 5 races"],["week","This week"],["garage","My Garage"],["usa","USA"],["eu","Europe"],["me","Middle East"],["apac","Asia/Pacific"]];
@@ -1115,11 +1128,17 @@ function renderTower(){
  const plus=n=>add(TODAY,n),f={next:e=>String(e.rd)!=="T",week:e=>e.start<=plus(7),garage:e=>st.fav.includes(e.id),cars:e=>SER[e.ser].k==="car",bikes:e=>SER[e.ser].k==="bike",endur:e=>ENDUR.test(e.name),usa:e=>e.country==="USA",eu:e=>EU.has(e.country),me:e=>ME.has(e.country),apac:e=>APAC.has(e.country),clash:e=>cm[e.id]}[preset];
  const L=all.filter(f).slice(0,5);
  if(!L.length){$("tower").innerHTML=`<li class="none">${preset==="garage"?"Star races (★) to fill My Garage.":["eu","me","apac"].includes(preset)?"No races in this region for the series you follow.":"Nothing on this board right now."}</li>`;return}
-  $("tower").innerHTML=L.map((e,i)=>{const on=e.start<=TODAY;
-  return`<li class="tw" tabindex="0" data-open="${e.id}" style="${sv(e)}"><span class="p">${i+1}</span><span class="c"></span><span class="n">${esc(e.name)}<small>${esc(SER[e.ser].s)} · ${esc(e.circuit)}<span class="mtv"> · ${esc(tvOf(e))}</span></small></span><span class="dt">${esc(rangeLbl(e))}${on?`<small class="lvn">${LIVE}LIVE NOW</small>`:`<small>${esc(e.start.slice(0,4))}</small>`}</span><span class="tv">${esc(tvOf(e))}</span></li>`}).join("")}
-function tick(){const c=$("cd");if(!c||!NEXT)return;
- const [y,m,d]=NEXT.start.split("-").map(Number);let ms=new Date(y,m-1,d)-new Date();
- if(ms<=0){const s=$("sbState");if(!s.classList.contains("live")){s.classList.add("live");s.innerHTML=LIVE+"LIVE NOW";c.innerHTML=`<div style="grid-column:1/-1"><b>ON TRACK</b><small>UNDERWAY · ENDS ${esc(fmt(NEXT.end,{weekday:"short",month:"short",day:"numeric"}).toUpperCase())}</small></div>`}return}
+  $("tower").innerHTML=L.map((e,i)=>{const on=isLive(e),wkd=!on&&isWknd(e);
+  return`<li class="tw" tabindex="0" data-open="${e.id}" style="${sv(e)}"><span class="p">${i+1}</span><span class="c"></span><span class="n">${esc(e.name)}<small>${esc(SER[e.ser].s)} · ${esc(e.circuit)}<span class="mtv"> · ${esc(tvOf(e))}</span></small></span><span class="dt">${esc(rangeLbl(e))}${on?`<small class="lvn">${LIVE}LIVE NOW</small>`:wkd?`<small class="lvn wkn">${WK}RACE WEEKEND</small>`:`<small>${esc(e.start.slice(0,4))}</small>`}</span><span class="tv">${esc(tvOf(e))}</span></li>`}).join("")}
+let LIVESIG="";const liveSig=()=>EV.filter(isLive).map(e=>e.id).join()+"|"+EV.filter(isWknd).map(e=>e.id).join();
+function tick(){const c=$("cd");if(!c||!NEXT)return;const sb=$("sbState"),ls=liveSess(NEXT),now=new Date();
+ const nf=sessOf(NEXT).find(x=>x.utc&&new Date(x.utc)>now),[y,m,d]=NEXT.start.split("-").map(Number);
+ let ms=(nf&&isWknd(NEXT)?new Date(nf.utc):new Date(y,m-1,d))-now;
+ const mode=ls?"live":isWknd(NEXT)?"wk":"next";
+ if(sb.dataset.m!==mode||(ls&&sb.dataset.s!==ls.name)){sb.dataset.m=mode;sb.dataset.s=ls?ls.name:"";sb.classList.toggle("live",mode==="live");sb.classList.toggle("rwd",mode==="wk");
+  sb.innerHTML=mode==="live"?LIVE+"LIVE NOW":mode==="wk"?WK+"RACE WEEKEND":'<span class="sig" aria-hidden="true" title="Green flag"><i></i></span>NEXT EVENT'}
+ if(ls){c.innerHTML=`<div style="grid-column:1/-1"><b>ON TRACK</b><small>${esc(ls.name.toUpperCase())} · ENDS ${esc(fmt(NEXT.end,{weekday:"short",month:"short",day:"numeric"}).toUpperCase())}</small></div>`;return}
+ if(ms<=0){c.innerHTML=`<div style="grid-column:1/-1"><b>RACE WEEKEND</b><small>${nf?"":"SESSION TIMES TBA · "}ENDS ${esc(fmt(NEXT.end,{weekday:"short",month:"short",day:"numeric"}).toUpperCase())}</small></div>`;return}
  const p=[864e5,36e5,6e4,1e3].map(k=>{const v=Math.floor(ms/k);ms-=v*k;return v});
  const L=["DAYS","HRS","MIN","SEC"];c.innerHTML=p.map((v,i)=>`<div><b>${String(v).padStart(2,"0")}</b><small>${L[i]}</small></div>`).join("")}
 
@@ -1399,10 +1418,11 @@ document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("menuP").hidde
 function renderCD(){const now=new Date();
  $("cdGrid").innerHTML=Object.keys(SER).filter(k=>st.on.includes(k)).map(k=>{const n=EV.find(e=>e.ser===k&&e.end>=TODAY&&String(e.rd)!=="T");
   if(!n)return`<div class="cdc cut" style="--c:${SER[k].c};--t:${SER[k].t}"><div class="cdh">${esc(SER[k].s)}</div><p class="note" style="padding:12px 14px;margin:0">${TBA.some(e=>e.ser===k)?"2027 date to be announced by the series.":"No upcoming race listed."}</p></div>`;
-  const [y,m,d]=n.start.split("-").map(Number),ft=sessOf(n).find(x=>x.utc);let ms=(ft?new Date(ft.utc):new Date(y,m-1,d))-now;if(ms<=0&&!isLive(n)&&n.start>TODAY)ms=1;
-  const t=ms<=0?`<div class="cdt"><span class="lvn">${LIVE}LIVE NOW</span></div>`:(()=>{const p=[864e5,36e5,6e4].map(u=>{const v=Math.floor(ms/u);ms-=v*u;return v});return`<div class="cdt"><b>${p[0]}</b><small>D</small><b>${String(p[1]).padStart(2,"0")}</b><small>H</small><b>${String(p[2]).padStart(2,"0")}</b><small>M</small></div>`})();
+  const [y,m,d]=n.start.split("-").map(Number),ft=sessOf(n).find(x=>x.utc&&new Date(x.utc)>now),ls=isLive(n);let ms=(ft?new Date(ft.utc):new Date(y,m-1,d))-now;if(ms<=0&&!isWknd(n))ms=1;
+  const t=ls?`<div class="cdt"><span class="lvn">${LIVE}LIVE NOW</span></div>`:ms<=0?`<div class="cdt"><span class="lvn wkn">${WK}RACE WEEKEND</span></div>`:(()=>{const p=[864e5,36e5,6e4].map(u=>{const v=Math.floor(ms/u);ms-=v*u;return v});return`<div class="cdt"><b>${p[0]}</b><small>D</small><b>${String(p[1]).padStart(2,"0")}</b><small>H</small><b>${String(p[2]).padStart(2,"0")}</b><small>M</small></div>`})();
   return`<button class="cdc cut" data-open="${n.id}" style="--c:${SER[k].c};--t:${SER[k].t}"><div class="cdh">${esc(SER[k].s)}<span>${esc(rdLabel(n))}</span></div>${t}<div class="cdn">${esc(n.name)}<small>${esc(n.circuit)} · ${esc(rangeLbl(n))} ${esc(n.start.slice(0,4))}</small><small>Watch: <b>${esc(tvOf(n))}</b></small></div></button>`}).join("")}
 setInterval(()=>{if(!$("v-countdowns").hidden)renderCD()},30000);
+setInterval(()=>{if(liveSig()!==LIVESIG)render()},30000);
 
 // ---------- Glossary ----------
 const GL=[["Apex","The innermost point of a corner on the racing line."],["Balance of Performance (BoP)","Weight, power and aero adjustments that let different car models race on equal terms, used in GT3, GTP and Hypercar classes."],["Box, box","Radio call telling a driver to pit this lap."],["Chicane","A tight sequence of corners added to slow cars on a straight."],["Dirty air","Turbulent air behind a car that cuts downforce for the car following."],["Downforce","Aerodynamic load pressing the car onto the track for more grip in corners."],["DRS","Drag Reduction System: F1's opening rear-wing flap for overtaking, used through 2025. From 2026 F1 uses active aerodynamics and an overtake mode instead."],["Endurance Cup","The long-distance races within a championship, such as IMSA's Michelin Endurance Cup or GT World Challenge Europe's Endurance Cup."],["Full Course Yellow (FCY)","Every car slows to a set speed and holds position; used in WEC and IMSA instead of, or before, a safety car."],["GT3","The global class of production-based race cars used in GT World Challenge, IMSA GTD, WEC LMGT3, Super GT GT300 and the FIA GT World Cup."],["GTP / Hypercar","Top prototype classes: GTP in IMSA and Hypercar in WEC, both built to LMDh or LMH rules."],["Hyperpole","WEC's top-ten qualifying shoot-out that sets the front of the grid."],["In-lap / out-lap","The lap into the pits and the first lap after leaving them; both are slower than a flying lap."],["Marbles","Bits of worn tyre rubber off the racing line; very slippery."],["Overcut","Pitting later than a rival and gaining time on older tyres in clean air."],["Oversteer","The rear of the car loses grip first and slides out."],["Parc fermé","Post-session rules that stop teams changing the car's setup."],["Pit window","The laps in which a team can make a stop without losing out on fuel or tyre strategy."],["Pole position","First place on the starting grid, earned in qualifying."],["Pro-Am","A class pairing professional drivers with amateur (often Bronze-rated) drivers."],["Push to pass","IndyCar's limited extra-boost system drivers use for attacking or defending."],["Racing line","The fastest path through a corner, usually outside–apex–outside."],["Safety car","A pace car that leads the field at reduced speed while an incident is cleared."],["Sector","One of usually three timed parts of a lap; colour codes on timing screens show personal and overall bests."],["Slipstream / draft","Following closely behind another car to cut drag and gain speed."],["Splash and dash","A very short fuel-only stop late in a race."],["Sprint","A short race held on the Saturday of some weekends, in F1 and MotoGP among others."],["Stint","The time a driver or set of tyres spends between pit stops."],["Undercut","Pitting before a rival so fresh tyres make up time and you emerge ahead."],["Understeer","The front tyres lose grip first and the car runs wide."]];
