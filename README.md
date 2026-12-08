@@ -145,6 +145,8 @@ Pit Wall is a single HTML file with no build step, no server and no database. Yo
 - Live F1 standings load from the public Jolpica (Ergast) API when the site is hosted online.
 - To double-check a session time, use the series' official site or app, or [RACER's What's On](https://racer.com/watch/whats-on), a weekly guide to every series with start times (Eastern Time) and where to watch. Pit Wall links to both from the **Watch** tab.
 
+- Every Monday a small C# program, the [schedule check](tools/ScheduleCheck/README.md), compares F1 race dates with the Jolpica API and watches each series' 2027 Wikipedia season article for date changes. When it finds something, it opens a GitHub issue to review. It never changes the app by itself.
+
 Found a mistake? Use the **Contact** tab in the app. Every message is read. The source code lives at [github.com/KabobSaget/pit-wall](https://github.com/KabobSaget/pit-wall).
 
 ---

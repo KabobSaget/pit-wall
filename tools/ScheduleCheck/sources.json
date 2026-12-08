@@ -1,0 +1,22 @@
+{
+  "comment": "Pages the checker watches for date changes. 'series' matches the series keys in index.html. Wikipedia season articles are used because they are plain HTML, updated quickly and allow polite automated reads. Add or remove entries freely.",
+  "season": 2027,
+  "pages": [
+    { "series": "f1",     "title": "2027 Formula One World Championship" },
+    { "series": "wec",    "title": "2027 FIA World Endurance Championship" },
+    { "series": "imsa",   "title": "2027 IMSA SportsCar Championship" },
+    { "series": "indy",   "title": "2027 IndyCar Series" },
+    { "series": "nxt",    "title": "2027 Indy NXT" },
+    { "series": "nascar", "title": "2027 NASCAR Cup Series" },
+    { "series": "mpc",    "title": "2027 Michelin Pilot Challenge" },
+    { "series": "gtwca",  "title": "2027 GT World Challenge America" },
+    { "series": "gtwce",  "title": "2027 GT World Challenge Europe" },
+    { "series": "gtwcas", "title": "2027 GT World Challenge Asia" },
+    { "series": "gtwcau", "title": "2027 GT World Challenge Australia" },
+    { "series": "sgt",    "title": "2027 Super GT Series" },
+    { "series": "sc",     "title": "2027 Supercars Championship" },
+    { "series": "motogp", "title": "2027 MotoGP World Championship" },
+    { "series": "moto",   "title": "2027 MotoAmerica Superbike Championship" },
+    { "series": "lst",    "title": "2027 Lamborghini Super Trofeo North America" }
+  ]
+}

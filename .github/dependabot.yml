@@ -1,0 +1,12 @@
+# Dependabot keeps the GitHub Actions used by .github/workflows up to date
+# (actions/checkout, actions/setup-dotnet). The C# checker in tools/ScheduleCheck
+# uses no NuGet packages; if one is added later, add a "nuget" entry for
+# directory "/tools/ScheduleCheck".
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "deps"

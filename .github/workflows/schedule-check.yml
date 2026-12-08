@@ -1,0 +1,67 @@
+# Weekly schedule check for Pit Wall.
+# Runs the C# checker in tools/ScheduleCheck, posts what it finds to a GitHub
+# issue (label: schedule-check) and saves this week's dates so next week's run
+# can spot changes. It never edits index.html.
+
+name: Schedule check
+
+on:
+  schedule:
+    - cron: "23 15 * * 1"   # Mondays 15:23 UTC (7:23 AM Pacific in winter, 8:23 AM in summer)
+  workflow_dispatch:        # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write           # commit the saved dates file
+  issues: write             # open or comment on the schedule-check issue
+
+concurrency:
+  group: schedule-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Run the schedule check
+        id: check
+        run: >
+          dotnet run --project tools/ScheduleCheck -c Release --
+          --site index.html
+          --sources tools/ScheduleCheck/sources.json
+          --state .github/schedule-check/state.json
+          --report "$RUNNER_TEMP/schedule-report.md"
+
+      - name: Add the report to the run summary
+        run: cat "$RUNNER_TEMP/schedule-report.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update the schedule-check issue
+        if: steps.check.outputs.changes == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create schedule-check --color FFD400 --description "Weekly schedule check found dates to review" --force
+          num=$(gh issue list --label schedule-check --state open --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file "$RUNNER_TEMP/schedule-report.md"
+          else
+            gh issue create --title "Schedule check: dates to review" --label schedule-check --body-file "$RUNNER_TEMP/schedule-report.md"
+          fi
+
+      - name: Save this week's dates for next week
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add .github/schedule-check/state.json
+          if git diff --cached --quiet; then
+            echo "Saved dates unchanged."
+          else
+            git commit -m "Schedule check: save this week's dates"
+            git push
+          fi

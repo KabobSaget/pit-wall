@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Pit Wall schedule checker: a small console app run weekly by GitHub Actions.
+       It reads index.html, compares it with outside schedule sources and writes a report.
+       No NuGet packages: everything it needs ships with .NET. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RootNamespace>PitWall.ScheduleCheck</RootNamespace>
+  </PropertyGroup>
+
+</Project>

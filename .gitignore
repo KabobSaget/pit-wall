@@ -1,0 +1,4 @@
+# .NET build output from tools/ScheduleCheck
+bin/
+obj/
+schedule-report.md
