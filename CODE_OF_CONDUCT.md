@@ -27,7 +27,9 @@ This code applies in all project spaces: issues, pull requests, discussions, com
 
 ## Reporting a concern
 
-If you experience or witness unacceptable behavior, email **[pitwall@pixelpeaktools.com](mailto:pitwall@pixelpeaktools.com)**. Every report will be reviewed promptly and kept as confidential as possible.
+If you experience or witness unacceptable behavior, email **[pitwall@pixelpeaktools.com](mailto:pitwall@pixelpeaktools.com)**. To report abuse to GitHub as well, use the **Report content** option in the ⋯ menu of any issue, pull request or comment.
+
+Every report will be acknowledged within 3 business days and kept as confidential as possible. The maintainer won't retaliate against anyone who reports a concern in good faith.
 
 Security vulnerabilities are handled separately: see [SECURITY.md](SECURITY.md).
 
@@ -42,4 +44,6 @@ The maintainer will review each report and may take any action they judge approp
 
 ## Attribution
 
-This code of conduct was written for Pixel Peak Tools projects. It draws on common open-source community practice, including the [Contributor Covenant](https://www.contributor-covenant.org/).
+This code of conduct was written for Pixel Peak Tools projects. It draws on common open-source community practice, including the [Contributor Covenant, version 3.0](https://www.contributor-covenant.org/version/3/0/).
+
+_Last updated: December 8, 2026_

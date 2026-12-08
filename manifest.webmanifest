@@ -1,21 +1,95 @@
 {
+  "id": "/",
   "name": "Pit Wall · Motorsport Calendar",
   "short_name": "Pit Wall",
   "description": "Race schedules, session times, where to watch and one-tap calendar export for F1, IMSA, WEC, IndyCar, NASCAR, GT World Challenge, MotoGP and more.",
+  "lang": "en-US",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0b0c0e",
   "theme_color": "#0b0c0e",
+  "categories": [
+    "sports",
+    "entertainment",
+    "lifestyle"
+  ],
   "icons": [
-    {"src": "icons/android-48.png", "sizes": "48x48", "type": "image/png"},
-    {"src": "icons/android-72.png", "sizes": "72x72", "type": "image/png"},
-    {"src": "icons/android-96.png", "sizes": "96x96", "type": "image/png"},
-    {"src": "icons/android-144.png", "sizes": "144x144", "type": "image/png"},
-    {"src": "icons/android-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/android-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icons/android-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
-    {"src": "icons/android-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icons/android-48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/android-72.png",
+      "sizes": "72x72",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/android-96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/android-144.png",
+      "sizes": "144x144",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/android-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/android-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/android-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/android-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/1-desktop-home-live.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Next race countdown and Timing Tower on desktop"
+    },
+    {
+      "src": "screenshots/5-desktop-subscribe.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Subscribe to series calendars"
+    },
+    {
+      "src": "screenshots/2-phone-weekend-sessions.png",
+      "sizes": "1170x2532",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Weekend session times on a phone"
+    },
+    {
+      "src": "screenshots/4-phone-menu.png",
+      "sizes": "1170x2532",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "All sections menu on a phone"
+    }
   ]
 }
