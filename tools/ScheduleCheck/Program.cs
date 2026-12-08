@@ -179,6 +179,7 @@ static class PageCheck
         $@"\b(\d{{1,2}}(?:\s*[–-]\s*\d{{1,2}})?\s+(?:{Months}))\b|\b((?:{Months})\s+\d{{1,2}}(?:\s*[–-]\s*\d{{1,2}})?)\b|\b(\d{{4}}-\d\d-\d\d)\b",
         RegexOptions.Compiled);
     static readonly Regex TableRx = new(@"<table[^>]*wikitable[^>]*>.*?</table>", RegexOptions.Compiled | RegexOptions.Singleline);
+    static readonly Regex CellEndRx = new(@"</t[dh]>|<br\s*/?>", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     static readonly Regex StripRx = new(@"<(script|style|sup)[^>]*>.*?</\1>|<[^>]+>", RegexOptions.Compiled | RegexOptions.Singleline);
 
     public static async Task RunAsync(HttpClient http, PageSource page, List<Row> rows, int season, State state, Report report)
@@ -190,7 +191,9 @@ static class PageCheck
         if (html is null) { report.Problem($"{page.Series}: couldn't read [{page.Title}]({link}) ({(status is null ? "no response" : $"HTTP {(int)status.Value}")})."); return; }
 
         // Only the tables (calendar and results); this skips "Retrieved 5 March" lines in the references.
-        var text = string.Join("\n", TableRx.Matches(html).Select(m => WebUtility.HtmlDecode(StripRx.Replace(m.Value, " "))));
+        // Cell ends become " | " so a round number in one cell can't join the month in the next ("1 | March 7" is not "1 March").
+        var text = string.Join("\n", TableRx.Matches(html).Select(m =>
+            WebUtility.HtmlDecode(StripRx.Replace(CellEndRx.Replace(m.Value, " | "), " "))));
         var dates = DateRx.Matches(text)
                           // ISO dates (group 3) stay as they are; ranges like "5 - 7 June" become "5–7 June"
                           .Select(m => m.Groups[3].Success ? m.Value : Regex.Replace(m.Value, @"\s*[–-]\s*", "–"))
