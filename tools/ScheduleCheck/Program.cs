@@ -1,4 +1,5 @@
 // Pit Wall schedule checker
+// Copyright 2026 Pixel Peak Tools · SPDX-License-Identifier: Apache-2.0
 // ---------------------------------------------------------------------------
 // Runs weekly in GitHub Actions (.github/workflows/schedule-check.yml).
 // It never edits index.html. It only reports what may need a human look:

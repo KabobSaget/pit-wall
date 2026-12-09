@@ -149,6 +149,10 @@ Pit Wall is a single HTML file with no build step, no server and no database. Yo
 
 Found a mistake? Use the **Contact** tab in the app. Every message is read. The source code lives at [github.com/KabobSaget/pit-wall](https://github.com/KabobSaget/pit-wall).
 
+## License
+
+Pit Wall is open source under the [Apache License 2.0](LICENSE). You can use, copy, change and share it, including commercially, as long as you keep the copyright and license notices and the [NOTICE](NOTICE) file, and mark any files you change. The license doesn't grant rights to the Pit Wall or Pixel Peak Tools names or logos.
+
 ---
 
 *Pit Wall is a fan-made tool and is not affiliated with, endorsed by or connected to any racing series, team, broadcaster or governing body. All series names and trademarks belong to their owners.*
