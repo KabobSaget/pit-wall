@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in Pit Wall doesn't work or looks wrong.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. For a wrong date or session time, please use **Schedule correction** instead. For a security problem, please report it privately (see the link on the previous page).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Tell us what you saw and what you expected to see.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the Schedule tab
+        2. Tap the Daytona event
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - Desktop or laptop
+        - iPhone
+        - iPad
+        - Android phone
+        - Android tablet
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: "Example: Safari 19 on iOS 19, or Chrome 143 on Windows 11"
+    validations:
+      required: true
+  - type: dropdown
+    id: installed
+    attributes:
+      label: How are you using Pit Wall?
+      options:
+        - In the browser
+        - Installed as an app (added to Home Screen or desktop)
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Optional. Drag images here if they help show the problem.

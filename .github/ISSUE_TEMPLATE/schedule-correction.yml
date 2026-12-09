@@ -1,0 +1,76 @@
+name: Schedule correction
+description: A date, session time, circuit, TV channel or driver line-up in Pit Wall is wrong or missing.
+title: "[Schedule] "
+labels: ["schedule"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep Pit Wall accurate. A link to an official source (the series, the circuit or the broadcaster) lets us fix it quickly.
+  - type: dropdown
+    id: series
+    attributes:
+      label: Series
+      options:
+        - Formula 1
+        - FIA World Endurance Championship (WEC)
+        - IMSA WeatherTech SportsCar Championship
+        - Michelin Pilot Challenge
+        - VP Racing SportsCar Challenge
+        - Lamborghini Super Trofeo North America
+        - NTT IndyCar Series
+        - Indy NXT
+        - NASCAR Cup Series
+        - GT World Challenge America
+        - GT World Challenge Europe
+        - GT World Challenge Asia
+        - GT World Challenge Australia
+        - GT America
+        - FIA GT World Cup
+        - Super GT
+        - Supercars
+        - MotoGP
+        - MotoAmerica
+        - Isle of Man TT
+        - Tour de France
+        - Other or more than one
+    validations:
+      required: true
+  - type: input
+    id: event
+    attributes:
+      label: Event
+      description: The race weekend as it appears in Pit Wall.
+      placeholder: "Example: Round 3, Barber doubleheader"
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: What's wrong?
+      multiple: true
+      options:
+        - Event dates
+        - Session times
+        - Circuit or location
+        - Where to watch
+        - Driver, team or entry list
+        - Missing event
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What Pit Wall shows, and what it should be
+      placeholder: "Pit Wall shows Race 1 on Saturday at 1:00 PM ET. The official timetable has it at 12:30 PM ET."
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      description: A link to the series, circuit or broadcaster page that shows the correct information.
+      placeholder: https://
+    validations:
+      required: true

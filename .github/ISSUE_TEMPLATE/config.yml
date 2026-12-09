@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/KabobSaget/pit-wall/security/advisories/new
+    about: Please report security issues privately here, not in a public issue.
+  - name: Send a message from the app
+    url: https://pitwall.pixelpeaktools.com/#contact
+    about: Prefer not to use GitHub? Use the Contact tab in Pit Wall.
