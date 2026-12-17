@@ -2,7 +2,8 @@
   "pages": {
     "f1": {
       "title": "2027 Formula One World Championship",
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
+      "format": 2,
       "dates": [
         "1 August",
         "10 October",
@@ -32,7 +33,8 @@
     },
     "wec": {
       "title": "2027 FIA World Endurance Championship",
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
+      "format": 2,
       "dates": [
         "11 April",
         "11 July",
@@ -48,7 +50,8 @@
     },
     "imsa": {
       "title": "2027 IMSA SportsCar Championship",
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
+      "format": 2,
       "dates": [
         "April 17",
         "August 22",
@@ -65,7 +68,8 @@
     },
     "nascar": {
       "title": "2027 NASCAR Cup Series",
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
+      "format": 2,
       "dates": [
         "April 11",
         "April 18",
@@ -75,7 +79,6 @@
         "August 14",
         "August 22",
         "August 28",
-        "December 8",
         "February 13",
         "February 18",
         "February 21",
@@ -103,18 +106,16 @@
         "October 24",
         "October 3",
         "October 31",
-        "September 1",
         "September 11",
         "September 19",
-        "September 23",
         "September 26",
-        "September 3",
         "September 5"
       ]
     },
     "gtwca": {
       "title": "2027 GT World Challenge America",
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
+      "format": 2,
       "dates": [
         "April 2\u20134",
         "August 27\u201329",
@@ -127,7 +128,8 @@
     },
     "gtwce": {
       "title": "2027 GT World Challenge Europe",
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
+      "format": 2,
       "dates": [
         "1 August",
         "15\u201318 April",
@@ -144,7 +146,8 @@
     },
     "gtwcas": {
       "title": "2027 GT World Challenge Asia",
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
+      "format": 2,
       "dates": [
         "10\u201311 July",
         "12\u201313 June",
@@ -156,7 +159,8 @@
     },
     "gtwcau": {
       "title": "2027 GT World Challenge Australia",
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
+      "format": 2,
       "dates": [
         "16\u201318 April",
         "23\u201325 July",
@@ -168,7 +172,8 @@
     },
     "sgt": {
       "title": "2027 Super GT Series",
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
+      "format": 2,
       "dates": [
         "1 August",
         "16\u201317 October",
@@ -184,7 +189,8 @@
     },
     "sc": {
       "title": "2027 Supercars Championship",
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
+      "format": 2,
       "dates": [
         "12\u201314 March",
         "14\u201316 May",
@@ -204,7 +210,8 @@
     },
     "motogp": {
       "title": "2027 MotoGP World Championship",
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
+      "format": 2,
       "dates": [
         "11 April",
         "11 July",
@@ -232,11 +239,9 @@
     },
     "indy": {
       "title": "2027 IndyCar Series",
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
+      "format": 2,
       "dates": [
-        "2026-07-22",
-        "2026-07-24",
-        "2026-09-05",
         "April 18",
         "April 4",
         "August 1",
@@ -259,9 +264,9 @@
     },
     "nxt": {
       "title": "2027 Indy NXT",
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
+      "format": 2,
       "dates": [
-        "2026-10-27",
         "April 3",
         "April 4",
         "August 28",
@@ -281,7 +286,8 @@
     },
     "moto": {
       "title": "2027 MotoAmerica Superbike Championship",
-      "checked": "2026-12-15",
+      "checked": "2026-12-17",
+      "format": 2,
       "dates": [
         "April 16\u201318",
         "August 1",
@@ -293,6 +299,24 @@
         "October 15\u201317",
         "September 10\u201312",
         "September 24\u201326"
+      ]
+    },
+    "mpc": {
+      "title": "2027 Michelin Pilot Challenge",
+      "checked": "2026-12-17",
+      "format": 2,
+      "dates": [
+        "August 1",
+        "August 20\u201322",
+        "January 28\u201331",
+        "July 29",
+        "July 9\u201311",
+        "June 11\u201313",
+        "June 24\u201327",
+        "March 17\u201320",
+        "October 6\u20139",
+        "September 17\u201319",
+        "September 23\u201325"
       ]
     }
   }
