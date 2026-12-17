@@ -1,3 +1,5 @@
+<p><img src="brand/pitwall-logo-dark.svg" alt="Pit Wall" width="380"></p>
+
 # Pit Wall · Motorsport Calendar
 
 **Every series. Every weekend. Every session.**
@@ -117,7 +119,16 @@ All the icons are in the `icons/` folder:
 | `android-maskable-192/512.png` | Android adaptive (round or squircle) icons |
 | `favicon.ico`, `favicon-16/32/48.png` | Browser tabs and bookmarks |
 | `desktop-256.png`, `windows-tile-310.png` | Desktop shortcuts and Windows tiles |
-| `og-image.png` (1200×630) | Link-preview thumbnail when the site is shared |
+| `og-image.jpg` (1200×630) | Link-preview thumbnail when the site is shared |
+
+Every icon uses the Pit Wall flag mark: a red flag on a dark slate tile.
+
+### Brand and photos
+
+| Folder | What's in it |
+|---|---|
+| `brand/` | The Pit Wall logo for dark and light backgrounds (`pitwall-logo-dark.svg`, `pitwall-logo-light.svg`), the flag mark on its own (`pitwall-mark.svg`) and the app icon source (`pitwall-app-icon.svg`) |
+| `img/` | Race photos for the site: `hero.webp` (1600 px), `background.webp` (960 px, picked by smaller screens) and `hero-mobile.webp` (square, for phones) for the "Built for race weekends" section, and `feature.webp` for the Subscribe tab banner |
 
 ---
 
@@ -128,7 +139,9 @@ All the icons are in the `icons/` folder:
    index.html
    manifest.webmanifest
    README.md
+   brand/
    icons/
+   img/
    screenshots/
    ```
 2. In the repository, go to **Settings → Pages**, set the source to **Deploy from a branch**, then choose `main` and `/ (root)`.
