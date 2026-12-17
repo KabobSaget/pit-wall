@@ -7,9 +7,13 @@ A small .NET 10 console app that GitHub Actions runs every Monday to spot race-c
 | Check | Source | What it reports |
 |---|---|---|
 | F1 race dates | [Jolpica F1 API](https://github.com/jolpica/jolpica-f1), the open successor to the Ergast API | Any round whose race date differs from Pit Wall, or that is missing on either side |
-| Every series in `sources.json` | That series' 2027 season article on Wikipedia | Dates added to or removed from the article's tables since last week, next to Pit Wall's current dates |
+| Every series in `sources.json` | That series' 2027 season article on Wikipedia | Dates added to or removed from the article's race-calendar tables since last week, next to Pit Wall's current dates |
 
-The first run saves a baseline, so the first week only reports "first run, saved N dates". Changes show up from the second run on.
+Only calendar tables are read: tables whose header row has a **Date** column plus a race, round, track, circuit, venue, location or event column. Results, driver-change and other tables are skipped, so a date in one of them can't raise a false alarm. If a page has no table like that, every table is read.
+
+A new date that already falls inside one of Pit Wall's race weekends for that series is listed as "already inside Pit Wall's race weekends" and doesn't open an issue on its own.
+
+The first run saves a baseline, so the first week only reports "first run, saved N dates". Changes show up from the second run on. When the way dates are read changes, the saved dates are marked with a new format number and the next run starts a fresh baseline.
 
 ## Where results go
 

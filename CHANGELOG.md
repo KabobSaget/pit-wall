@@ -2,6 +2,15 @@
 
 Changes to Pit Wall, newest first.
 
+## December 17, 2026 (afternoon)
+
+### Added
+- **IndyCar at Kansas Speedway** (Saturday, May 8, 2027), announced by INDYCAR on November 24 as a joint weekend with NASCAR. The 2027 IndyCar calendar now has all 18 races; Indianapolis road course through Laguna Seca are renumbered 7–18, and the Milwaukee doubleheader is rounds 16–17. Session times show as TBA until INDYCAR publishes them, because there was no 2026 IndyCar race at Kansas to base an estimate on.
+
+### Fixed
+- **Calendar downloads in the Claude artifact view.** The "Add season (.ics)" and other calendar buttons now save the file through the viewer's download prompt instead of only copying the text. The website keeps its normal download.
+- **Schedule check false alarm.** The weekly checker flagged "December 8" on the 2027 NASCAR Cup Series page, though every Pit Wall NASCAR date matches the official schedule. It now reads only race-calendar tables, and it no longer raises an issue for new dates that already fall inside one of Pit Wall's race weekends. Saved dates were given a new format number, so the next run starts a fresh baseline.
+
 ## December 17, 2026
 
 ### Added

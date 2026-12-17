@@ -844,17 +844,18 @@ const R=[
 ["indy",3,"Grand Prix of Arlington","Streets of Arlington","Arlington, TX","USA","2027-03-19","2027-03-21",""],
 ["indy",4,"Barber","Barber Motorsports Park","Birmingham, AL","USA","2027-04-02","2027-04-04",""],
 ["indy",5,"Grand Prix of Long Beach","Streets of Long Beach","Long Beach, CA","USA","2027-04-16","2027-04-18",""],
-["indy",6,"Indianapolis Road Course","Indianapolis Motor Speedway road course","Indianapolis, IN","USA","2027-05-14","2027-05-15",""],
-["indy",7,"Indianapolis 500","Indianapolis Motor Speedway","Indianapolis, IN","USA","2027-05-22","2027-05-30","I500"],
-["indy",8,"Detroit Grand Prix","Streets of Detroit","Detroit, MI","USA","2027-06-04","2027-06-06",""],
-["indy",9,"World Wide Technology Raceway","World Wide Technology Raceway","Madison, IL","USA","2027-06-12","2027-06-13",""],
-["indy",10,"Road America","Road America","Elkhart Lake, WI","USA","2027-06-25","2027-06-27",""],
-["indy",11,"Mid-Ohio","Mid-Ohio Sports Car Course","Lexington, OH","USA","2027-07-02","2027-07-04",""],
-["indy",12,"Barcelona","Circuit de Barcelona-Catalunya","Montmeló","Spain","2027-07-16","2027-07-18",""],
-["indy",13,"Portland","Portland International Raceway","Portland, OR","USA","2027-07-30","2027-08-01",""],
-["indy",14,"Markham","Streets of Markham","Markham, ON","Canada","2027-08-13","2027-08-15",""],
-["indy","15–16","Milwaukee doubleheader","Milwaukee Mile","West Allis, WI","USA","2027-08-27","2027-08-29","MIL"],
-["indy",17,"Laguna Seca (finale)","WeatherTech Raceway Laguna Seca","Monterey, CA","USA","2027-09-03","2027-09-05",""],
+["indy",6,"Kansas","Kansas Speedway","Kansas City, KS","USA","2027-05-07","2027-05-08",""],
+["indy",7,"Indianapolis Road Course","Indianapolis Motor Speedway road course","Indianapolis, IN","USA","2027-05-14","2027-05-15",""],
+["indy",8,"Indianapolis 500","Indianapolis Motor Speedway","Indianapolis, IN","USA","2027-05-22","2027-05-30","I500"],
+["indy",9,"Detroit Grand Prix","Streets of Detroit","Detroit, MI","USA","2027-06-04","2027-06-06",""],
+["indy",10,"World Wide Technology Raceway","World Wide Technology Raceway","Madison, IL","USA","2027-06-12","2027-06-13",""],
+["indy",11,"Road America","Road America","Elkhart Lake, WI","USA","2027-06-25","2027-06-27",""],
+["indy",12,"Mid-Ohio","Mid-Ohio Sports Car Course","Lexington, OH","USA","2027-07-02","2027-07-04",""],
+["indy",13,"Barcelona","Circuit de Barcelona-Catalunya","Montmeló","Spain","2027-07-16","2027-07-18",""],
+["indy",14,"Portland","Portland International Raceway","Portland, OR","USA","2027-07-30","2027-08-01",""],
+["indy",15,"Markham","Streets of Markham","Markham, ON","Canada","2027-08-13","2027-08-15",""],
+["indy","16–17","Milwaukee doubleheader","Milwaukee Mile","West Allis, WI","USA","2027-08-27","2027-08-29","MIL"],
+["indy",18,"Laguna Seca (finale)","WeatherTech Raceway Laguna Seca","Monterey, CA","USA","2027-09-03","2027-09-05",""],
 ["nxt","T","Sebring group test","Sebring International Raceway","Sebring, FL","USA","2027-01-27","2027-01-28","T"],
 ["nxt",1,"St. Petersburg","Streets of St. Petersburg","St. Petersburg, FL","USA","2027-03-05","2027-03-07",""],
 ["nxt",2,"Arlington","Streets of Arlington","Arlington, TX","USA","2027-03-19","2027-03-21",""],
@@ -1203,7 +1204,11 @@ function ics(lines,name){return["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Pit W
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),4500)}
 const framed=(()=>{try{return window.self!==window.top}catch(_){return true}})();
 async function copyText(txt,ok){try{await navigator.clipboard.writeText(txt);toast(ok)}catch(_){toast("Couldn't copy here. Use the Google Calendar button instead.")}}
+// In the Claude artifact viewer, downloads go through its "downloads" capability; on the
+// website window.claude doesn't exist and the normal file download below is used.
+let dlNS=null;try{const c=window.claude;if(c&&typeof c.use==="function")c.use("downloads").then(n=>{dlNS=n},()=>{})}catch(_){}
 function download(txt,file){
+ if(dlNS){dlNS.save({filename:file,data:txt}).then(r=>{if(r&&r.status==="saved")toast(`Saved ${file}. Open it to add to your calendar.`)},e=>{const c=e&&e.code;if(c==="declined")toast("Download cancelled.");else if(c==="rate_limited")toast("A download is already waiting for your OK. Try again in a moment.");else copyText(txt,"This view can't save files, so the calendar text was copied instead.")});return}
  if(framed){copyText(txt,"This preview blocks downloads, so the calendar text was copied. On your own site the .ics file downloads and opens in your calendar.");return}
  try{const u=URL.createObjectURL(new Blob([txt],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download=file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(`Downloaded ${file}. Open it to add to your calendar.`)}
  catch(_){copyText(txt,"Download failed, so the calendar text was copied instead.")}}
