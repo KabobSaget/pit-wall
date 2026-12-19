@@ -427,6 +427,19 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dl1{margin:8px 0}.dlb{display:block;margin:0 0 6px;color:var(--mute);font:800 11px "Saira Semi Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}.dres{list-style:none;margin:6px 0 0;padding:0}.dres li{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-top:1px solid var(--line);font-size:14.5px}.dres b{color:var(--yel);min-width:34px;font:italic 900 18px "Saira Condensed",sans-serif}.dres small{margin-left:auto;color:var(--mute)}
 .dlinks .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.dcard .acts{display:flex;flex-wrap:wrap;gap:8px}
 .empty{padding:30px;text-align:center;color:var(--mute);background:var(--panel)}
+/* photo strip under the track, Contact photo, Circuits kerb banner */
+.pstrip{position:relative;isolation:isolate;overflow:hidden;background:#07080a;border-bottom:1px solid var(--line)}
+.pstrip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:-2}
+.pstrip::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#07080ae0,#07080a70 50%,#07080ae0)}
+.psin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:22px;padding-bottom:22px}
+.psin p{margin:0;display:flex;align-items:baseline;gap:8px;min-width:0;text-shadow:0 1px 8px #000}
+.psin b{font:italic 900 clamp(26px,3.4vw,40px)/1 "Saira Condensed",sans-serif;color:#ffd400;flex:none}
+.psin span{font:italic 700 clamp(13px,1.4vw,17px)/1.15 "Saira Condensed",sans-serif;color:#eef0f3;text-transform:uppercase;letter-spacing:.02em}
+@media(max-width:700px){.psin{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding-top:16px;padding-bottom:16px}.pstrip img{object-position:30% 40%}}
+.vban.vkerb img{object-position:30% 100%}
+.cphoto{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden;background:#14161a}
+.cphoto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.cphoto figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(0deg,#07080ae6,#07080a00);font:italic 800 17px/1.2 "Saira Condensed",sans-serif;color:#fff}
 /* photo band + Subscribe banner */
 .vban{margin:0 0 18px;aspect-ratio:16/5;overflow:hidden;background:#14161a}.vban img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .pband{position:relative;isolation:isolate;margin-top:16px;border-top:4px solid var(--red);background:#07080a;overflow:hidden}
@@ -522,6 +535,16 @@ footer{padding-bottom:max(18px,env(safe-area-inset-bottom))}
 <div class="kerb"></div>
 </header>
 
+<section class="pstrip" aria-label="The 2027 season at a glance">
+ <img src="img/feature.webp" width="1200" height="675" alt="" decoding="async" fetchpriority="low">
+ <div class="wrap psin">
+  <p><b id="psSer">21</b><span>series</span></p>
+  <p><b id="psEv">220+</b><span>events on the 2027 calendar</span></p>
+  <p><b id="psDr">840+</b><span>drivers &amp; riders</span></p>
+  <p><b>1</b><span>time zone: yours</span></p>
+ </div>
+</section>
+
 <nav class="tabs" aria-label="Sections"><div class="wrap"><button class="tarr" id="tl" aria-label="Scroll tabs left">◀</button><div class="tabsc" id="tabsc">
  <a class="tab" href="#schedule" data-v="schedule">Schedule</a>
  <a class="tab" href="#circuits" data-v="circuits">Circuits</a>
@@ -562,6 +585,7 @@ footer{padding-bottom:max(18px,env(safe-area-inset-bottom))}
 </section>
 
 <section id="v-circuits" hidden>
+ <figure class="vban vkerb cut"><img src="img/feature.webp" width="1200" height="675" alt="Red and white kerbs at the edge of a racing circuit at sunset, with GT cars coming through the corner" loading="lazy" decoding="async"></figure>
  <h2>Circuit atlas</h2>
  <p class="note">Every venue on the calendar, with which of your selected series race there and when. Tap a series tag to open that weekend.</p>
  <div class="bar"><input type="search" id="cq" placeholder="Find a circuit, city or country" aria-label="Find a circuit">
@@ -702,6 +726,7 @@ footer{padding-bottom:max(18px,env(safe-area-inset-bottom))}
    <div class="fdone" id="fbDone" hidden></div>
   </form>
   <div class="cside">
+   <figure class="cphoto cut"><img src="img/hero-mobile.webp" width="720" height="720" alt="A GT race car with its headlights on, coming out of a corner at dusk under pine trees" loading="lazy" decoding="async"><figcaption>Key the radio. We&rsquo;re listening.</figcaption></figure>
    <div class="card cut" style="--c:#fff"><h3>Under the hood</h3><p>Pit Wall is open source. See the code, the README and every update on GitHub.</p><div class="acts"><a class="btn" href="https://github.com/KabobSaget/pit-wall" target="_blank" rel="noopener">GitHub: KabobSaget/pit-wall ▸</a></div></div>
    <div class="card cut" style="--c:#8338EC"><h3>Pixel Peak Tools</h3><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><img src="icons/pixelpeak-tools.svg" width="56" height="56" alt="" style="width:56px;height:56px;border-radius:12px;flex:none;vertical-align:middle"><p style="margin:0;flex:1;min-width:220px">Pit Wall is part of <b>Pixel Peak Tools</b>, a small family of free, fun web tools that keep getting better. Email the project at <a href="mailto:pitwall@pixelpeaktools.com">pitwall@pixelpeaktools.com</a>, report security issues to <a href="mailto:security@pixelpeaktools.com">security@pixelpeaktools.com</a>, or <a href="https://pixelpeaktools.com/" target="_blank" rel="noopener">see all Pixel Peak Tools projects</a>.</p></div></div>
    <div class="card cut" style="--c:#13a36b"><h3>What happens next</h3><p>Timing errors are checked against the official series calendar and fixed first. Feature ideas go on the board under Subscribe › What's coming.</p></div>
@@ -1611,6 +1636,8 @@ function step(c,i,t,dt){
  if(a<PIT_IN&&b>=PIT_IN){if(c.due&&CARS.filter(x=>x.m==="pit").length<2){c.m="pit";c.p=0;c.s+=PIT_IN-b}else if(Math.random()<.2)c.due=true}}
 function loop(t){const dt=Math.min(.05,(t-lastT)/1000||0);lastT=t;if(!document.hidden){CARS.forEach((c,i)=>step(c,i,t,dt));place()}requestAnimationFrame(loop)}
 place();if(!still)requestAnimationFrame(loop);
+{const wk=EV.filter(e=>e.start.startsWith("2027")).length;
+ $("psSer").textContent=Object.keys(SER).length;$("psEv").textContent=wk;$("psDr").textContent=Math.floor(DRVDB.length/10)*10+"+"}
 chips();renderPresets();render();route();setInterval(tick,1000);
 }
 </script>

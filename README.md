@@ -128,7 +128,7 @@ Every icon uses the Pit Wall flag mark: a red flag on a dark slate tile.
 | Folder | What's in it |
 |---|---|
 | `brand/` | The Pit Wall logo for dark and light backgrounds (`pitwall-logo-dark.svg`, `pitwall-logo-light.svg`), the flag mark on its own (`pitwall-mark.svg`) and the app icon source (`pitwall-app-icon.svg`) |
-| `img/` | Race photos for the site: `hero.webp` (1600 px), `background.webp` (960 px, picked by smaller screens) and `hero-mobile.webp` (square, for phones) for the "Built for race weekends" section, and `feature.webp` for the Subscribe tab banner |
+| `img/` | Race photos for the site: `hero.webp` (1600 px), `background.webp` (960 px, picked by smaller screens) and `hero-mobile.webp` (square, for phones) for the "Built for race weekends" section and the Contact tab photo, and `feature.webp` for the season strip under the track, the Circuits kerb banner and the Subscribe tab banner |
 
 ---
 

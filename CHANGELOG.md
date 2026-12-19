@@ -2,6 +2,15 @@
 
 Changes to Pit Wall, newest first.
 
+## December 18, 2026
+
+### Added
+- **Season strip under the live track.** A slim sunset-photo strip between the track scene and the tabs shows the season at a glance: 21 series, 229 events on the 2027 calendar, 840+ drivers and riders, and one time zone (yours). The numbers are counted from the app's own data, so they stay right as events are added. The event count matches the Circuit atlas.
+- **Contact tab photo.** A dusk photo of a GT car under the pines now heads the side column, captioned "Key the radio. We're listening."
+- **Circuits tab banner.** A close crop of the sunset photo, framed on the red and white kerbs, now heads the Circuit atlas.
+
+The logo is unchanged.
+
 ## December 17, 2026 (afternoon)
 
 ### Added
